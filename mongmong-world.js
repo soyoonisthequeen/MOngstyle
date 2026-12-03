@@ -679,12 +679,26 @@
         this.rigCache[cacheId] = rig;
       }
 
+      const aspect = w / Math.max(1, h);
+      const renderW = Math.min(1280, Math.max(400, Math.round(w)));
+      const renderH = Math.min(960, Math.max(400, Math.round(h)));
+      if (this._lastRW !== renderW || this._lastRH !== renderH) {
+        this.renderer.setSize(renderW, renderH, false);
+        this._lastRW = renderW;
+        this._lastRH = renderH;
+      }
+      if (Math.abs(this.camera.aspect - aspect) > 0.001) {
+        this.camera.aspect = aspect;
+        this.camera.updateProjectionMatrix();
+      }
+
       while (this.scene.children.length > 0) this.scene.remove(this.scene.children[0]);
       this.scene.add(rig.root);
 
       const zoom = opts.zoom || 1.0;
       const camZ = 5.4 / zoom;
       const visH = 2 * camZ * Math.tan((17 * Math.PI) / 180);
+      const visW = visH * aspect;
       let camTargetY = 0;
       if (opts.focusFace && rig.layout.headCenterPos) {
         const head3dY = -(rig.layout.headCenterPos.y - rig.layout.boxMidY) * rig.layout.worldScale;
@@ -698,9 +712,7 @@
       const t = opts.animTime !== undefined ? opts.animTime : (performance.now() * 0.001);
       const act = charData.action || 'flying';
       const bobY = ((opts.offsetY || 0) / h) * -visH + (opts.bobAmp === 0 ? 0 : Math.sin(t * 2.2) * (opts.bobAmp || 0.032));
-      const shiftX = ((opts.offsetX || 0) / w) * visWFallback(visH);
-
-      function visWFallback(vh) { return vh; }
+      const shiftX = ((opts.offsetX || 0) / w) * visW;
 
       // 백뷰/프론트뷰 3D 회전 & 관절 모션 (3D 미술관과 동일한 생동감 있는 입체 움직임)
       rig.partsMap.head.position.set(0, 0, 0);
@@ -2155,6 +2167,7 @@
       }
       if (this.Date && typeof this.Date.clearTyping === 'function' && modeName !== 'date') {
         this.Date.clearTyping();
+        if (typeof this.Date.clearChoiceTimers === 'function') this.Date.clearChoiceTimers();
       }
       STATE_STORE.mode = modeName;
       if (global.MongmongAudio) {
@@ -2242,7 +2255,7 @@
       }
 
       const c = document.getElementById('worldHubCanvas');
-      if (c) renderMongmongOnCanvas(c, art, { zoom: 1.0 });
+      if (c) renderMongmongOnCanvas(c, art, { zoom: 1.18 });
     },
 
     startLoop: function () {
@@ -2260,7 +2273,7 @@
           const art = getSelectedArtwork();
           const isTalking = now < this.hubTalkUntil;
           const mouthOpen = isTalking ? ((Math.sin(t * 18) + 1) * 0.48) : 0;
-          if (c) renderMongmongOnCanvas(c, art, { zoom: 1.0, animTime: t, isEyeSmile: isTalking, mouthOpenRatio: mouthOpen });
+          if (c) renderMongmongOnCanvas(c, art, { zoom: 1.18, animTime: t, isEyeSmile: isTalking, mouthOpenRatio: mouthOpen });
         } else if (STATE_STORE.mode === 'battle') {
           this.Battle.tickFx();
           const st = this.Battle.state;
@@ -2301,10 +2314,10 @@
             const isTyping = st.typedCount < (st.fullLine ? st.fullLine.length : 0);
             const mouthOpen = isTyping ? ((Math.sin(t * 20) + 1) * 0.44) : 0;
             renderMongmongOnCanvas(c, targetArt, {
-              zoom: 1.38,
+              zoom: 1.02,
               focusFace: true,
-              faceTargetYFrac: 0.33,
-              rotAmp: st.mood === 'maxjoy' ? 0.30 : 0.22,
+              faceTargetYFrac: 0.42,
+              rotAmp: st.mood === 'maxjoy' ? 0.28 : 0.20,
               animTime: t,
               dateMood: st.mood || 'happy',
               mouthOpenRatio: mouthOpen
@@ -3105,6 +3118,126 @@
     Date: {
       state: null,
       typingTimer: null,
+      choiceBurstTimer: null,
+      popAudioTimers: [],
+
+      clearChoiceTimers: function () {
+        if (this.choiceBurstTimer) {
+          clearTimeout(this.choiceBurstTimer);
+          this.choiceBurstTimer = null;
+        }
+        if (this.popAudioTimers && this.popAudioTimers.length) {
+          this.popAudioTimers.forEach(t => clearTimeout(t));
+          this.popAudioTimers = [];
+        }
+      },
+
+      schedulePopAudioSequence: function (count = 3) {
+        this.clearChoiceTimers();
+        const delays = [50, 240, 430];
+        for (let i = 0; i < Math.min(count, delays.length); i++) {
+          const timerId = setTimeout(() => {
+            if (STATE_STORE.mode === 'date' && this.state && this.state.subPhase === 'choices' && global.MongmongAudio) {
+              global.MongmongAudio.playSfx('bubblePop', i);
+            }
+          }, delays[i]);
+          this.popAudioTimers.push(timerId);
+        }
+      },
+
+      buildFloatingChoiceShapeSVG: function (shapeType, fillHex, idx, lightAngleDeg = 135) {
+        const rad = (lightAngleDeg * Math.PI) / 180;
+        const lx = Math.cos(rad), ly = Math.sin(rad);
+        const sx = (-lx * 4.5).toFixed(1), sy = (ly * 4.5).toFixed(1);
+        const hx = (lx * 13).toFixed(1), hy = (-ly * 13).toFixed(1);
+        const hex = String(fillHex || PALETTE_5[idx % PALETTE_5.length]);
+
+        // 밝은 색상(#FAF7F2, #E7BEAC, #FFCA3A 등) 위에서는 진한 남색 글자, 진한 색상 위에서는 흰색 글자 사용
+        let lum = 0.3;
+        if (/^#[0-9a-fA-F]{6}$/.test(hex)) {
+          const r = parseInt(hex.slice(1, 3), 16) / 255;
+          const g = parseInt(hex.slice(3, 5), 16) / 255;
+          const b = parseInt(hex.slice(5, 7), 16) / 255;
+          lum = 0.299 * r + 0.587 * g + 0.114 * b;
+        }
+        const textCol = lum > 0.62 ? '#322942' : '#FFFFFF';
+        const num = idx + 1;
+
+        if (shapeType === 'square') {
+          return `
+            <svg viewBox="0 0 88 88" width="78" height="78" aria-hidden="true">
+              <rect x="${15 + Number(sx)}" y="${15 + Number(sy)}" width="56" height="56" rx="15" fill="#322942" fill-opacity="0.80"/>
+              <rect x="14" y="14" width="56" height="56" rx="15" fill="${hex}" stroke="#322942" stroke-width="3.2"/>
+              <rect x="${22 + Number(hx) * 0.35}" y="${22 + Number(hy) * 0.35}" width="9" height="9" rx="2.5" fill="#FFFFFF" fill-opacity="0.92"/>
+              <text x="42" y="51" text-anchor="middle" font-size="27" font-weight="900" fill="${textCol}">${num}</text>
+            </svg>
+          `;
+        }
+        if (shapeType === 'triangle') {
+          const tx = Number(sx), ty = Number(sy);
+          const hlx = 38 + Number(hx) * 0.35, hly = 30 + Number(hy) * 0.25;
+          return `
+            <svg viewBox="0 0 88 88" width="78" height="78" aria-hidden="true">
+              <polygon points="${44 + tx},${11 + ty} ${77 + tx},${71 + ty} ${11 + tx},${71 + ty}" fill="#322942" fill-opacity="0.80" stroke="#322942" stroke-width="4" stroke-linejoin="round"/>
+              <polygon points="43,10 75,69 11,69" fill="${hex}" stroke="#322942" stroke-width="3.4" stroke-linejoin="round"/>
+              <polygon points="${hlx},${hly} ${hlx + 5},${hly + 9} ${hlx - 5},${hly + 9}" fill="#FFFFFF" fill-opacity="0.92"/>
+              <text x="43" y="59" text-anchor="middle" font-size="25" font-weight="900" fill="${textCol}">${num}</text>
+            </svg>
+          `;
+        }
+        return `
+          <svg viewBox="0 0 88 88" width="78" height="78" aria-hidden="true">
+            <circle cx="${44 + Number(sx)}" cy="${44 + Number(sy)}" r="29" fill="#322942" fill-opacity="0.80"/>
+            <circle cx="43" cy="43" r="29" fill="${hex}" stroke="#322942" stroke-width="3.2"/>
+            <circle cx="${32 + Number(hx) * 0.28}" cy="${30 + Number(hy) * 0.28}" r="5.2" fill="#FFFFFF" fill-opacity="0.94"/>
+            <text x="43" y="52" text-anchor="middle" font-size="27" font-weight="900" fill="${textCol}">${num}</text>
+          </svg>
+        `;
+      },
+
+      spawnChoiceBurstParticles: function (btnEl, shapeType, fillHex) {
+        const layer = document.getElementById('dateFxLayer');
+        const stage = document.querySelector('#worldDateRoot .vn-date-stage');
+        if (!layer || !stage || !btnEl) return;
+        const orb = btnEl.querySelector('.vn-float-shape-orb') || btnEl;
+        const sRect = stage.getBoundingClientRect();
+        const oRect = orb.getBoundingClientRect();
+        const cx = (oRect.left - sRect.left) + oRect.width * 0.5;
+        const cy = (oRect.top - sRect.top) + oRect.height * 0.5;
+
+        const ring = document.createElement('div');
+        ring.className = `vn-pop-ring shape-${shapeType || 'circle'}`;
+        ring.style.left = cx + 'px';
+        ring.style.top = cy + 'px';
+        ring.style.borderColor = fillHex || '#8F1346';
+        layer.appendChild(ring);
+        setTimeout(() => ring.remove(), 460);
+
+        const count = 9;
+        for (let i = 0; i < count; i++) {
+          const ang = (Math.PI * 2 * i) / count + (Math.random() - 0.5) * 0.35;
+          const dist = 48 + Math.random() * 44;
+          const dx = Math.round(Math.cos(ang) * dist) + 'px';
+          const dy = Math.round(Math.sin(ang) * dist) + 'px';
+          const p = document.createElement('div');
+          p.className = 'vn-pop-particle';
+          p.style.left = cx + 'px';
+          p.style.top = cy + 'px';
+          p.style.setProperty('--dx', dx);
+          p.style.setProperty('--dy', dy);
+          const pCol = i % 3 === 0 ? '#FFCA3A' : (i % 3 === 1 ? (fillHex || '#1FAB95') : '#8F1346');
+          const sz = 12 + (i % 3) * 4;
+          if (shapeType === 'square') {
+            p.innerHTML = `<svg width="${sz}" height="${sz}" viewBox="0 0 20 20"><rect x="2" y="2" width="16" height="16" rx="4" fill="${pCol}" stroke="#322942" stroke-width="2.5"/></svg>`;
+          } else if (shapeType === 'triangle') {
+            p.innerHTML = `<svg width="${sz}" height="${sz}" viewBox="0 0 20 20"><polygon points="10,2 18,17 2,17" fill="${pCol}" stroke="#322942" stroke-width="2.2" stroke-linejoin="round"/></svg>`;
+          } else {
+            p.innerHTML = `<svg width="${sz}" height="${sz}" viewBox="0 0 20 20"><circle cx="10" cy="10" r="7.5" fill="${pCol}" stroke="#322942" stroke-width="2.5"/></svg>`;
+          }
+          layer.appendChild(p);
+          setTimeout(() => p.remove(), 520);
+        }
+      },
 
       buildScenario: function (ch) {
         return [
@@ -3163,6 +3296,7 @@
 
       mount: function () {
         this.clearTyping();
+        this.clearChoiceTimers();
         const myChar = getSelectedArtwork();
         this.startNewDate(myChar);
       },
@@ -3176,6 +3310,7 @@
 
       startNewDate: function (charArt) {
         this.clearTyping();
+        this.clearChoiceTimers();
         const targetArt = charArt || getSelectedArtwork();
         if (targetArt && targetArt.id) STATE_STORE.selectedArtId = targetArt.id;
         const chProf = deriveDateProfile(targetArt);
@@ -3191,7 +3326,8 @@
           fullLine: scenario[0].question,
           typedCount: 0,
           lastDelta: null,
-          chosenRecord: []
+          chosenRecord: [],
+          isChoosing: false
         };
         this.renderUI();
         this.startTyping();
@@ -3270,12 +3406,15 @@
         }
         if (st.subPhase === 'question') {
           st.subPhase = 'choices';
+          st.isChoosing = false;
           this.renderUI();
+          this.schedulePopAudioSequence(3);
         } else if (st.subPhase === 'reaction') {
           if (st.step < st.scenario.length) {
             st.step += 1;
             const sc = st.scenario[st.step - 1];
             st.subPhase = 'question';
+            st.isChoosing = false;
             st.mood = st.score >= 100 ? 'maxjoy' : sc.mood;
             st.speaker = st.char.name;
             st.fullLine = sc.question;
@@ -3289,35 +3428,59 @@
         }
       },
 
-      chooseOption: function (idx) {
+      chooseOption: function (idx, btnEl) {
         const st = this.state;
-        if (!st || st.subPhase !== 'choices') return;
+        if (!st || st.subPhase !== 'choices' || st.isChoosing) return;
         const sc = st.scenario[st.step - 1];
         const opt = sc.choices[idx];
         if (!opt) return;
 
-        const prevScore = st.score;
-        st.score = Math.max(0, Math.min(100, st.score + opt.delta));
-        st.lastDelta = opt.delta;
-        st.chosenRecord.push({ topic: sc.topic, delta: opt.delta });
-        const hitMax = st.score >= 100;
-        st.mood = hitMax ? 'maxjoy' : opt.mood;
-        st.speaker = st.char.name;
-        st.fullLine = (hitMax && st.step < st.scenario.length)
-          ? `${opt.reply} 💖 호감도 100% 가득 찼어요! 주인님 최고!! 🎉`
-          : (hitMax ? `주인님 최고!! 💖 호감도 100% 가득 채워주셔서 세상에서 제일 행복해요!! 🎉👑` : opt.reply);
-        st.subPhase = 'reaction';
-        st.typedCount = 0;
+        st.isChoosing = true;
+        this.clearChoiceTimers();
 
-        this.renderUI();
-        this.spawnDeltaPopup(opt.delta, hitMax ? '👑' : opt.fx, hitMax && prevScore < 100);
-        if (global.MongmongAudio) {
-          global.MongmongAudio.playSfx(hitMax ? 'maxJoy' : (opt.delta > 0 ? 'choiceGood' : 'choiceBad'));
-        }
-        if (hitMax && prevScore < 100) {
-          showToast(`💖 호감도 100% 달성! '${st.char.name}'이(가) "주인님 최고!!" 하며 기뻐해요!`);
-        }
-        this.startTyping();
+        const cd = (st.char && st.char.art && st.char.art.characterData) || (st.char && st.char.art) || {};
+        const shapeType = cd.shapeType || 'circle';
+        const palette = (Array.isArray(cd.customColors) && cd.customColors.length) ? cd.customColors : PALETTE_5;
+        const fillHex = palette[idx % palette.length];
+
+        if (global.MongmongAudio) global.MongmongAudio.playSfx('bubbleBurst');
+
+        const wraps = document.querySelectorAll('#vnChoicesLayer .vn-float-choice-wrap');
+        wraps.forEach((w, wIdx) => {
+          if (wIdx === idx) w.classList.add('is-bursting');
+          else w.classList.add('is-dismissing');
+        });
+        const targetBtn = btnEl || (wraps[idx] && wraps[idx].querySelector('.vn-float-choice'));
+        this.spawnChoiceBurstParticles(targetBtn, shapeType, fillHex);
+
+        this.choiceBurstTimer = setTimeout(() => {
+          this.choiceBurstTimer = null;
+          if (!this.state || this.state !== st) return;
+
+          const prevScore = st.score;
+          st.score = Math.max(0, Math.min(100, st.score + opt.delta));
+          st.lastDelta = opt.delta;
+          st.chosenRecord.push({ topic: sc.topic, delta: opt.delta });
+          const hitMax = st.score >= 100;
+          st.mood = hitMax ? 'maxjoy' : opt.mood;
+          st.speaker = st.char.name;
+          st.fullLine = (hitMax && st.step < st.scenario.length)
+            ? `${opt.reply} 💖 호감도 100% 가득 찼어요! 주인님 최고!! 🎉`
+            : (hitMax ? `주인님 최고!! 💖 호감도 100% 가득 채워주셔서 세상에서 제일 행복해요!! 🎉👑` : opt.reply);
+          st.subPhase = 'reaction';
+          st.isChoosing = false;
+          st.typedCount = 0;
+
+          this.renderUI();
+          this.spawnDeltaPopup(opt.delta, hitMax ? '👑' : opt.fx, hitMax && prevScore < 100);
+          if (global.MongmongAudio) {
+            global.MongmongAudio.playSfx(hitMax ? 'maxJoy' : (opt.delta > 0 ? 'choiceGood' : 'choiceBad'));
+          }
+          if (hitMax && prevScore < 100) {
+            showToast(`💖 호감도 100% 달성! '${st.char.name}'이(가) "주인님 최고!!" 하며 기뻐해요!`);
+          }
+          this.startTyping();
+        }, 360);
       },
 
       spawnDeltaPopup: function (delta, emoji, isMaxBurst = false) {
@@ -3369,12 +3532,17 @@
           footerHint = '대사를 클릭하면 대답 선택지가 열립니다';
           arrowLabel = '대답하기 ▶';
         } else if (st.subPhase === 'choices') {
-          footerHint = '우측에서 몽몽이에게 건넬 말을 선택하세요';
+          footerHint = '캐릭터 주변에 떠다니는 도형(1·2·3) 중 하나를 눌러 선택하세요!';
           arrowLabel = '';
         } else if (st.subPhase === 'reaction') {
           footerHint = st.step < totalSteps ? '클릭하면 다음 이야기로 넘어갑니다' : '클릭하면 대화 결과를 확인합니다';
           arrowLabel = st.step < totalSteps ? '다음 단계 ▶' : '결과 보기 ▶';
         }
+
+        const cd = (st.char && st.char.art && st.char.art.characterData) || (st.char && st.char.art) || {};
+        const shapeType = cd.shapeType || 'circle';
+        const shapePalette = (Array.isArray(cd.customColors) && cd.customColors.length) ? cd.customColors : PALETTE_5;
+        const lightAngle = cd.lightAngleDeg !== undefined ? cd.lightAngleDeg : 135;
 
         root.innerHTML = `
           <div class="vn-date-stage">
@@ -3410,22 +3578,30 @@
 
             ${pct >= 100 ? `<div class="vn-max-joy-banner" id="vnMaxJoyBanner">💖 호감도 100% MAX! "${st.char.name}: 주인님 최고!!" 🎉</div>` : ''}
 
-            <!-- 중앙 대형 스탠딩 캐릭터 (사용자의 3D 몽몽이 · 상반신 75~80% · 하반신은 대화창 뒤 가림) -->
+            <!-- 중앙 대형 스탠딩 캐릭터 (팔·머리·몸통 전체가 잘리지 않는 와이드 3D 캔버스) -->
             <div class="vn-char-slot mood-${st.mood || 'happy'}">
-              <canvas id="dateVnCanvas" class="vn-char-canvas" width="760" height="760"></canvas>
+              <canvas id="dateVnCanvas" class="vn-char-canvas" width="1160" height="740"></canvas>
             </div>
 
             <!-- 호감도 증감 팝업 FX -->
             <div id="dateFxLayer" class="vn-fx-layer"></div>
 
-            <!-- 대사 선택지 3개 (캐릭터 얼굴을 가리지 않도록 우측 세로 정렬) -->
+            <!-- 떠다니는 대사 선택지 3개 (몽몽이 기본요소 형태 반영 · 1→2→3 순차 '퐁' 등장 · 클릭 시 버스트) -->
             ${st.subPhase === 'choices' ? `
-              <div class="vn-choices-stack" id="vnChoicesStack">
+              <div class="vn-choices-layer" id="vnChoicesLayer" data-shape="${shapeType}">
                 ${sc.choices.map((ch, idx) => `
-                  <button type="button" class="vn-choice-card" onclick="MongmongWorld.Date.chooseOption(${idx})">
-                    <span class="vn-choice-num">${idx + 1}</span>
-                    <span>${ch.label}</span>
-                  </button>
+                  <div class="vn-float-choice-wrap pos-${idx}" id="vnChoiceWrap-${idx}" data-choice-idx="${idx}">
+                    <div class="vn-float-pop">
+                      <div class="vn-float-bob">
+                        <button type="button" class="vn-float-choice shape-${shapeType}" onclick="MongmongWorld.Date.chooseOption(${idx}, this)" aria-label="${idx + 1}번 선택지: ${ch.label.replace(/"/g, '&quot;')}">
+                          <div class="vn-float-shape-orb">
+                            ${this.buildFloatingChoiceShapeSVG(shapeType, shapePalette[idx % shapePalette.length], idx, lightAngle)}
+                          </div>
+                          <div class="vn-float-label-pill">${ch.label}</div>
+                        </button>
+                      </div>
+                    </div>
+                  </div>
                 `).join('')}
               </div>
             ` : ''}
@@ -3465,10 +3641,10 @@
         `;
 
         renderMongmongOnCanvas(document.getElementById('dateVnCanvas'), st.char.art, {
-          zoom: 1.38,
+          zoom: 1.02,
           focusFace: true,
-          faceTargetYFrac: 0.33,
-          rotAmp: st.mood === 'maxjoy' ? 0.30 : 0.22,
+          faceTargetYFrac: 0.42,
+          rotAmp: st.mood === 'maxjoy' ? 0.28 : 0.20,
           dateMood: st.mood || 'happy',
           mouthOpenRatio: (st.typedCount < st.fullLine.length) ? 0.42 : 0
         });
