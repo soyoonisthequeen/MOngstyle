@@ -250,9 +250,9 @@
   };
 
   const BATTLE_ITEMS = [
-    { id: 'candy', name: '피치 에너지 캔디', desc: 'HP +35 회복', effect: 'heal', value: 35, icon: '🍬', color: '#8F1346' },
-    { id: 'battery', name: '민트 에너지 스파크', desc: 'EN +45 충전', effect: 'en', value: 45, icon: '🔋', color: '#1FAB95' },
-    { id: 'prism', name: '프리즘 공격 부스터', desc: '이번 배틀 ATK +6', effect: 'atk', value: 6, icon: '💎', color: '#117EAD' }
+    { id: 'candy', name: '피치 에너지 캔디', desc: 'HP +55 회복', effect: 'heal', value: 55, icon: '🍬', color: '#8F1346' },
+    { id: 'battery', name: '민트 에너지 스파크', desc: 'EN +60 충전', effect: 'en', value: 60, icon: '🔋', color: '#1FAB95' },
+    { id: 'prism', name: '프리즘 공격 부스터', desc: '이번 배틀 ATK +8', effect: 'atk', value: 8, icon: '💎', color: '#117EAD' }
   ];
 
   // ── 소개팅 질문 & 성격/취향 ──
@@ -2894,10 +2894,14 @@
         this.clearPromptTyping();
         const pProf = deriveBattleProfile(playerArt);
         const rProf = deriveBattleProfile(rivalArt);
+        const pMaxHp = Math.round(pProf.maxHp * 1.25);
+        const pAtk = Math.round(pProf.atk * 1.15);
+        const rMaxHp = Math.max(70, Math.round(rProf.maxHp * 0.85));
+        const rAtk = Math.max(15, Math.round(rProf.atk * 0.78));
         this.fxParticles = [];
         this.state = {
-          player: { ...pProf, hp: pProf.maxHp, en: 45, guarding: false },
-          rival: { ...rProf, hp: rProf.maxHp, en: 45, guarding: false },
+          player: { ...pProf, maxHp: pMaxHp, hp: pMaxHp, atk: pAtk, en: 60, guarding: false },
+          rival: { ...rProf, maxHp: rMaxHp, hp: rMaxHp, atk: rAtk, en: 25, guarding: false },
           subMenu: null, // null | 'ATTACK' | 'SKILL' | 'ITEM' | 'SWITCH'
           selectedMainCmd: 'ATTACK',
           busy: false,
@@ -2945,8 +2949,10 @@
         const nextArt = getAllAvailableMongmongs().find(a => a.id === artId);
         if (!nextArt || nextArt.id === st.player.art.id) return;
         const prof = deriveBattleProfile(nextArt);
+        const pMaxHp = Math.round(prof.maxHp * 1.25);
+        const pAtk = Math.round(prof.atk * 1.15);
         STATE_STORE.selectedArtId = nextArt.id;
-        st.player = { ...prof, hp: prof.maxHp, en: 45, guarding: false };
+        st.player = { ...prof, maxHp: pMaxHp, hp: pMaxHp, atk: pAtk, en: 60, guarding: false };
         if (st.matchStats && !st.matchStats.actionsUsed.includes('switch')) st.matchStats.actionsUsed.push('switch');
         st.subMenu = null;
         st.busy = true;
@@ -3008,11 +3014,12 @@
         if (skill.kind === 'guard') {
           st.player.guarding = true;
           ms.usedGuard = true;
-          const heal = 10;
+          const heal = 18;
           st.player.hp = Math.min(st.player.maxHp, st.player.hp + heal);
+          st.player.en = Math.min(100, st.player.en + 10);
           this.spawnBattleFx('shield', 'left', '#1FAB95');
           if (global.MongmongAudio) global.MongmongAudio.playSfx('guard');
-          st.promptText = `🛡️ ${st.player.name}의 [${skill.name}]! 피해 65% 방어 & HP +${heal}`;
+          st.promptText = `🛡️ ${st.player.name}의 [${skill.name}]! 피해 75% 방어 & HP +${heal}`;
           this.updateBarsAndPrompt(st.player.art);
         } else {
           if (pCanvas) pCanvas.classList.add('lunge-right');
@@ -3022,11 +3029,11 @@
           const aff = GrowthEngine.getShapeAffinity(pShape, rShape);
           if (aff.relation === 'adv') ms.usedAffinityAdv = true;
 
-          const raw = (st.player.atk * skill.power * aff.mult) - st.rival.def * 0.35;
-          const crit = Math.random() < (skill.id === 'ult' ? 0.35 : 0.16);
-          let dmg = Math.max(8, Math.round(raw * (crit ? 1.35 : 1.0)));
+          const raw = (st.player.atk * skill.power * 1.14 * aff.mult) - st.rival.def * 0.28;
+          const crit = Math.random() < (skill.id === 'ult' ? 0.42 : 0.22);
+          let dmg = Math.max(12, Math.round(raw * (crit ? 1.35 : 1.0)));
           if (st.rival.guarding) {
-            dmg = Math.max(4, Math.round(dmg * 0.35));
+            dmg = Math.max(6, Math.round(dmg * 0.45));
             st.rival.guarding = false;
           }
           st.rival.hp = Math.max(0, st.rival.hp - dmg);
@@ -3074,9 +3081,18 @@
         const arena = document.getElementById('battleArena');
 
         const usable = st.rival.skills.filter(s => st.rival.en >= s.cost);
-        let chosen = usable.find(s => s.id === 'ult') || usable[Math.floor(Math.random() * usable.length)] || st.rival.skills[0];
-        if (st.rival.hp < st.rival.maxHp * 0.35 && Math.random() < 0.35) {
-          chosen = st.rival.skills.find(s => s.kind === 'guard') || chosen;
+        const basicS = usable.find(s => s.id === 'basic') || st.rival.skills[0];
+        const specS = usable.find(s => s.id === 'special');
+        const guardS = usable.find(s => s.kind === 'guard');
+        const ultS = usable.find(s => s.id === 'ult');
+        let chosen = basicS;
+        const roll = Math.random();
+        if (ultS && st.rival.hp < st.rival.maxHp * 0.55 && roll < 0.22) {
+          chosen = ultS;
+        } else if (guardS && st.rival.hp < st.rival.maxHp * 0.4 && roll < 0.42) {
+          chosen = guardS;
+        } else if (specS && roll < 0.38) {
+          chosen = specS;
         }
 
         st.rival.guarding = false;
@@ -3084,16 +3100,16 @@
 
         if (chosen.kind === 'guard') {
           st.rival.guarding = true;
-          st.rival.hp = Math.min(st.rival.maxHp, st.rival.hp + 10);
+          st.rival.hp = Math.min(st.rival.maxHp, st.rival.hp + 8);
           this.spawnBattleFx('shield', 'right', '#1FAB95');
           if (global.MongmongAudio) global.MongmongAudio.playSfx('guard');
           st.promptText = `🛡️ 상대 ${st.rival.name}의 [${chosen.name}]! 방어 태세!`;
           this.updateBarsAndPrompt(st.rival.art);
         } else {
           if (rCanvas) rCanvas.classList.add('lunge-left');
-          let dmg = Math.max(7, Math.round(st.rival.atk * chosen.power - st.player.def * 0.36));
+          let dmg = Math.max(5, Math.round(st.rival.atk * chosen.power * 0.78 - st.player.def * 0.42));
           if (st.player.guarding) {
-            dmg = Math.max(3, Math.round(dmg * 0.35));
+            dmg = Math.max(2, Math.round(dmg * 0.25));
             st.player.guarding = false;
           }
           st.player.hp = Math.max(0, st.player.hp - dmg);
