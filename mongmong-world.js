@@ -366,9 +366,9 @@
   // HIDDEN GROWTH ENGINE & EXHIBITION AWARD JUDGMENT (비공개 육성 · 균형 심사)
   // ═══════════════════════════════════════════════════════════════════════════
   const PROFESSORS_PANEL = [
-    { id: 'prof_kim', name: '김조형 교수', role: '입체 조형 · 실전 퍼포먼스 심사', icon: '🏛️', badgeBg: '#8F1346' },
-    { id: 'prof_park', name: '박스타일 교수', role: '뷰티 · 룩 조합 & 미학 심사', icon: '🎨', badgeBg: '#117EAD' },
-    { id: 'prof_lee', name: '이교감 교수', role: '캐릭터 서사 · 교감 깊이 심사', icon: '💫', badgeBg: '#1FAB95' }
+    { id: 'prof_kim', sheetNo: '01', axisKey: 'combat', name: '김조형 교수', role: '입체 조형 · 실전 퍼포먼스 심사', icon: '🏛️', badgeBg: '#8F1346' },
+    { id: 'prof_park', sheetNo: '02', axisKey: 'fashion', name: '박스타일 교수', role: '뷰티 · 룩 조합 & 미학 심사', icon: '🎨', badgeBg: '#147B8C' },
+    { id: 'prof_lee', sheetNo: '03', axisKey: 'bond', name: '이교감 교수', role: '캐릭터 서사 · 교감 깊이 심사', icon: '💫', badgeBg: '#2C2339' }
   ];
 
   const GrowthEngine = {
@@ -738,6 +738,9 @@
     },
 
     refreshDebugPanel: function () {
+      if (typeof MongmongWorld !== 'undefined' && MongmongWorld.syncGrowthAtmosphere) {
+        MongmongWorld.syncGrowthAtmosphere(STATE_STORE.selectedArtId);
+      }
       const el = document.getElementById('worldGrowthDebugPanel');
       if (!el || !el.classList.contains('visible')) return;
       const r = this.debugInspect(STATE_STORE.selectedArtId);
@@ -2511,6 +2514,7 @@
 
     init: function () {
       loadPersistedState();
+      this.bindCursorLight();
       if (!this._debugShortcutBound) {
         this._debugShortcutBound = true;
         global.addEventListener('keydown', (e) => {
@@ -2522,6 +2526,89 @@
       }
     },
     Growth: GrowthEngine,
+
+    // 마우스 커서 광원 연동 -> 80% 하드 그림자 & 하이라이트 포인트 실시간 이동
+    bindCursorLight: function () {
+      if (this._cursorLightBound) return;
+      this._cursorLightBound = true;
+      const shell = document.getElementById('viewMongmongWorld');
+      if (!shell) return;
+      let pending = false;
+      let lastX = window.innerWidth * 0.25;
+      let lastY = window.innerHeight * 0.25;
+      const updateLightVars = () => {
+        pending = false;
+        const w = Math.max(1, window.innerWidth);
+        const h = Math.max(1, window.innerHeight);
+        const nx = (lastX / w - 0.5) * 2;
+        const ny = (lastY / h - 0.5) * 2;
+        const sx = Math.max(-11, Math.min(11, -nx * 9.0));
+        const sy = Math.max(-11, Math.min(11, -ny * 9.0 + 2.5));
+        const hx = Math.max(6, Math.min(24, 14 + nx * 6));
+        const hy = Math.max(6, Math.min(24, 12 + ny * 5));
+        shell.style.setProperty('--w-lx', nx.toFixed(3));
+        shell.style.setProperty('--w-ly', ny.toFixed(3));
+        shell.style.setProperty('--w-sx', sx.toFixed(1) + 'px');
+        shell.style.setProperty('--w-sy', sy.toFixed(1) + 'px');
+        shell.style.setProperty('--w-sx-sm', (sx * 0.52).toFixed(1) + 'px');
+        shell.style.setProperty('--w-sy-sm', (sy * 0.52).toFixed(1) + 'px');
+        shell.style.setProperty('--w-hx', hx.toFixed(1) + '%');
+        shell.style.setProperty('--w-hy', hy.toFixed(1) + '%');
+      };
+      shell.addEventListener('pointermove', (e) => {
+        lastX = e.clientX;
+        lastY = e.clientY;
+        if (!pending) {
+          pending = true;
+          requestAnimationFrame(updateLightVars);
+        }
+      }, { passive: true });
+    },
+
+    // 숨겨진 능력치 수준에 따라 배경·프레임 상단 기하 도형 밀도와 부유 높이를 간접 조절
+    syncGrowthAtmosphere: function (artId) {
+      const container = document.getElementById('worldSculptOrbits');
+      const shell = document.getElementById('viewMongmongWorld');
+      const targetArt = artId || (getSelectedArtwork() && getSelectedArtwork().id);
+      if (!container || !targetArt) return;
+      const gp = GrowthEngine.getGrowthProfile(targetArt);
+      const tier = gp.auraTier || 0;
+      if (shell) shell.dataset.growthTier = String(tier);
+      if (container.dataset.renderedTier === String(tier)) return;
+      container.dataset.renderedTier = String(tier);
+
+      const presets = {
+        0: [
+          { left: '2%', top: '80%', op: 0.12, items: [{ w: 54, r: '50%', bg: '#E7BEAC' }, { w: 28, r: '50%', bg: '#2C2339', ml: -12, mt: 18 }] },
+          { left: '91%', top: '82%', op: 0.12, items: [{ w: 48, r: '10px', bg: '#147B8C' }] }
+        ],
+        1: [
+          { left: '2.5%', top: '62%', op: 0.16, items: [{ w: 68, r: '50%', bg: '#E7BEAC' }, { w: 36, r: '50%', bg: '#8F1346', ml: -14, mt: 24 }] },
+          { left: '90%', top: '58%', op: 0.16, items: [{ w: 58, r: '12px', bg: '#147B8C' }, { w: 32, r: '50%', bg: '#E7BEAC', ml: -12, mt: -20 }] },
+          { left: '48%', top: '84%', op: 0.13, items: [{ w: 42, r: '50%', bg: '#2C2339' }] }
+        ],
+        2: [
+          { left: '2%', top: '24%', op: 0.20, items: [{ w: 76, r: '50%', bg: '#E7BEAC' }, { w: 44, r: '50%', bg: '#8F1346', ml: -16, mt: 26 }] },
+          { left: '91%', top: '28%', op: 0.20, items: [{ w: 66, r: '12px', bg: '#147B8C' }, { w: 38, r: '50%', bg: '#E7BEAC', ml: -14, mt: -22 }] },
+          { left: '4%', top: '76%', op: 0.16, items: [{ w: 54, r: '10px', bg: '#2C2339' }, { w: 30, r: '50%', bg: '#147B8C', ml: -10, mt: 16 }] },
+          { left: '89%', top: '78%', op: 0.16, items: [{ w: 62, r: '50%', bg: '#8F1346' }] }
+        ],
+        3: [
+          { left: '2%', top: '12%', op: 0.24, items: [{ w: 84, r: '50%', bg: '#E7BEAC' }, { w: 50, r: '50%', bg: '#8F1346', ml: -18, mt: 28 }, { w: 24, r: '50%', bg: '#FFFFFF', ml: -10, mt: -20 }] },
+          { left: '42%', top: '6%', op: 0.19, items: [{ w: 48, r: '50%', bg: '#147B8C' }, { w: 30, r: '10px', bg: '#E7BEAC', ml: -12, mt: 14 }] },
+          { left: '91%', top: '14%', op: 0.24, items: [{ w: 74, r: '14px', bg: '#147B8C' }, { w: 44, r: '50%', bg: '#8F1346', ml: -16, mt: -22 }] },
+          { left: '3%', top: '74%', op: 0.18, items: [{ w: 58, r: '10px', bg: '#2C2339' }, { w: 34, r: '50%', bg: '#E7BEAC', ml: -12, mt: 18 }] },
+          { left: '90%', top: '76%', op: 0.19, items: [{ w: 68, r: '50%', bg: '#8F1346' }, { w: 34, r: '50%', bg: '#147B8C', ml: -12, mt: -18 }] }
+        ]
+      };
+
+      const clusters = presets[tier] || presets[0];
+      container.innerHTML = clusters.map(cl => `
+        <div class="world-orbit-cluster" style="left:${cl.left};top:${cl.top};opacity:${cl.op};">
+          ${cl.items.map(it => `<div class="world-orbit-shape" style="width:${it.w}px;height:${it.w}px;border-radius:${it.r};background:${it.bg};margin-left:${it.ml || 0}px;margin-top:${it.mt || 0}px;"></div>`).join('')}
+        </div>
+      `).join('');
+    },
 
     enterFromClick: function (artData, clientX, clientY) {
       if (this.isTransitioning) return;
@@ -2662,6 +2749,7 @@
       else if (modeName === 'date') this.Date.mount();
       else if (modeName === 'dressup') this.DressUp.mount();
       else if (modeName === 'exhibition') this.Exhibition.mount();
+      this.syncGrowthAtmosphere(art.id);
       GrowthEngine.refreshDebugPanel();
     },
 
@@ -2736,6 +2824,7 @@
 
       const c = document.getElementById('worldHubCanvas');
       if (c) renderMongmongOnCanvas(c, art, { zoom: 1.18, growthAuraTier: gp.auraTier, isEyeSmile: gp.isReady });
+      this.syncGrowthAtmosphere(art.id);
     },
 
     startLoop: function () {
@@ -4555,22 +4644,40 @@
                 `}
 
                 <div class="exh-jury-list">
-                  ${PROFESSORS_PANEL.map(p => `
-                    <div class="exh-prof-card">
-                      <div class="exh-prof-head">
-                        <span class="exh-prof-avatar" style="background:${p.badgeBg};color:#FFFFFF;">${p.icon}</span>
-                        <div>
-                          <div style="font-size:14px;font-weight:900;color:#322942;">${p.name}</div>
-                          <div style="font-size:11px;font-weight:800;color:#5B506D;">${p.role}</div>
+                  ${PROFESSORS_PANEL.map((p, idx) => {
+                    let stampText = '';
+                    let stampTone = 'tone-b';
+                    if (isCeremony && res && res.statsSnapshot) {
+                      const val = res.statsSnapshot[p.axisKey] || 0;
+                      if (val >= 58) { stampText = '[S] 탁월'; stampTone = 'tone-s'; }
+                      else if (val >= 28) { stampText = '[A] 우수'; stampTone = 'tone-a'; }
+                      else { stampText = '[!] 보완'; stampTone = 'tone-b'; }
+                    }
+                    return `
+                      <div class="exh-prof-card">
+                        <div class="exh-sheet-meta">
+                          <span>EVAL SHEET · ${p.sheetNo}</span>
+                          <span>${isCeremony ? 'VERIFIED' : (isJudging ? 'REVIEWING' : 'STANDBY')}</span>
+                        </div>
+                        <div class="exh-prof-row">
+                          <div class="exh-prof-head">
+                            <span class="exh-prof-avatar" style="background:${p.badgeBg};color:#FFFFFF;">${p.icon}</span>
+                            <div>
+                              <div style="font-size:15px;font-weight:900;color:#2C2339;">${p.name} <span style="font-size:12px;font-weight:800;color:#4F4461;margin-left:4px;">· ${p.role}</span></div>
+                            </div>
+                          </div>
+                          ${stampText ? `<span class="exh-stamp ${stampTone} delay-${idx}">${stampText}</span>` : ''}
+                        </div>
+                        <div class="exh-prof-comment-box">
+                          <div class="exh-prof-comment">
+                            ${isCeremony
+                              ? res.critiques[p.id]
+                              : (isJudging ? '꼼꼼하게 작품을 관찰하며 심사평을 작성하는 중…' : '심사를 시작하면 이 분야에서 몽몽이가 얼마나 성장했는지 들려드릴게요!')}
+                          </div>
                         </div>
                       </div>
-                      <div class="exh-prof-comment">
-                        ${isCeremony
-                          ? res.critiques[p.id]
-                          : (isJudging ? '꼼꼼하게 작품을 관찰하며 심사평을 작성하는 중…' : '심사를 시작하면 이 분야에서 몽몽이가 얼마나 성장했는지 들려드릴게요!')}
-                      </div>
-                    </div>
-                  `).join('')}
+                    `;
+                  }).join('')}
                 </div>
 
                 <div style="display:flex;gap:10px;flex-wrap:wrap;justify-content:flex-end;margin-top:4px;">
