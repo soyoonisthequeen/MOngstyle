@@ -197,18 +197,55 @@
     }
     .opening-bubble.is-thanks .opening-bubble-badge { background: #1FAB95; }
 
-    /* Scene 2 마우스 커서 & Click 이펙트 */
+    /* Scene 2 사용자 3회 클릭 안내 & Click 이펙트 */
+    #splashScreen.is-waiting-break {
+      cursor: pointer;
+    }
     .opening-cursor {
+      display: none;
+    }
+    .opening-tap-prompt {
       position: fixed;
-      left: 0;
-      top: 0;
-      z-index: 12;
-      width: 44px;
-      height: 44px;
-      pointer-events: none;
+      left: 50%;
+      bottom: 92px;
+      transform: translate(-50%, 10px) scale(0.92);
       opacity: 0;
-      transform: translate(-50%, -50%);
-      filter: drop-shadow(-4px 5px 0 rgba(50, 41, 66, 0.8));
+      pointer-events: none;
+      z-index: 15;
+      display: inline-flex;
+      align-items: center;
+      gap: 10px;
+      padding: 12px 24px;
+      border-radius: 999px;
+      border: 3px solid #322942;
+      background: #FFFDF9;
+      color: #322942;
+      font-size: 16px;
+      font-weight: 900;
+      box-shadow: -5px 6px 0 rgba(50, 41, 66, 0.86);
+      white-space: nowrap;
+      transition: opacity 0.25s ease, transform 0.25s cubic-bezier(0.22, 1.4, 0.36, 1);
+    }
+    .opening-tap-prompt.is-visible {
+      opacity: 1;
+      transform: translate(-50%, 0) scale(1);
+      animation: openingTapPulse 1.35s ease-in-out infinite;
+    }
+    .opening-tap-count {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      padding: 3px 11px;
+      border-radius: 999px;
+      background: #8F1346;
+      color: #FFFFFF;
+      font-family: ui-monospace, monospace;
+      font-size: 13.5px;
+      font-weight: 900;
+    }
+    @keyframes openingTapPulse {
+      0%, 100% { transform: translate(-50%, 0) scale(1); }
+      50% { transform: translate(-50%, -4px) scale(1.03); }
     }
     .opening-click-ring {
       position: fixed;
@@ -1207,82 +1244,219 @@
       background: #FFFFFF;
     }
 
-    /* 하단 — 5단계 제작 진행 기하학 버튼 바 (약 50% 확대 · 화이트 테두리 제거) */
+    /* 하단 중앙 — 반원 아치형 레트로 로터리 다이얼 내비게이션 (01~05 단계) */
     .sculpt-stage-bar {
       position: absolute;
-      bottom: 18px;
+      bottom: 0;
       left: 50%;
       transform: translateX(-50%);
+      width: 440px;
+      height: 222px;
       z-index: 22;
-      display: flex;
-      align-items: center;
-      gap: 0;
-      pointer-events: auto;
+      pointer-events: none;
+      user-select: none;
     }
-    .stage-step-btn {
+    .rotary-dial-stage {
       position: relative;
-      display: inline-flex;
-      align-items: center;
-      gap: 10px;
-      padding: 14px 22px 14px 16px;
-      border-radius: 999px;
-      border: 2px solid #322942;
+      width: 100%;
+      height: 100%;
+      overflow: hidden;
+      pointer-events: none;
+    }
+    /* 상단 12시 활성 포인터 노치 */
+    .rotary-top-notch {
+      position: absolute;
+      left: 50%;
+      bottom: 204px;
+      transform: translateX(-50%);
+      width: 24px;
+      height: 16px;
+      z-index: 18;
+      pointer-events: none;
+      filter: drop-shadow(0 2px 0 rgba(50, 41, 66, 0.8));
+    }
+    /* 반원형 다이얼 베이스 원판 (하단 중앙에서 솟아오름) */
+    .rotary-wheel-disc {
+      position: absolute;
+      left: 50%;
+      bottom: -188px;
+      width: 400px;
+      height: 400px;
+      margin-left: -200px;
+      border-radius: 50%;
+      background: radial-gradient(circle at 50% 35%, #FFFDF9 0%, #F5EDE2 62%, #EADFD0 100%);
+      border: 3.5px solid #322942;
+      box-shadow:
+        0 -8px 24px rgba(50, 41, 66, 0.16),
+        inset 0 6px 0 rgba(255, 255, 255, 0.85),
+        inset 0 0 0 8px rgba(231, 190, 172, 0.35);
+      pointer-events: auto;
+      cursor: grab;
+      touch-action: none;
+    }
+    .rotary-wheel-disc:active { cursor: grabbing; }
+    .rotary-wheel-track-ring {
+      position: absolute;
+      inset: 42px;
+      border-radius: 50%;
+      border: 2px dashed rgba(50, 41, 66, 0.25);
+      pointer-events: none;
+    }
+    .rotary-wheel-rotor {
+      position: absolute;
+      inset: 0;
+      border-radius: 50%;
+      transform: rotate(var(--dial-rot, 38deg));
+      transition: transform 0.54s cubic-bezier(0.34, 1.48, 0.64, 1);
+      pointer-events: none;
+    }
+    .rotary-wheel-disc.is-dragging .rotary-wheel-rotor {
+      transition: none;
+    }
+    .stage-step-btn.rotary-hole-btn {
+      position: absolute;
+      left: 50%;
+      top: 50%;
+      width: 50px;
+      height: 50px;
+      margin: 0;
+      padding: 0;
+      border-radius: 50%;
+      border: 3px solid #322942;
       background: #FFFDF9;
       color: #322942;
       cursor: pointer;
-      margin-left: -6px;
-      z-index: 2;
-      box-shadow: var(--lx, -4px) var(--ly, 5px) 0 rgba(50, 41, 66, 0.8);
-      transition: transform 0.38s cubic-bezier(0.22, 1, 0.36, 1), background-color 0.3s ease, box-shadow 0.3s ease, z-index 0s;
-      white-space: nowrap;
+      pointer-events: auto;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      transform-origin: center center;
+      transform: translate(-50%, -50%) rotate(var(--slot-angle, 0deg)) translateY(-154px) scale(1);
+      box-shadow:
+        inset 0 3px 0 rgba(255, 255, 255, 0.9),
+        inset 0 -3px 6px rgba(50, 41, 66, 0.14),
+        0 4px 0 rgba(50, 41, 66, 0.78);
+      transition:
+        transform 0.26s cubic-bezier(0.34, 1.56, 0.64, 1),
+        background-color 0.24s ease,
+        box-shadow 0.22s ease,
+        color 0.22s ease;
+      z-index: 4;
     }
-    .stage-step-btn:first-child { margin-left: 0; }
-    .stage-step-btn[data-step="1"] .stage-step-num { background: #322942; color: #FFFFFF; }
-    .stage-step-btn[data-step="2"] .stage-step-num { background: #E7BEAC; color: #322942; }
-    .stage-step-btn[data-step="3"] .stage-step-num { background: #117EAD; color: #FFFFFF; }
-    .stage-step-btn[data-step="4"] .stage-step-num { background: #1FAB95; color: #FFFFFF; }
-    .stage-step-btn[data-step="5"] .stage-step-num { background: #8F1346; color: #FFFFFF; }
-
-    .stage-step-btn.completed {
-      background: #F4EDE4;
+    .stage-step-btn.rotary-hole-btn:hover {
+      transform: translate(-50%, -50%) rotate(var(--slot-angle, 0deg)) translateY(-161px) scale(1.16);
+      box-shadow:
+        inset 0 3px 0 rgba(255, 255, 255, 0.9),
+        0 7px 0 rgba(50, 41, 66, 0.85),
+        0 0 0 3.5px rgba(31, 171, 149, 0.45);
+      z-index: 10;
     }
-    .stage-step-btn.active {
-      transform: translateY(-10px) scale(1.14);
-      z-index: 12 !important;
-      background: #322942;
-      color: #FFFFFF;
-      border: 2px solid #322942;
-      box-shadow: -6px 9px 0 rgba(50, 41, 66, 0.85), 0 0 0 3.5px #1FAB95;
+    .stage-step-btn.rotary-hole-btn:active {
+      transform: translate(-50%, -50%) rotate(var(--slot-angle, 0deg)) translateY(-153px) scale(0.92);
+      box-shadow: inset 0 4px 8px rgba(50, 41, 66, 0.28), 0 1px 0 rgba(50, 41, 66, 0.75);
     }
-    .stage-step-btn.active[data-step="3"] { background: #117EAD; }
-    .stage-step-btn.active[data-step="4"] { background: #1FAB95; }
-    .stage-step-btn.active[data-step="5"] { background: #8F1346; }
-    .stage-step-btn.active .stage-step-num {
-      background: #FFFFFF;
-      color: #322942;
+    .stage-step-btn.rotary-hole-btn.completed {
+      background: #F0E6D8;
     }
-    .stage-step-num {
-      position: relative;
-      width: 36px; height: 36px;
+    .stage-step-btn.rotary-hole-btn.completed::after {
+      content: '';
+      position: absolute;
+      top: -3px;
+      right: -2px;
+      width: 11px;
+      height: 11px;
       border-radius: 50%;
-      background: #322942;
+      background: #1FAB95;
+      border: 2px solid #322942;
+    }
+    .stage-step-btn.rotary-hole-btn.active {
+      transform: translate(-50%, -50%) rotate(var(--slot-angle, 0deg)) translateY(-160px) scale(1.18);
+      z-index: 12 !important;
       color: #FFFFFF;
-      font-family: ui-monospace, monospace;
-      font-size: 14px;
-      font-weight: 900;
+      box-shadow:
+        inset 0 2px 0 rgba(255, 255, 255, 0.45),
+        0 6px 0 rgba(50, 41, 66, 0.88),
+        0 0 0 4px #FAF7F2,
+        0 0 0 7px #1FAB95;
+    }
+    .stage-step-btn.rotary-hole-btn.active[data-step="1"] { background: #322942; }
+    .stage-step-btn.rotary-hole-btn.active[data-step="2"] { background: #E7BEAC; color: #322942; }
+    .stage-step-btn.rotary-hole-btn.active[data-step="3"] { background: #117EAD; }
+    .stage-step-btn.rotary-hole-btn.active[data-step="4"] { background: #1FAB95; }
+    .stage-step-btn.rotary-hole-btn.active[data-step="5"] { background: #8F1346; }
+
+    .rotary-hole-face {
       display: inline-flex;
       align-items: center;
       justify-content: center;
-      flex-shrink: 0;
+      width: 100%;
+      height: 100%;
+      font-family: ui-monospace, SFMono-Regular, Menlo, monospace;
+      font-size: 16px;
+      font-weight: 900;
+      letter-spacing: -0.02em;
+      transform: rotate(calc(-1 * (var(--slot-angle, 0deg) + var(--dial-rot, 38deg))));
+      transition: transform 0.54s cubic-bezier(0.34, 1.48, 0.64, 1);
+      pointer-events: none;
     }
-    .stage-step-text {
+    .rotary-wheel-disc.is-dragging .rotary-hole-face {
+      transition: none;
+    }
+
+    /* 다이얼 중앙 정보 허브 (선택 또는 호버 단계의 한글/영문 타이틀 표시) */
+    .rotary-center-hub {
+      position: absolute;
+      left: 50%;
+      bottom: 8px;
+      transform: translateX(-50%);
+      width: 214px;
+      padding: 10px 14px 9px;
+      border-radius: 999px 999px 26px 26px;
+      background: #FFFDF9;
+      border: 2.5px solid #322942;
+      box-shadow: -3px 4px 0 rgba(50, 41, 66, 0.82);
       display: flex;
       flex-direction: column;
-      align-items: flex-start;
-      line-height: 1.18;
+      align-items: center;
+      text-align: center;
+      gap: 2px;
+      z-index: 14;
+      pointer-events: none;
+      transition: transform 0.22s ease, border-color 0.22s ease, background-color 0.22s ease;
     }
-    .stage-step-k { font-size: 15px; font-weight: 900; }
-    .stage-step-e { font-size: 11px; font-weight: 800; opacity: 0.85; letter-spacing: 0.05em; }
+    .rotary-center-hub.is-preview {
+      background: #F4FBF9;
+      border-color: #1FAB95;
+      transform: translateX(-50%) translateY(-2px);
+    }
+    .rotary-hub-badge {
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+      padding: 2px 10px;
+      border-radius: 999px;
+      background: #322942;
+      color: #FFFFFF;
+      font-family: ui-monospace, monospace;
+      font-size: 10.5px;
+      font-weight: 900;
+      letter-spacing: 0.06em;
+    }
+    .rotary-hub-k {
+      font-size: 14.5px;
+      font-weight: 900;
+      color: #322942;
+      line-height: 1.2;
+      margin-top: 2px;
+      white-space: nowrap;
+    }
+    .rotary-hub-e {
+      font-size: 10px;
+      font-weight: 800;
+      color: #6B617A;
+      letter-spacing: 0.07em;
+      white-space: nowrap;
+    }
 
     .art-chip {
       position: relative;
@@ -1696,19 +1870,19 @@
 
     .world-topbar {
       position: relative;
-      height: 86px;
+      height: 102px;
       flex-shrink: 0;
-      padding: 0 24px;
+      padding: 8px 28px 0;
       display: flex;
       align-items: center;
       justify-content: space-between;
-      gap: 14px;
+      gap: 16px;
       z-index: 20;
     }
     .world-brand {
       display: flex;
       align-items: center;
-      gap: 12px;
+      gap: 16px;
       min-width: 0;
     }
     .world-brand-cluster {
@@ -1718,11 +1892,11 @@
     }
     .world-sub-title {
       background: #FFFDF9;
-      border: 2px solid #322942;
-      padding: 8px 18px 8px 28px;
+      border: 2.5px solid #322942;
+      padding: 11px 24px 11px 36px;
       border-radius: 999px;
       position: relative;
-      font-size: 14px;
+      font-size: 16.5px;
       font-weight: 900;
       color: #322942;
       box-shadow: -4px 5px 0 rgba(50, 41, 66, 0.8);
@@ -1733,11 +1907,11 @@
     .world-sub-title::before {
       content: '';
       position: absolute;
-      left: 11px;
+      left: 14px;
       top: 50%;
       transform: translateY(-50%);
-      width: 9px;
-      height: 9px;
+      width: 11px;
+      height: 11px;
       border-radius: 50%;
       background: #1FAB95;
     }
@@ -1803,7 +1977,7 @@
       z-index: 5;
       overflow-y: auto;
       overflow-x: hidden;
-      padding: 8px 24px 24px;
+      padding: 10px 20px 18px;
     }
     .world-screen {
       display: none;
@@ -1812,73 +1986,86 @@
       min-height: 520px;
       animation: worldFadeUp 0.34s cubic-bezier(0.22, 1, 0.36, 1);
     }
-    .world-screen.active { display: flex; }
+    .world-screen.active {
+      display: flex;
+      align-items: center;
+      justify-content: center;
+    }
     @keyframes worldFadeUp {
       from { opacity: 0; transform: translateY(10px) scale(0.985); }
       to { opacity: 1; transform: translateY(0) scale(1); }
     }
 
-    /* ── 1. Hub (놀이공간 메인 — 겹쳐진 원형 스테이지 + 3개 기하 조형 메뉴) ── */
+    /* ── 1. Hub (놀이공간 메인 — 전체 스케일 업 + 여백 축소) ── */
     .world-hub-layout {
-      width: 100%;
-      max-width: 1320px;
+      width: 97%;
+      max-width: 1620px;
+      min-height: calc(100vh - 140px);
       margin: 0 auto;
       display: grid;
-      grid-template-columns: minmax(340px, 1.05fr) minmax(380px, 1.15fr);
-      gap: 28px;
+      grid-template-columns: minmax(460px, 1.02fr) minmax(540px, 1.08fr);
+      gap: 36px;
       align-items: center;
     }
     .world-room-card {
       position: relative;
       background: radial-gradient(circle at 50% 48%, #FFFFFF 0%, #FAF5EE 70%, #F0E3D6 135%);
-      border: 3px solid #322942;
+      border: 3.5px solid #322942;
       border-radius: 50%;
-      width: 508px;
-      height: 508px;
-      max-width: 92vw;
+      width: clamp(500px, 72vh, 670px);
+      height: clamp(500px, 72vh, 670px);
+      max-width: 94vw;
       margin: 0 auto;
-      box-shadow: -9px 12px 0 rgba(50, 41, 66, 0.82);
-      padding: 28px 26px;
+      box-shadow: -11px 14px 0 rgba(50, 41, 66, 0.84);
+      padding: 34px 32px;
       display: flex;
       flex-direction: column;
       align-items: center;
       justify-content: center;
-      gap: 10px;
+      gap: 12px;
+    }
+    .world-room-card .sculpt-tag-pill {
+      font-size: 14.5px;
+      padding: 7px 18px;
+    }
+    .world-room-card .sculpt-tag-pill .tag-dot {
+      width: 10px;
+      height: 10px;
     }
     .world-room-card::after {
       content: '';
       position: absolute;
       top: 10%;
       left: 14%;
-      width: 32px;
-      height: 32px;
+      width: 38px;
+      height: 38px;
       border-radius: 50%;
       background: rgba(255, 255, 255, 0.88);
       pointer-events: none;
     }
     .world-room-disc-accent1 {
       position: absolute;
-      left: -24px;
-      bottom: 42px;
-      width: 104px;
-      height: 104px;
+      left: -28px;
+      bottom: 50px;
+      width: 132px;
+      height: 132px;
       border-radius: 50%;
       background: #1FAB95;
       opacity: 0.72;
-      box-shadow: -6px 7px 0 rgba(50, 41, 66, 0.72);
+      box-shadow: -7px 8px 0 rgba(50, 41, 66, 0.72);
       z-index: -1;
       pointer-events: none;
     }
     .world-room-disc-accent2 {
       position: absolute;
-      right: -16px;
-      top: 32px;
-      width: 88px;
-      height: 88px;
-      border-radius: 10px;
+      right: -20px;
+      top: 38px;
+      width: 112px;
+      height: 112px;
+      border-radius: 14px;
       background: #8F1346;
       opacity: 0.72;
-      box-shadow: -6px 7px 0 rgba(50, 41, 66, 0.72);
+      box-shadow: -7px 8px 0 rgba(50, 41, 66, 0.72);
       z-index: -1;
       pointer-events: none;
     }
@@ -1887,15 +2074,16 @@
       z-index: 4;
       background: #FFFFFF;
       border: 2.5px solid #322942;
-      border-radius: 22px;
-      padding: 13px 22px;
-      font-size: 15.5px;
+      border-radius: 24px;
+      padding: 15px 26px;
+      font-size: 18.5px;
       font-weight: 900;
       color: #322942;
       box-shadow: -5px 6px 0 rgba(50, 41, 66, 0.82);
-      max-width: 90%;
+      max-width: 84%;
       text-align: center;
       margin-bottom: 4px;
+      word-break: keep-all;
     }
     .world-room-bubble::before {
       content: '';
@@ -1920,8 +2108,8 @@
     .world-hub-canvas {
       position: relative;
       z-index: 2;
-      width: 280px;
-      height: 280px;
+      width: clamp(290px, 38vh, 380px);
+      height: clamp(290px, 38vh, 380px);
       max-width: 100%;
       cursor: pointer;
       transition: transform 0.25s cubic-bezier(0.22, 1.4, 0.36, 1);
@@ -1931,19 +2119,19 @@
       position: relative;
       z-index: 3;
       display: flex;
-      gap: 6px;
+      gap: 8px;
       flex-wrap: wrap;
       justify-content: center;
     }
     .world-char-chip {
       position: relative;
-      border: 2px solid #322942;
+      border: 2.5px solid #322942;
       background: #FFFDF9;
       color: #322942;
       border-radius: 999px;
-      padding: 8px 16px 8px 24px;
+      padding: 10px 20px 10px 28px;
       margin-left: 0;
-      font-size: 13px;
+      font-size: 15px;
       font-weight: 900;
       cursor: pointer;
       box-shadow: -3px 4px 0 rgba(50, 41, 66, 0.78);
@@ -1954,11 +2142,11 @@
     .world-char-chip::before {
       content: '';
       position: absolute;
-      left: 9px;
+      left: 11px;
       top: 50%;
       transform: translateY(-50%);
-      width: 8px;
-      height: 8px;
+      width: 10px;
+      height: 10px;
       border-radius: 50%;
       background: #117EAD;
     }
@@ -1985,18 +2173,18 @@
     .world-mode-card {
       position: relative;
       text-align: center;
-      border: 3px solid #322942;
-      padding: 24px 20px;
+      border: 3.5px solid #322942;
+      padding: 26px 26px;
       cursor: pointer;
       background: #FFFDF9;
       color: #322942;
-      box-shadow: -7px 9px 0 rgba(50, 41, 66, 0.84);
+      box-shadow: -8px 10px 0 rgba(50, 41, 66, 0.84);
       transition: transform 0.24s cubic-bezier(0.22, 1.35, 0.36, 1), box-shadow 0.24s ease;
       display: flex;
       flex-direction: column;
       align-items: center;
       justify-content: center;
-      gap: 8px;
+      gap: 10px;
       font-family: inherit;
     }
     .world-mode-card::after {
@@ -2006,63 +2194,63 @@
       left: 14%;
       width: 10%;
       height: 10%;
-      min-width: 12px;
-      min-height: 12px;
+      min-width: 14px;
+      min-height: 14px;
       border-radius: 50%;
       background: rgba(231, 190, 172, 0.55);
       pointer-events: none;
     }
     .world-mode-card:hover {
       transform: translate(-3px, -6px) scale(1.06);
-      box-shadow: -10px 13px 0 rgba(50, 41, 66, 0.88);
+      box-shadow: -11px 14px 0 rgba(50, 41, 66, 0.88);
       background: #FFFFFF;
       z-index: 8 !important;
     }
     .world-mode-kicker {
       display: inline-flex;
-      padding: 4px 12px;
+      padding: 5px 15px;
       border-radius: 999px;
-      font-size: 11px;
+      font-size: 13px;
       font-weight: 900;
-      letter-spacing: 0.06em;
+      letter-spacing: 0.05em;
       background: #322942;
       color: #FFFFFF;
     }
-    .world-mode-title { font-size: 22px; font-weight: 900; letter-spacing: -0.02em; color: #322942; }
-    .world-mode-desc { font-size: 13px; font-weight: 700; color: #4A3E5C; line-height: 1.42; max-width: 205px; }
+    .world-mode-title { font-size: 27px; font-weight: 900; letter-spacing: -0.02em; color: #322942; white-space: nowrap; }
+    .world-mode-desc { font-size: 15px; font-weight: 700; color: #4A3E5C; line-height: 1.45; max-width: 245px; word-break: keep-all; }
     .world-mode-cta {
-      margin-top: 4px;
-      padding: 6px 15px;
+      margin-top: 6px;
+      padding: 8px 20px;
       border-radius: 999px;
       border: 2px solid #322942;
       background: #FAF7F2;
       color: #322942;
-      font-size: 12.5px;
+      font-size: 14.5px;
       font-weight: 900;
       box-shadow: -2px 3px 0 rgba(50, 41, 66, 0.8);
     }
     .world-mode-card[data-mode="battle"] {
-      width: 254px; height: 254px; border-radius: 50%;
+      width: clamp(270px, 36vh, 330px); height: clamp(270px, 36vh, 330px); border-radius: 50%;
       background: #FFFDF9; z-index: 4;
     }
     .world-mode-card[data-mode="battle"] .world-mode-kicker,
     .world-mode-card[data-mode="battle"] .world-mode-cta { background: #8F1346; color: #FFFFFF; }
     .world-mode-card[data-mode="makeup"] {
-      width: 244px; height: 244px; border-radius: 22px;
-      background: #FFFDF9; margin-left: -20px; margin-top: 28px; z-index: 3;
+      width: clamp(260px, 34.5vh, 318px); height: clamp(260px, 34.5vh, 318px); border-radius: 26px;
+      background: #FFFDF9; margin-left: -18px; margin-top: 26px; z-index: 3;
     }
     .world-mode-card[data-mode="makeup"]::after { border-radius: 4px; }
     .world-mode-card[data-mode="makeup"] .world-mode-kicker,
     .world-mode-card[data-mode="makeup"] .world-mode-cta { background: #117EAD; color: #FFFFFF; }
     .world-mode-card[data-mode="date"] {
-      width: 250px; height: 250px; border-radius: 50%;
-      background: #FFFDF9; margin-top: -18px; z-index: 5;
+      width: clamp(268px, 35.5vh, 326px); height: clamp(268px, 35.5vh, 326px); border-radius: 50%;
+      background: #FFFDF9; margin-top: -16px; z-index: 5;
     }
     .world-mode-card[data-mode="date"] .world-mode-kicker,
     .world-mode-card[data-mode="date"] .world-mode-cta { background: #1FAB95; color: #FFFFFF; }
     .world-mode-card[data-mode="dressup"] {
-      width: 244px; height: 244px; border-radius: 22px;
-      background: #FFFDF9; margin-left: -20px; margin-top: -8px; z-index: 4;
+      width: clamp(260px, 34.5vh, 318px); height: clamp(260px, 34.5vh, 318px); border-radius: 26px;
+      background: #FFFDF9; margin-left: -18px; margin-top: -8px; z-index: 4;
     }
     .world-mode-card[data-mode="dressup"]::after { border-radius: 4px; }
     .world-mode-card[data-mode="dressup"] .world-mode-kicker,
@@ -2758,7 +2946,7 @@
     /* ── 4. MONGMONG BLIND DATE (정통 비주얼 노벨 16:9 1:1 대화형 구도) ── */
     .world-date-layout {
       width: 100%;
-      max-width: 1220px;
+      max-width: 1320px;
       margin: 0 auto;
       display: flex;
       flex-direction: column;
@@ -2903,24 +3091,26 @@
       text-align: right;
     }
 
-    /* 중앙 대형 캐릭터 스탠딩 (팔·머리가 잘리지 않는 여백 + 하반신만 대화창 뒤 가림) */
+    /* 중앙 대형 캐릭터 스탠딩 (팔·머리·몸통 전체가 잘리지 않는 와이드 캔버스 + 하반신만 대화창 뒤) */
     .vn-char-slot {
       position: absolute;
-      left: 48%;
-      bottom: 28px;
+      left: 50%;
+      top: 10px;
+      bottom: 18px;
       transform: translateX(-50%);
-      width: 680px;
-      height: 88%;
+      width: 96%;
+      height: auto;
       display: flex;
       align-items: flex-end;
       justify-content: center;
       pointer-events: none;
-      overflow: hidden;
+      overflow: visible;
       z-index: 4;
     }
     .vn-char-canvas {
-      width: 640px;
-      height: 640px;
+      width: 100%;
+      max-width: 1120px;
+      height: 100%;
       max-height: 100%;
       object-fit: contain;
       transition: transform 0.32s cubic-bezier(0.22, 1.35, 0.36, 1), filter 0.25s ease;
@@ -3025,56 +3215,157 @@
       100% { opacity: 0; transform: translateY(-68px) scale(0.9); }
     }
 
-    /* 대답 선택지 스택 (캐릭터 얼굴·팔을 가리지 않도록 우측 여백에 세로 배치) */
-    .vn-choices-stack {
+    /* ── 떠다니는 인터랙티브 대화 선택지 오브젝트 (콘티 스케치 구도 · 몽몽이 기본요소 기반) ── */
+    .vn-choices-layer {
       position: absolute;
-      right: 18px;
-      bottom: 196px;
-      width: min(295px, 30%);
-      display: flex;
-      flex-direction: column;
-      gap: 10px;
-      z-index: 14;
-      animation: worldFadeUp 0.25s cubic-bezier(0.22, 1, 0.36, 1);
+      inset: 0;
+      pointer-events: none;
+      z-index: 15;
     }
-    .vn-choice-card {
+    .vn-float-choice-wrap {
+      position: absolute;
+      pointer-events: auto;
+      width: 248px;
+      z-index: 15;
+      transform-origin: center center;
+    }
+    /* 콘티 스케치 배치: 1번 좌상단, 2번 우상단, 3번 우중하단 (캐릭터 얼굴 주변 공간) */
+    .vn-float-choice-wrap.pos-0 { left: 2.6%; top: 72px; }
+    .vn-float-choice-wrap.pos-1 { right: 2.8%; top: 68px; }
+    .vn-float-choice-wrap.pos-2 { right: 2.4%; bottom: 196px; }
+
+    .vn-float-pop {
+      opacity: 0;
+      transform: scale(0);
+      animation: vnChoicePongIn 0.50s cubic-bezier(0.34, 1.56, 0.64, 1) forwards;
+    }
+    .vn-float-choice-wrap.pos-0 .vn-float-pop { animation-delay: 0.05s; }
+    .vn-float-choice-wrap.pos-1 .vn-float-pop { animation-delay: 0.24s; }
+    .vn-float-choice-wrap.pos-2 .vn-float-pop { animation-delay: 0.43s; }
+
+    @keyframes vnChoicePongIn {
+      0%   { opacity: 0; transform: scale(0) translateY(16px); }
+      56%  { opacity: 1; transform: scale(1.18) translateY(-6px); }
+      78%  { opacity: 1; transform: scale(0.94) translateY(2px); }
+      100% { opacity: 1; transform: scale(1) translateY(0); }
+    }
+
+    .vn-float-bob {
+      animation: vnChoiceBob 3.1s ease-in-out infinite;
+    }
+    .vn-float-choice-wrap.pos-0 .vn-float-bob { animation-duration: 3.1s; animation-delay: 0.55s; }
+    .vn-float-choice-wrap.pos-1 .vn-float-bob { animation-duration: 2.75s; animation-delay: 0.72s; }
+    .vn-float-choice-wrap.pos-2 .vn-float-bob { animation-duration: 3.35s; animation-delay: 0.90s; }
+
+    @keyframes vnChoiceBob {
+      0%, 100% { transform: translate(0, 0) rotate(-0.8deg); }
+      35%      { transform: translate(3px, -8px) rotate(1.1deg); }
+      70%      { transform: translate(-3px, 4px) rotate(-1.1deg); }
+    }
+
+    .vn-float-choice {
       position: relative;
       width: 100%;
-      text-align: left;
-      background: #FFFDF9;
-      color: #322942;
-      border: 2.5px solid #322942;
-      border-left: 11px solid #117EAD;
-      border-radius: 18px;
-      padding: 13px 16px;
-      font-family: inherit;
-      font-size: 14.5px;
-      font-weight: 900;
-      line-height: 1.38;
+      border: none;
+      background: transparent;
+      padding: 0;
+      margin: 0;
       cursor: pointer;
-      box-shadow: -5px 6px 0 rgba(50, 41, 66, 0.84);
-      transition: transform 0.16s ease, background-color 0.16s ease, border-left-color 0.16s ease;
       display: flex;
+      flex-direction: column;
       align-items: center;
-      gap: 10px;
+      gap: 6px;
+      font-family: inherit;
+      transition: transform 0.18s cubic-bezier(0.22, 1.4, 0.36, 1), filter 0.18s ease;
     }
-    .vn-choice-card:hover {
-      transform: translate(-4px, -2px);
-      background: #F0FAF7;
-      border-left-color: #1FAB95;
+    .vn-float-choice:hover {
+      transform: scale(1.07) translateY(-3px);
+      filter: drop-shadow(0 8px 14px rgba(50, 41, 66, 0.22));
     }
-    .vn-choice-num {
-      width: 26px;
-      height: 26px;
-      border-radius: 50%;
-      background: #322942;
-      color: #FFFFFF;
-      font-size: 12.5px;
-      font-weight: 900;
-      display: inline-flex;
+    .vn-float-choice:active {
+      transform: scale(0.95);
+    }
+
+    .vn-float-shape-orb {
+      width: 78px;
+      height: 78px;
+      display: flex;
       align-items: center;
       justify-content: center;
       flex-shrink: 0;
+      transition: transform 0.2s cubic-bezier(0.34, 1.56, 0.64, 1);
+    }
+    .vn-float-choice:hover .vn-float-shape-orb {
+      transform: scale(1.10) rotate(-3deg);
+    }
+
+    .vn-float-label-pill {
+      position: relative;
+      width: 100%;
+      background: rgba(255, 253, 249, 0.96);
+      color: #322942;
+      border: 2.5px solid #322942;
+      border-radius: 16px;
+      padding: 8px 12px;
+      font-size: 13px;
+      font-weight: 900;
+      line-height: 1.32;
+      text-align: center;
+      word-break: keep-all;
+      box-shadow: -4px 5px 0 rgba(50, 41, 66, 0.84);
+      transition: background-color 0.16s ease, border-color 0.16s ease;
+    }
+    .vn-float-choice:hover .vn-float-label-pill {
+      background: #F0FAF7;
+      border-color: #1FAB95;
+    }
+
+    /* 클릭 시 풍선처럼 '퐁!' 하고 터지는 연출 + 나머지 선택지 부드럽게 소멸 */
+    .vn-float-choice-wrap.is-bursting {
+      pointer-events: none;
+      z-index: 25;
+    }
+    .vn-float-choice-wrap.is-bursting .vn-float-pop {
+      animation: vnChoiceBurst 0.36s cubic-bezier(0.22, 1, 0.36, 1) forwards !important;
+    }
+    .vn-float-choice-wrap.is-dismissing {
+      pointer-events: none;
+    }
+    .vn-float-choice-wrap.is-dismissing .vn-float-pop {
+      animation: vnChoiceDismiss 0.22s ease forwards !important;
+    }
+    @keyframes vnChoiceBurst {
+      0%   { opacity: 1; transform: scale(1); }
+      38%  { opacity: 1; transform: scale(1.42) rotate(4deg); filter: brightness(1.16); }
+      100% { opacity: 0; transform: scale(0.05) rotate(-8deg); filter: brightness(1.3); }
+    }
+    @keyframes vnChoiceDismiss {
+      0%   { opacity: 1; transform: scale(1); }
+      100% { opacity: 0; transform: scale(0.35); }
+    }
+
+    .vn-pop-particle {
+      position: absolute;
+      pointer-events: none;
+      animation: vnPopParticleFly 0.48s cubic-bezier(0.16, 1, 0.3, 1) forwards;
+    }
+    @keyframes vnPopParticleFly {
+      0%   { opacity: 1; transform: translate(-50%, -50%) scale(1) rotate(0deg); }
+      100% { opacity: 0; transform: translate(calc(-50% + var(--dx)), calc(-50% + var(--dy))) scale(0.2) rotate(140deg); }
+    }
+    .vn-pop-ring {
+      position: absolute;
+      width: 74px;
+      height: 74px;
+      border-radius: 50%;
+      border: 4px solid #8F1346;
+      pointer-events: none;
+      animation: vnPopRingExpand 0.40s ease-out forwards;
+    }
+    .vn-pop-ring.shape-square { border-radius: 16px; }
+    @keyframes vnPopRingExpand {
+      0%   { opacity: 0.95; transform: translate(-50%, -50%) scale(0.65); }
+      100% { opacity: 0; transform: translate(-50%, -50%) scale(2.05); }
     }
 
     /* 하단 대화창 (가로 84% · 밝은 크림/오프화이트 · 좌측 상단 이름표 · 우측 하단 ▶ 인디케이터) */
@@ -3209,18 +3500,18 @@
         min-height: 580px;
       }
       .vn-char-slot {
-        width: 390px;
-        height: 410px;
-        bottom: 60px;
+        width: 100%;
+        top: 56px;
+        bottom: 12px;
+        height: auto;
       }
-      .vn-char-canvas { width: 390px; height: 390px; }
-      .vn-choices-stack {
-        position: relative;
-        right: auto;
-        bottom: auto;
-        width: 90%;
-        margin: 260px auto 12px;
-      }
+      .vn-char-canvas { width: 100%; height: 100%; max-width: 640px; }
+      .vn-float-choice-wrap { width: 175px; }
+      .vn-float-choice-wrap.pos-0 { left: 10px; top: 68px; }
+      .vn-float-choice-wrap.pos-1 { right: 10px; top: 64px; }
+      .vn-float-choice-wrap.pos-2 { right: 10px; bottom: 205px; }
+      .vn-float-shape-orb { width: 62px; height: 62px; }
+      .vn-float-label-pill { font-size: 11.5px; padding: 6px 8px; }
       .vn-dialogue-shell {
         position: relative;
         left: auto;
@@ -3264,7 +3555,7 @@
     <div id="openingClickRing" class="opening-click-ring" aria-hidden="true"></div>
     <div id="openingClickText" class="opening-click-text" aria-hidden="true">Click!</div>
 
-    <!-- Scene 3 유리 금(Crack) SVG -->
+    <!-- Scene 3 유리 금(Crack) SVG & 사용자 3회 클릭 안내 배지 -->
     <svg id="openingCrackSvg" class="opening-crack-svg" viewBox="0 0 340 340" aria-hidden="true">
       <polyline points="170,170 136,118 96,72 62,38" fill="none" stroke="#322942" stroke-width="4" stroke-linecap="round"/>
       <polyline points="170,170 214,128 260,96 302,64" fill="none" stroke="#322942" stroke-width="3.5" stroke-linecap="round"/>
@@ -3273,6 +3564,10 @@
       <polyline points="170,170 162,92 178,24" fill="none" stroke="#FAF7F2" stroke-width="2" stroke-linecap="round"/>
       <polyline points="170,170 245,176 312,188" fill="none" stroke="#FAF7F2" stroke-width="2" stroke-linecap="round"/>
     </svg>
+    <div id="openingTapPrompt" class="opening-tap-prompt" aria-live="polite">
+      <span>액자를 3번 클릭해서 구출해 주세요!</span>
+      <span class="opening-tap-count" id="openingTapCount">0 / 3</span>
+    </div>
 
     <!-- Scene 8 하이 앵글 엔딩 타이틀 & 입장 버튼 -->
     <div id="openingEndingStage" class="opening-ending-stage">
@@ -3280,7 +3575,7 @@
         <div class="opening-end-title">
           <span id="openingTypedTitle"></span><span class="opening-type-caret"></span>
         </div>
-        <div class="opening-end-sub">MONGMONG-ISM · DOMAIN: Mongstyle · 2026</div>
+        <div class="opening-end-sub">Mong-style</div>
       </div>
 
       <nav id="splashStack" class="opening-enter-orbs" aria-label="메인 메뉴">
@@ -3300,9 +3595,9 @@
       </nav>
     </div>
 
-    <!-- 우측 상단: 오프닝 8BIT 사운드 ON/OFF 토글 -->
+    <!-- 우측 상단: 오프닝 8BIT 배경음악(BGM) ON/OFF 토글 -->
     <div class="opening-top-controls">
-      <button id="btnAudioSplash" class="btn-opening-ctrl btn-audio-toggle" type="button" onclick="MongmongAudio.toggleMute()" title="8비트 배경음악 및 효과음 켜기/끄기">🔊 SOUND ON</button>
+      <button id="btnAudioSplash" class="btn-opening-ctrl btn-audio-toggle" type="button" onclick="MongmongAudio.toggleMute()" title="배경음악(BGM) 켜기/끄기 (효과음은 유지)">🎵 BGM ON</button>
     </div>
 
     <!-- 우측 하단: MP4 저장 · 재생 중 Skip / 종료 후 Replay -->
@@ -3340,8 +3635,8 @@
           <span class="badge-3d" id="navArtCountBadge">0점 전시 중</span>
         </button>
       </nav>
-      <button class="btn-replay-intro btn-audio-toggle" id="btnAudioNavbar" type="button" onclick="MongmongAudio.toggleMute()" title="8비트 배경음악 및 효과음 켜기/끄기">
-        🔊 SOUND ON
+      <button class="btn-replay-intro btn-audio-toggle" id="btnAudioNavbar" type="button" onclick="MongmongAudio.toggleMute()" title="배경음악(BGM) 켜기/끄기 (효과음은 유지)">
+        🎵 BGM ON
       </button>
     </div>
   </header>
@@ -3576,28 +3871,38 @@
 
       </div>
 
-      <!-- 4. 하단: 5단계 제작 진행 기하학 버튼 바 -->
-      <nav class="sculpt-stage-bar" id="sculptStageBar" aria-label="캐릭터 제작 5단계">
-        <button type="button" class="stage-step-btn active" data-step="1" onclick="studioUI.setStage(1)">
-          <span class="stage-step-num">01</span>
-          <span class="stage-step-text"><span class="stage-step-k">단위 요소 크기</span><span class="stage-step-e">UNIT SIZE</span></span>
-        </button>
-        <button type="button" class="stage-step-btn" data-step="2" onclick="studioUI.setStage(2)">
-          <span class="stage-step-num">02</span>
-          <span class="stage-step-text"><span class="stage-step-k">빛 방향 &amp; 밀도</span><span class="stage-step-e">LIGHT &amp; DENSITY</span></span>
-        </button>
-        <button type="button" class="stage-step-btn" data-step="3" onclick="studioUI.setStage(3)">
-          <span class="stage-step-num">03</span>
-          <span class="stage-step-text"><span class="stage-step-k">캐릭터 색상</span><span class="stage-step-e">CHARACTER COLOR</span></span>
-        </button>
-        <button type="button" class="stage-step-btn" data-step="4" onclick="studioUI.setStage(4)">
-          <span class="stage-step-num">04</span>
-          <span class="stage-step-text"><span class="stage-step-k">이목구비 &amp; 표정</span><span class="stage-step-e">EXPRESSIONS</span></span>
-        </button>
-        <button type="button" class="stage-step-btn" data-step="5" onclick="studioUI.setStage(5)">
-          <span class="stage-step-num">05</span>
-          <span class="stage-step-text"><span class="stage-step-k">액자 &amp; 전시 출력</span><span class="stage-step-e">FRAME &amp; EXPORT</span></span>
-        </button>
+      <!-- 4. 하단 중앙: 반원 아치형 레트로 로터리 다이얼 내비게이션 (01~05 단계) -->
+      <nav class="sculpt-stage-bar" id="sculptStageBar" aria-label="캐릭터 제작 5단계 로터리 다이얼">
+        <div class="rotary-dial-stage">
+          <svg class="rotary-top-notch" viewBox="0 0 24 16" aria-hidden="true">
+            <polygon points="12,15 2,2 22,2" fill="#8F1346" stroke="#322942" stroke-width="2.5" stroke-linejoin="round"/>
+          </svg>
+          <div class="rotary-wheel-disc" id="rotaryWheelDisc" title="클릭 · 휠 · 드래그로 단계 다이얼을 돌려보세요">
+            <div class="rotary-wheel-track-ring" aria-hidden="true"></div>
+            <div class="rotary-wheel-rotor" id="rotaryWheelRotor" style="--dial-rot:38deg;">
+              <button type="button" class="stage-step-btn rotary-hole-btn active" data-step="1" style="--slot-angle:-38deg;" onclick="studioUI.setStage(1)" aria-label="01 단위 요소 크기">
+                <span class="rotary-hole-face">01</span>
+              </button>
+              <button type="button" class="stage-step-btn rotary-hole-btn" data-step="2" style="--slot-angle:-19deg;" onclick="studioUI.setStage(2)" aria-label="02 빛 방향 &amp; 밀도">
+                <span class="rotary-hole-face">02</span>
+              </button>
+              <button type="button" class="stage-step-btn rotary-hole-btn" data-step="3" style="--slot-angle:0deg;" onclick="studioUI.setStage(3)" aria-label="03 캐릭터 색상">
+                <span class="rotary-hole-face">03</span>
+              </button>
+              <button type="button" class="stage-step-btn rotary-hole-btn" data-step="4" style="--slot-angle:19deg;" onclick="studioUI.setStage(4)" aria-label="04 이목구비 &amp; 표정">
+                <span class="rotary-hole-face">04</span>
+              </button>
+              <button type="button" class="stage-step-btn rotary-hole-btn" data-step="5" style="--slot-angle:38deg;" onclick="studioUI.setStage(5)" aria-label="05 액자 &amp; 전시 출력">
+                <span class="rotary-hole-face">05</span>
+              </button>
+            </div>
+          </div>
+          <div class="rotary-center-hub" id="rotaryCenterHub">
+            <span class="rotary-hub-badge" id="rotaryHubBadge">01 / 05 STEP</span>
+            <span class="rotary-hub-k" id="rotaryHubK">단위 요소 크기</span>
+            <span class="rotary-hub-e" id="rotaryHubE">UNIT SIZE</span>
+          </div>
+        </div>
       </nav>
     </section>
 
@@ -3710,20 +4015,20 @@
     <header class="world-topbar">
       <div class="world-brand">
         <div class="world-brand-cluster" aria-hidden="true">
-          <div class="geo-disc" style="width:58px;height:58px;background:#8F1346;font-size:12px;font-weight:900;cursor:default;">몽몽</div>
-          <div class="geo-disc" style="width:48px;height:48px;background:#117EAD;margin-left:-10px;font-size:11.5px;font-weight:900;cursor:default;">월드</div>
-          <div class="geo-disc" style="width:28px;height:28px;background:#1FAB95;margin-left:-8px;margin-top:20px;cursor:default;"></div>
+          <div class="geo-disc" style="width:72px;height:72px;background:#8F1346;font-size:15px;font-weight:900;cursor:default;">몽몽</div>
+          <div class="geo-disc" style="width:60px;height:60px;background:#117EAD;margin-left:-12px;font-size:14px;font-weight:900;cursor:default;">월드</div>
+          <div class="geo-disc" style="width:34px;height:34px;background:#1FAB95;margin-left:-9px;margin-top:24px;cursor:default;"></div>
         </div>
         <span class="world-sub-title" id="worldActiveTitle">나만의 몽몽이 놀이터</span>
       </div>
       <div class="world-nav-pills">
-        <button type="button" class="world-nav-pill active" data-world-nav="hub" onclick="MongmongWorld.setMode('hub')" style="width:74px;height:74px;border-radius:50%;font-size:13px;z-index:6;">🏠<br>광장</button>
-        <button type="button" class="world-nav-pill" data-world-nav="battle" onclick="MongmongWorld.setMode('battle')" style="width:74px;height:74px;border-radius:50%;font-size:13px;z-index:5;">⚔️<br>배틀</button>
-        <button type="button" class="world-nav-pill" data-world-nav="makeup" onclick="MongmongWorld.setMode('makeup')" style="width:76px;height:72px;border-radius:14px;font-size:12.5px;z-index:4;">💄<br>메이크업</button>
-        <button type="button" class="world-nav-pill" data-world-nav="date" onclick="MongmongWorld.setMode('date')" style="width:74px;height:74px;border-radius:50%;font-size:13px;z-index:3;">💬<br>대화하기</button>
-        <button type="button" class="world-nav-pill" data-world-nav="dressup" onclick="MongmongWorld.setMode('dressup')" style="width:76px;height:72px;border-radius:14px;font-size:12.5px;z-index:2;">👗<br>옷입히기</button>
-        <button type="button" class="world-nav-pill btn-return-museum" id="btnReturnMuseumFromWorld" onclick="MongmongWorld.returnToMuseum()" style="width:78px;height:78px;border-radius:50%;font-size:12.5px;margin-left:8px;z-index:6;">← 3D<br>미술관</button>
-        <button type="button" class="world-nav-pill btn-audio-toggle" id="btnAudioWorld" onclick="MongmongAudio.toggleMute()" style="width:72px;height:72px;border-radius:50%;font-size:12px;margin-left:4px;z-index:6;" title="8비트 음악 &amp; 효과음">🔊<br>8BIT</button>
+        <button type="button" class="world-nav-pill active" data-world-nav="hub" onclick="MongmongWorld.setMode('hub')" style="width:88px;height:88px;border-radius:50%;font-size:15px;z-index:6;">🏠<br>광장</button>
+        <button type="button" class="world-nav-pill" data-world-nav="battle" onclick="MongmongWorld.setMode('battle')" style="width:88px;height:88px;border-radius:50%;font-size:15px;z-index:5;">⚔️<br>배틀</button>
+        <button type="button" class="world-nav-pill" data-world-nav="makeup" onclick="MongmongWorld.setMode('makeup')" style="width:90px;height:84px;border-radius:18px;font-size:14.5px;z-index:4;">💄<br>메이크업</button>
+        <button type="button" class="world-nav-pill" data-world-nav="date" onclick="MongmongWorld.setMode('date')" style="width:88px;height:88px;border-radius:50%;font-size:15px;z-index:3;">💬<br>대화하기</button>
+        <button type="button" class="world-nav-pill" data-world-nav="dressup" onclick="MongmongWorld.setMode('dressup')" style="width:90px;height:84px;border-radius:18px;font-size:14.5px;z-index:2;">👗<br>옷입히기</button>
+        <button type="button" class="world-nav-pill btn-return-museum" id="btnReturnMuseumFromWorld" onclick="MongmongWorld.returnToMuseum()" style="width:92px;height:92px;border-radius:50%;font-size:14.5px;margin-left:10px;z-index:6;">← 3D<br>미술관</button>
+        <button type="button" class="world-nav-pill btn-audio-toggle" id="btnAudioWorld" onclick="MongmongAudio.toggleMute()" style="width:86px;height:86px;border-radius:50%;font-size:14px;margin-left:6px;z-index:6;" title="배경음악(BGM) 켜기/끄기 (효과음은 유지)">🎵<br>BGM</button>
       </div>
     </header>
 
@@ -3736,8 +4041,8 @@
             <div class="world-room-disc-accent2" aria-hidden="true"></div>
             <div class="sculpt-tag-pill" style="position:relative;z-index:3;"><span class="tag-dot" style="background:#8F1346;"></span>MY MONGMONG · 원본 조형</div>
             <div class="world-room-bubble" id="worldHubBubble" onclick="MongmongWorld.pokeHubCharacter()" style="cursor:pointer;" title="클릭하면 다른 인사를 들려줘요!">반가워! 오늘은 어디로 놀러 갈까?</div>
-            <canvas id="worldHubCanvas" class="world-hub-canvas" width="680" height="680" onclick="MongmongWorld.pokeHubCharacter()"></canvas>
-            <div id="worldHubCharMeta" style="position:relative;z-index:3;font-size:11.5px;font-weight:800;color:#5B506D;"></div>
+            <canvas id="worldHubCanvas" class="world-hub-canvas" width="760" height="760" onclick="MongmongWorld.pokeHubCharacter()"></canvas>
+            <div id="worldHubCharMeta" style="position:relative;z-index:3;font-size:14.5px;font-weight:800;color:#5B506D;"></div>
             <div class="world-char-switcher" id="worldCharSwitcher"></div>
           </div>
 
@@ -4003,7 +4308,7 @@
           masterGain.gain.value = isMuted ? 0 : 0.86;
 
           bgmGain = ctx.createGain();
-          bgmGain.gain.value = BGM_TARGET_VOL;
+          bgmGain.gain.value = isMuted ? 0 : BGM_TARGET_VOL;
           sfxGain = ctx.createGain();
           sfxGain.gain.value = 0.17;
           brightSfxGain = ctx.createGain();
@@ -4031,7 +4336,8 @@
       };
 
       const playTone = (destGain, wave, freqStart, freqEnd, startTime, duration, vol = 0.35) => {
-        if (!ctx || !destGain || isMuted) return;
+        if (!ctx || !destGain) return;
+        if (destGain === bgmGain && isMuted) return;
         const osc = ctx.createOscillator();
         const g = ctx.createGain();
         osc.type = wave;
@@ -4049,7 +4355,8 @@
       };
 
       const playNoise = (destGain, startTime, duration, vol = 0.18, highPass = 1800) => {
-        if (!ctx || !destGain || isMuted) return;
+        if (!ctx || !destGain) return;
+        if (destGain === bgmGain && isMuted) return;
         const len = Math.max(1, Math.floor(ctx.sampleRate * duration));
         const buf = ctx.createBuffer(1, len, ctx.sampleRate);
         const data = buf.getChannelData(0);
@@ -4177,9 +4484,9 @@
           btn.classList.toggle('is-muted', isMuted);
           btn.classList.toggle('is-waiting-unlock', waitingUnlock);
           if (btn.classList.contains('world-nav-pill')) {
-            btn.innerHTML = isMuted ? '🔇<br>음소거' : '🔊<br>ON';
+            btn.innerHTML = isMuted ? '🔇<br>BGM' : '🎵<br>BGM';
           } else {
-            btn.textContent = isMuted ? '🔇 음소거' : '🔊 SOUND ON';
+            btn.textContent = isMuted ? '🔇 BGM 음소거' : '🎵 BGM ON';
           }
         });
       };
@@ -4191,10 +4498,6 @@
         getTrack: () => currentTrack,
 
         tryAutoStart: function() {
-          if (isMuted) {
-            updateButtonsUI();
-            return false;
-          }
           const c = ensureCtx();
           if (!c) return false;
           startScheduler();
@@ -4233,9 +4536,10 @@
         setTrack: function(trackName, opts = {}) {
           if (!TRACKS[trackName]) return;
           const wasOpening = currentTrack === 'opening' && trackName !== 'opening';
+          const targetVol = isMuted ? 0 : BGM_TARGET_VOL;
           if (currentTrack === trackName) {
             if (ctx && bgmGain && !trackFadeTimer) {
-              bgmGain.gain.setTargetAtTime(BGM_TARGET_VOL, ctx.currentTime, 0.08);
+              bgmGain.gain.setTargetAtTime(targetVol, ctx.currentTime, 0.08);
             }
             return;
           }
@@ -4248,7 +4552,7 @@
             ? opts.fadeMs
             : (wasOpening ? 420 : (ctx && ctx.state === 'running' ? 160 : 0));
 
-          if (ctx && bgmGain && ctx.state === 'running' && fadeMs > 0) {
+          if (ctx && bgmGain && ctx.state === 'running' && !isMuted && fadeMs > 0) {
             const now = ctx.currentTime;
             const fadeSec = fadeMs / 1000;
             bgmGain.gain.cancelScheduledValues(now);
@@ -4264,7 +4568,7 @@
                 nextNoteTime = tNow + 0.04;
                 bgmGain.gain.cancelScheduledValues(tNow);
                 bgmGain.gain.setValueAtTime(0.0001, tNow);
-                bgmGain.gain.linearRampToValueAtTime(BGM_TARGET_VOL, tNow + 0.34);
+                bgmGain.gain.linearRampToValueAtTime(isMuted ? 0 : BGM_TARGET_VOL, tNow + 0.34);
               }
             }, fadeMs);
           } else {
@@ -4272,13 +4576,13 @@
             stepIdx = 0;
             if (ctx) {
               nextNoteTime = ctx.currentTime + 0.05;
-              if (bgmGain) bgmGain.gain.setValueAtTime(BGM_TARGET_VOL, ctx.currentTime);
+              if (bgmGain) bgmGain.gain.setValueAtTime(targetVol, ctx.currentTime);
             }
           }
         },
 
         toggleMute: function() {
-          // 브라우저 자동재생 대기 상태였던 경우 첫 클릭에서는 음소거하지 않고 즉시 사운드 활성화 유지
+          // 음소거 시 배경음악(BGM)만 끄고 효과음/보이스는 계속 유지
           if (!isMuted && (performance.now() - justUnlockedAt < 400 || !ctx || ctx.state !== 'running')) {
             justUnlockedAt = 0;
             this.unlock();
@@ -4288,20 +4592,23 @@
           }
           isMuted = !isMuted;
           const c = ensureCtx();
-          if (c && masterGain) {
-            masterGain.gain.setTargetAtTime(isMuted ? 0 : 0.86, c.currentTime, 0.02);
+          if (c && bgmGain) {
+            const tNow = c.currentTime;
+            bgmGain.gain.cancelScheduledValues(tNow);
+            bgmGain.gain.setTargetAtTime(isMuted ? 0 : BGM_TARGET_VOL, tNow, 0.03);
           }
           if (!isMuted) {
             this.unlock();
-            this.playSfx('click');
+          } else if (c && c.state === 'suspended') {
+            c.resume().catch(() => {});
           }
+          this.playSfx('click');
           updateButtonsUI();
           return isMuted;
         },
 
-        // 언더테일 스타일 단음절 보이스 블립 (35~50ms 사각/삼각파 · 공백/문장부호 스킵 · 캐릭터 개성 피치)
+        // 언더테일 스타일 단음절 보이스 블립 (BGM 음소거 상태에서도 효과음·보이스 유지)
         playVoiceBlip: function(opts = {}) {
-          if (isMuted) return;
           if (opts.char !== undefined && !isSpeakableChar(opts.char)) return;
           const c = ensureCtx();
           if (!c || c.state !== 'running') return;
@@ -4326,7 +4633,6 @@
 
         // 말풍선 등장/갱신 시 3~5음절 연속 보이스 블립
         playVoiceBurst: function(opts = {}) {
-          if (isMuted) return;
           const c = ensureCtx();
           if (!c || c.state !== 'running') return;
 
@@ -4362,7 +4668,6 @@
         },
 
         playSfx: function(kind = 'click', param = 0) {
-          if (isMuted) return;
           const c = ensureCtx();
           if (!c || c.state !== 'running') return;
           const now = c.currentTime;
@@ -4458,6 +4763,29 @@
                 playTone(sfxGain, 'triangle', f * 0.5, null, now + i * 0.075, 0.12, 0.30);
               });
               break;
+            case 'bubblePop': {
+              const stepIdxPop = Number(param) || 0;
+              const f0 = 420 + stepIdxPop * 115;
+              playTone(sfxGain, 'triangle', f0, f0 * 1.75, now, 0.062, 0.28);
+              playTone(sfxGain, 'square', f0 * 1.5, f0 * 1.9, now + 0.015, 0.045, 0.14);
+              break;
+            }
+            case 'bubbleBurst':
+              playTone(sfxGain, 'triangle', 480, 1280, now, 0.048, 0.32);
+              playNoise(brightSfxGain, now + 0.012, 0.075, 0.26, 2600);
+              playTone(sfxGain, 'square', 1046.5, 1396.9, now + 0.032, 0.07, 0.18);
+              break;
+            case 'pageFlip':
+              // 3D 미술관 책장 넘김: 종이 스치는 노이즈 스윕 + 가벼운 플립 톤
+              playNoise(brightSfxGain, now, 0.115, 0.28, 1350);
+              playNoise(brightSfxGain, now + 0.045, 0.085, 0.20, 2900);
+              playTone(sfxGain, 'triangle', 340, 560, now + 0.015, 0.055, 0.15);
+              break;
+            case 'dialTick':
+              // 레트로 로터리 다이얼 틱(tick) 손맛 효과음
+              playTone(sfxGain, 'triangle', 1150, 620, now, 0.024, 0.22);
+              playNoise(brightSfxGain, now, 0.016, 0.14, 3400);
+              break;
           }
         },
 
@@ -4480,7 +4808,7 @@
       const btn = e.target && e.target.closest ? e.target.closest('button, .studio-char-bubble, .world-room-bubble, .vn-dialogue-shell, .makeup-mirror-frame') : null;
       if (!btn || btn.classList.contains('btn-audio-toggle')) return;
       if (btn.id === 'btnSkipSplash' || btn.id === 'btnEnterAtelier' || btn.id === 'btnEnter3DMuseum' || btn.id === 'btnPopout3D') return;
-      if (btn.classList.contains('studio-char-bubble') || btn.classList.contains('world-room-bubble') || btn.classList.contains('vn-dialogue-shell')) return;
+      if (btn.classList.contains('studio-char-bubble') || btn.classList.contains('world-room-bubble') || btn.classList.contains('vn-dialogue-shell') || btn.classList.contains('vn-float-choice')) return;
       window.MongmongAudio.playSfx('click');
     }, true);
     document.addEventListener('DOMContentLoaded', () => {
@@ -4613,7 +4941,7 @@
       const splash = document.getElementById('splashScreen');
       if (splash) {
         splash.style.display = 'block';
-        splash.classList.remove('fade-out', 'is-ended');
+        splash.classList.remove('fade-out', 'is-ended', 'is-waiting-break');
       }
       const endStage = document.getElementById('openingEndingStage');
       if (endStage) {
@@ -4625,7 +4953,14 @@
       const bubble = document.getElementById('openingBubble');
       if (bubble) { bubble.style.opacity = '0'; bubble.classList.remove('is-thanks'); }
       const crack = document.getElementById('openingCrackSvg');
-      if (crack) crack.style.opacity = '0';
+      if (crack) {
+        crack.style.opacity = '0';
+        crack.querySelectorAll('polyline').forEach(ln => { ln.style.opacity = '1'; });
+      }
+      const tapPrompt = document.getElementById('openingTapPrompt');
+      if (tapPrompt) tapPrompt.classList.remove('is-visible');
+      const tapCount = document.getElementById('openingTapCount');
+      if (tapCount) tapCount.textContent = '0 / 3';
       const cursor = document.getElementById('openingCursor');
       if (cursor) cursor.style.opacity = '0';
       const fill = document.getElementById('openingProgressFill');
@@ -5124,8 +5459,11 @@
       const ringEl = document.getElementById('openingClickRing');
       const clickTxtEl = document.getElementById('openingClickText');
       const crackEl = document.getElementById('openingCrackSvg');
+      const tapPromptEl = document.getElementById('openingTapPrompt');
+      const tapCountEl = document.getElementById('openingTapCount');
       const endStageEl = document.getElementById('openingEndingStage');
       const typedTitleEl = document.getElementById('openingTypedTitle');
+      const crackLines = crackEl ? Array.from(crackEl.querySelectorAll('polyline')) : [];
 
       const projVec = new THREE.Vector3();
       function updateBubbleScreenPos(worldX, worldY, worldZ) {
@@ -5148,31 +5486,101 @@
       }
       setHeroFace('trapped');
 
-      function fireClickFx(clickIdx) {
+      function updateCrackStage(count) {
+        if (!crackEl) return;
+        if (count <= 0) {
+          crackEl.style.opacity = '0';
+          crackLines.forEach(ln => { ln.style.opacity = '1'; });
+          return;
+        }
+        const maxIdx = count === 1 ? 2 : (count === 2 ? 4 : crackLines.length);
+        crackLines.forEach((ln, idx) => {
+          ln.style.opacity = idx < maxIdx ? '1' : '0';
+        });
+        crackEl.style.opacity = count === 1 ? '0.72' : (count === 2 ? '0.92' : '1');
+        if (typeof gsap !== 'undefined') {
+          const targetScale = count === 1 ? 0.64 : (count === 2 ? 0.86 : 1.04);
+          gsap.fromTo(crackEl, { scale: targetScale * 0.72 }, { scale: targetScale, duration: 0.22, ease: 'back.out(2)' });
+        }
+      }
+
+      function fireClickFx(clickIdx, clientX, clientY) {
         setHeroFace('surprised');
         if (!isRecordingMp4 && window.MongmongAudio) {
+          window.MongmongAudio.tryAutoStart();
           window.MongmongAudio.playSfx('glassTap', clickIdx);
         }
+        const px = typeof clientX === 'number' ? clientX : window.innerWidth * 0.5;
+        const py = typeof clientY === 'number' ? clientY : window.innerHeight * 0.5;
+        if (ringEl) {
+          ringEl.style.left = px + 'px';
+          ringEl.style.top = py + 'px';
+        }
+        if (clickTxtEl) {
+          clickTxtEl.style.left = px + 'px';
+          clickTxtEl.style.top = (py - 18) + 'px';
+          clickTxtEl.textContent = clickIdx >= 3 ? 'Break! 3/3' : (clickIdx === 2 ? 'Crack! 2/3' : 'Click! 1/3');
+        }
         if (typeof gsap === 'undefined') return;
-        gsap.fromTo(cursorEl, { scale: 0.72 }, { scale: 1, duration: 0.18, ease: 'back.out(2)' });
-        gsap.fromTo(ringEl, { scale: 0.25, opacity: 1 }, { scale: 2.8, opacity: 0, duration: 0.42, ease: 'power2.out' });
-        gsap.fromTo(clickTxtEl,
-          { opacity: 1, y: 0, scale: 0.7 },
-          { opacity: 0, y: -34, scale: 1.15, duration: 0.45, ease: 'power2.out' }
-        );
-        const amp = 0.05 + clickIdx * 0.035;
+        if (ringEl) gsap.fromTo(ringEl, { scale: 0.25, opacity: 1 }, { scale: 2.9, opacity: 0, duration: 0.42, ease: 'power2.out' });
+        if (clickTxtEl) {
+          gsap.fromTo(clickTxtEl,
+            { opacity: 1, y: 0, scale: 0.72 },
+            { opacity: 0, y: -38, scale: 1.18, duration: 0.48, ease: 'power2.out' }
+          );
+        }
+        const amp = 0.06 + clickIdx * 0.04;
         gsap.fromTo(frameGroup.rotation, { z: amp }, { z: 0, duration: 0.34, ease: 'elastic.out(1.2, 0.4)' });
         gsap.fromTo(frameGroup.position, { x: -amp }, { x: 0, duration: 0.34, ease: 'elastic.out(1.2, 0.4)' });
       }
 
-      /* ── GSAP 18초 마스터 스토리보드 타임라인 ── */
+      /* ── GSAP 18초 마스터 스토리보드 타임라인 (Scene 2: 사용자 3회 클릭 대기) ── */
       if (window.MongmongAudio) {
         window.MongmongAudio.setTrack('opening');
         window.MongmongAudio.tryAutoStart();
       }
       const tlState = { extrude: 0.015, typeChars: 0, sceneNum: 1 };
       let lastOpeningTyped = 0;
+      let userClickCount = 0;
+      let userBrokeGlass = false;
+      let waitingForBreak = false;
       const FULL_END_TITLE = 'MAKE YOUR MONGMONG';
+
+      function syncTapPrompt() {
+        if (tapCountEl) tapCountEl.textContent = `${Math.min(3, userClickCount)} / 3`;
+        const canBreakNow = !userBrokeGlass && !isRecordingMp4 && !splashDismissed;
+        splash.classList.toggle('is-waiting-break', canBreakNow);
+        if (tapPromptEl) {
+          tapPromptEl.classList.toggle('is-visible', canBreakNow && (waitingForBreak || userClickCount > 0));
+        }
+      }
+      if (cursorEl) cursorEl.style.opacity = '0';
+      updateCrackStage(0);
+      syncTapPrompt();
+
+      function onUserGlassClick(e) {
+        if (splashDismissed || isRecordingMp4 || userBrokeGlass) return;
+        if (e.button !== undefined && e.button !== 0) return;
+        if (e.target && e.target.closest && e.target.closest('.opening-top-controls, .opening-corner-controls, .opening-ending-stage, button')) return;
+        if (userClickCount >= 3) return;
+
+        userClickCount += 1;
+        const cx = (typeof e.clientX === 'number' && e.clientX > 0) ? e.clientX : window.innerWidth * 0.5;
+        const cy = (typeof e.clientY === 'number' && e.clientY > 0) ? e.clientY : window.innerHeight * 0.5;
+        fireClickFx(userClickCount, cx, cy);
+        updateCrackStage(userClickCount);
+        syncTapPrompt();
+
+        if (userClickCount >= 3) {
+          userBrokeGlass = true;
+          waitingForBreak = false;
+          syncTapPrompt();
+          if (openingTimeline) {
+            openingTimeline.play(4.0);
+          }
+        }
+      }
+      splash.addEventListener('pointerdown', onUserGlassClick);
 
       if (typeof gsap !== 'undefined') {
         const tl = gsap.timeline({
@@ -5214,29 +5622,32 @@
             }
           }, 0.12);
 
-        // Scene #2 (00:02 - 00:04): 마우스 커서 등장 & 3회 클릭
+        // Scene #2 (00:02 - 00:04): 사용자가 직접 3번 클릭할 때까지 일시정지 & 대기 (MP4 녹화 시에는 자동 통과)
         tl.set(tlState, { sceneNum: 2 }, 2.0)
-          .fromTo(cursorEl,
-            { left: '92vw', top: '88vh', opacity: 0 },
-            { left: '50vw', top: '50vh', opacity: 1, duration: 0.45, ease: 'power2.out' }, 2.0
-          )
-          .call(() => fireClickFx(1), null, 2.48)
-          .call(() => fireClickFx(2), null, 3.00)
-          .call(() => fireClickFx(3), null, 3.52)
-          .to(cursorEl, { opacity: 0, duration: 0.25 }, 3.85);
+          .call(() => {
+            if (!isRecordingMp4 && !userBrokeGlass) {
+              waitingForBreak = true;
+              syncTapPrompt();
+              tl.pause();
+            }
+          }, null, 2.02);
 
         // Scene #3 (00:04 - 00:05): 유리 금(Crack) 클로즈업
         tl.set(tlState, { sceneNum: 3 }, 4.0)
+          .call(() => {
+            crackLines.forEach(ln => { ln.style.opacity = '1'; });
+            if (isRecordingMp4 && crackEl) crackEl.style.opacity = '1';
+          }, null, 4.0)
           .to(camState, { z: 3.65, y: 1.85, duration: 0.85, ease: 'power2.inOut' }, 4.0)
-          .fromTo(crackEl, { opacity: 0, scale: 0.45 }, {
+          .to(crackEl, {
             opacity: 1,
-            scale: 1.04,
-            duration: 0.28,
+            scale: 1.12,
+            duration: 0.30,
             ease: 'back.out(2)',
             onStart: () => {
               if (!isRecordingMp4 && window.MongmongAudio) window.MongmongAudio.playSfx('crack');
             }
-          }, 4.08);
+          }, 4.04);
 
         // Scene #4 (00:05 - 00:08): 액자 파괴 + 유리 산산조각 효과음 + 2D -> 3D 돌출 + "감사^^"
         tl.set(tlState, { sceneNum: 4 }, 5.0)
@@ -5483,6 +5894,9 @@
 
       splashCleanup = () => {
         window.removeEventListener('resize', onResize);
+        splash.removeEventListener('pointerdown', onUserGlassClick);
+        splash.classList.remove('is-waiting-break');
+        if (tapPromptEl) tapPromptEl.classList.remove('is-visible');
         window.__openingRecorderCtx = null;
         renderer.dispose();
       };
@@ -5575,12 +5989,9 @@
           ctx.restore();
         }
 
-        // 3. Scene 2 커서 & Click 이펙트
+        // 3. Scene 2 클릭 충격파 이펙트 (가상 마우스 커서 제거)
         if (sec >= 2.0 && sec <= 3.95) {
-          const moveT = Math.min(1, (sec - 2.0) / 0.45);
-          const cx = W * (0.92 + (0.50 - 0.92) * moveT);
-          const cy = H * (0.88 + (0.50 - 0.88) * moveT);
-          [2.48, 3.00, 3.52].forEach(ct => {
+          [2.48, 3.00, 3.52].forEach((ct, ci) => {
             if (sec >= ct && sec < ct + 0.42) {
               const f = (sec - ct) / 0.42;
               ctx.save();
@@ -5592,26 +6003,10 @@
               ctx.stroke();
               ctx.fillStyle = '#8F1346';
               ctx.font = '900 20px sans-serif';
-              ctx.fillText('Click!', W * 0.5 + 14, H * 0.5 - 24 - f * 26);
+              ctx.fillText(`Click! ${ci + 1}/3`, W * 0.5 + 14, H * 0.5 - 24 - f * 26);
               ctx.restore();
             }
           });
-          ctx.save();
-          ctx.fillStyle = '#FAF7F2';
-          ctx.strokeStyle = '#322942';
-          ctx.lineWidth = 3;
-          ctx.beginPath();
-          ctx.moveTo(cx, cy);
-          ctx.lineTo(cx, cy + 32);
-          ctx.lineTo(cx + 9, cy + 25);
-          ctx.lineTo(cx + 15, cy + 38);
-          ctx.lineTo(cx + 21, cy + 35);
-          ctx.lineTo(cx + 15, cy + 22);
-          ctx.lineTo(cx + 26, cy + 22);
-          ctx.closePath();
-          ctx.fill();
-          ctx.stroke();
-          ctx.restore();
         }
 
         // 4. Scene 3 유리 균열
@@ -5652,7 +6047,7 @@
           ctx.fillText(title, W / 2, H / 2 - 44);
           ctx.fillStyle = '#8F1346';
           ctx.font = '800 13px monospace';
-          ctx.fillText('MONGMONG-ISM · Mongstyle · 2026', W / 2, H / 2 - 12);
+          ctx.fillText('Mong-style', W / 2, H / 2 - 12);
           ctx.restore();
         }
       };
@@ -6482,16 +6877,149 @@
       ]
     };
 
+    const STAGE_DIAL_META = {
+      1: { k: '단위 요소 크기', e: 'UNIT SIZE', col: '#322942', tc: '#FFFFFF' },
+      2: { k: '빛 방향 & 밀도', e: 'LIGHT & DENSITY', col: '#E7BEAC', tc: '#322942' },
+      3: { k: '캐릭터 색상', e: 'CHARACTER COLOR', col: '#117EAD', tc: '#FFFFFF' },
+      4: { k: '이목구비 & 표정', e: 'EXPRESSIONS', col: '#1FAB95', tc: '#FFFFFF' },
+      5: { k: '액자 & 전시 출력', e: 'FRAME & EXPORT', col: '#8F1346', tc: '#FFFFFF' }
+    };
+
     const studioUI = {
       currentStage: 1,
       visitedStages: new Set([1]),
+      dialHoverOffsetDeg: 0,
+      dialDragDeg: null,
 
       init: function() {
         this.buildOrbitalBackdropNodes();
         this.initGeoSliders();
         this.initLightDial();
+        this.initRotaryDial();
         this.updateLightVars();
         this.setStage(1);
+      },
+
+      updateRotaryDialVisual: function(displayStep = this.currentStage, isPreview = false) {
+        const step = Math.max(1, Math.min(5, displayStep || 1));
+        const meta = STAGE_DIAL_META[step] || STAGE_DIAL_META[1];
+        const hub = document.getElementById('rotaryCenterHub');
+        const badge = document.getElementById('rotaryHubBadge');
+        const kEl = document.getElementById('rotaryHubK');
+        const eEl = document.getElementById('rotaryHubE');
+        if (hub) hub.classList.toggle('is-preview', !!isPreview);
+        if (badge) {
+          badge.textContent = isPreview ? `PREVIEW 0${step} / 05` : `0${step} / 05 STEP`;
+          badge.style.background = meta.col;
+          badge.style.color = meta.tc;
+        }
+        if (kEl) kEl.textContent = meta.k;
+        if (eEl) eEl.textContent = meta.e;
+
+        const rotor = document.getElementById('rotaryWheelRotor');
+        if (rotor) {
+          const baseRot = (3 - this.currentStage) * 19;
+          const rot = this.dialDragDeg !== null ? this.dialDragDeg : (baseRot + (this.dialHoverOffsetDeg || 0));
+          rotor.style.setProperty('--dial-rot', rot.toFixed(2) + 'deg');
+        }
+      },
+
+      initRotaryDial: function() {
+        const bar = document.getElementById('sculptStageBar');
+        const disc = document.getElementById('rotaryWheelDisc');
+        if (!bar || !disc) return;
+
+        let suppressClickUntil = 0;
+        let lastWheelAt = 0;
+        let isDragging = false;
+        let dragStartX = 0;
+        let dragStartRot = 0;
+        let maxDragDist = 0;
+
+        // 1. 각 번호(01~05) 호버 시 중앙 허브 미리보기 + 틱 사운드
+        disc.querySelectorAll('.rotary-hole-btn').forEach(btn => {
+          btn.addEventListener('mouseenter', () => {
+            const s = parseInt(btn.dataset.step, 10);
+            this.updateRotaryDialVisual(s, s !== this.currentStage);
+            if (window.MongmongAudio && s !== this.currentStage) {
+              window.MongmongAudio.playSfx('dialTick');
+            }
+          });
+          btn.addEventListener('mouseleave', () => {
+            this.updateRotaryDialVisual(this.currentStage, false);
+          });
+        });
+
+        // 2. 다이얼 영역 마우스 좌우 이동 시 커서 쪽으로 부드럽게 반응·기울어짐
+        disc.addEventListener('mousemove', (e) => {
+          if (isDragging) return;
+          const rect = disc.getBoundingClientRect();
+          const normX = Math.max(-1, Math.min(1, ((e.clientX - rect.left) / rect.width - 0.5) * 2));
+          this.dialHoverOffsetDeg = normX * 5.8;
+          this.updateRotaryDialVisual(this.currentStage, false);
+        });
+        disc.addEventListener('mouseleave', () => {
+          if (isDragging) return;
+          this.dialHoverOffsetDeg = 0;
+          this.updateRotaryDialVisual(this.currentStage, false);
+        });
+
+        // 3. 마우스 휠 스크롤로 다이얼 좌우 회전 전환
+        bar.addEventListener('wheel', (e) => {
+          e.preventDefault();
+          const now = performance.now();
+          if (now - lastWheelAt < 135) return;
+          lastWheelAt = now;
+          const delta = Math.abs(e.deltaX) > Math.abs(e.deltaY) ? e.deltaX : e.deltaY;
+          if (delta > 0) this.nextStage();
+          else if (delta < 0) this.prevStage();
+        }, { passive: false });
+
+        // 4. 다이얼 드래그 회전 후 가장 가까운 단계로 스냅
+        disc.addEventListener('click', (e) => {
+          if (performance.now() < suppressClickUntil) {
+            e.stopPropagation();
+            e.preventDefault();
+          }
+        }, true);
+
+        disc.addEventListener('pointerdown', (e) => {
+          isDragging = true;
+          maxDragDist = 0;
+          dragStartX = e.clientX;
+          dragStartRot = (3 - this.currentStage) * 19;
+          this.dialDragDeg = dragStartRot;
+          disc.classList.add('is-dragging');
+          try { disc.setPointerCapture(e.pointerId); } catch (err) {}
+        });
+
+        disc.addEventListener('pointermove', (e) => {
+          if (!isDragging) return;
+          const dx = e.clientX - dragStartX;
+          maxDragDist = Math.max(maxDragDist, Math.abs(dx));
+          const rawDeg = dragStartRot + dx * 0.28;
+          this.dialDragDeg = Math.max(-46, Math.min(46, rawDeg));
+          const nearest = Math.max(1, Math.min(5, Math.round(3 - this.dialDragDeg / 19)));
+          this.updateRotaryDialVisual(nearest, nearest !== this.currentStage);
+        });
+
+        const endDrag = () => {
+          if (!isDragging) return;
+          isDragging = false;
+          disc.classList.remove('is-dragging');
+          const snappedRot = this.dialDragDeg !== null ? this.dialDragDeg : (3 - this.currentStage) * 19;
+          this.dialDragDeg = null;
+          this.dialHoverOffsetDeg = 0;
+          if (maxDragDist > 7) {
+            suppressClickUntil = performance.now() + 180;
+            const targetStep = Math.max(1, Math.min(5, Math.round(3 - snappedRot / 19)));
+            this.setStage(targetStep);
+          } else {
+            this.updateRotaryDialVisual(this.currentStage, false);
+          }
+        };
+        disc.addEventListener('pointerup', endDrag);
+        disc.addEventListener('pointercancel', endDrag);
       },
 
       buildOrbitalBackdropNodes: function() {
@@ -6510,15 +7038,23 @@
       },
 
       setStage: function(stepNum) {
-        this.currentStage = Math.max(1, Math.min(5, stepNum));
+        const nextStep = Math.max(1, Math.min(5, stepNum));
+        const changed = nextStep !== this.currentStage;
+        this.currentStage = nextStep;
         this.visitedStages.add(this.currentStage);
+        this.dialDragDeg = null;
+        this.dialHoverOffsetDeg = 0;
 
-        // 하단 5단계 진행 바 업데이트
+        // 하단 반원 로터리 다이얼 5단계 업데이트 & 회전
         document.querySelectorAll('#sculptStageBar .stage-step-btn').forEach(btn => {
           const s = parseInt(btn.dataset.step, 10);
           btn.classList.toggle('active', s === this.currentStage);
           btn.classList.toggle('completed', this.visitedStages.has(s) && s !== this.currentStage);
         });
+        this.updateRotaryDialVisual(this.currentStage, false);
+        if (changed && window.MongmongAudio) {
+          window.MongmongAudio.playSfx('dialTick');
+        }
 
         // 오른쪽 세부 조작 패널 연속 변형 (과거=뒤로 물러남, 현재=전진, 미래=뒤에서 대기)
         document.querySelectorAll('#sculptRightDock .stage-panel-sculpt').forEach(panel => {
@@ -7165,6 +7701,7 @@
         const nearest = THREE.MathUtils.clamp(Math.round(this.targetProgress), 0, this.artworks.length - 1);
         if (nearest !== this.focusIndex) {
           this.focusIndex = nearest;
+          if (window.MongmongAudio) window.MongmongAudio.playSfx('pageFlip');
           const art = this.artworks[nearest];
           if (art) {
             STATE.current3DAction = art.data.action || 'flying';
@@ -8072,10 +8609,14 @@
         }
 
         if (index < 0 || index >= this.artworks.length) return;
+        const changedPage = this.focusIndex !== index;
         this.focusIndex = index;
         this.targetProgress = index;
         this.targetSpread = 0.0;
         this.isStackMode = true;
+        if (animate && changedPage && window.MongmongAudio) {
+          window.MongmongAudio.playSfx('pageFlip');
+        }
         const btnToggle = document.getElementById('btnToggleStack');
         if (btnToggle) btnToggle.innerHTML = '📖<br>서가펼침';
 
