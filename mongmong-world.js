@@ -293,6 +293,23 @@
     return { top: null, bottom: null, onepiece: null, outer: null, accessory: null, etc: null };
   }
 
+  function defaultHiddenGrowthState() {
+    return {
+      combat: 0,
+      fashion: 0,
+      bond: 0,
+      battleCount: 0,
+      battleWins: 0,
+      lastFashionDressSig: '',
+      lastFashionMakeupSig: '',
+      seenDressSigs: [],
+      seenMakeupSigs: [],
+      talkStepsCompleted: 0,
+      talkSessionsCompleted: 0,
+      awardHistory: []
+    };
+  }
+
   const STATE_STORE = {
     selectedArtId: null,
     mode: 'hub',
@@ -325,13 +342,420 @@
   function getCustomization(artId) {
     if (!artId) artId = 'default';
     if (!STATE_STORE.customizations[artId]) {
-      STATE_STORE.customizations[artId] = { makeup: defaultMakeupState(), dress: defaultDressState() };
+      STATE_STORE.customizations[artId] = {
+        makeup: defaultMakeupState(),
+        dress: defaultDressState(),
+        hiddenGrowth: defaultHiddenGrowthState()
+      };
     }
     const c = STATE_STORE.customizations[artId];
     if (!c.makeup) c.makeup = defaultMakeupState();
     if (!c.dress) c.dress = defaultDressState();
+    if (!c.hiddenGrowth) c.hiddenGrowth = defaultHiddenGrowthState();
+    if (!Array.isArray(c.hiddenGrowth.seenDressSigs)) c.hiddenGrowth.seenDressSigs = [];
+    if (!Array.isArray(c.hiddenGrowth.seenMakeupSigs)) c.hiddenGrowth.seenMakeupSigs = [];
+    if (!Array.isArray(c.hiddenGrowth.awardHistory)) c.hiddenGrowth.awardHistory = [];
     return c;
   }
+
+  function getHiddenGrowth(artId) {
+    return getCustomization(artId).hiddenGrowth;
+  }
+
+  // ═══════════════════════════════════════════════════════════════════════════
+  // HIDDEN GROWTH ENGINE & EXHIBITION AWARD JUDGMENT (비공개 육성 · 균형 심사)
+  // ═══════════════════════════════════════════════════════════════════════════
+  const PROFESSORS_PANEL = [
+    { id: 'prof_kim', name: '김조형 교수', role: '입체 조형 · 실전 퍼포먼스 심사', icon: '🏛️', badgeBg: '#8F1346' },
+    { id: 'prof_park', name: '박스타일 교수', role: '뷰티 · 룩 조합 & 미학 심사', icon: '🎨', badgeBg: '#117EAD' },
+    { id: 'prof_lee', name: '이교감 교수', role: '캐릭터 서사 · 교감 깊이 심사', icon: '💫', badgeBg: '#1FAB95' }
+  ];
+
+  const GrowthEngine = {
+    // 3도형 속성 상성 (원 > 네모 > 세모 > 원)
+    getShapeAffinity: function (attShape, defShape) {
+      const a = attShape || 'circle';
+      const d = defShape || 'circle';
+      if ((a === 'circle' && d === 'square') || (a === 'square' && d === 'triangle') || (a === 'triangle' && d === 'circle')) {
+        return { mult: 1.18, relation: 'adv', label: '상성 유리!' };
+      }
+      if ((a === 'square' && d === 'circle') || (a === 'triangle' && d === 'square') || (a === 'circle' && d === 'triangle')) {
+        return { mult: 0.90, relation: 'dis', label: '상성 불리' };
+      }
+      return { mult: 1.0, relation: 'neutral', label: '' };
+    },
+
+    evaluateMakeupQuality: function (mk) {
+      const m = mk || defaultMakeupState();
+      const activeCats = [
+        m.eyeshadow ? `eye:${m.eyeshadow}:${m.eyeshadowColor || ''}` : '',
+        m.blush ? `blush:${m.blush}:${m.blushColor || ''}` : '',
+        m.lip ? `lip:${m.lip}:${m.lipColor || ''}` : '',
+        m.lashes ? `lash:${m.lashes}` : '',
+        (m.stickers && m.stickers.length) ? `stk:${[...m.stickers].sort().join(',')}` : '',
+        (m.accessories && m.accessories.length) ? `acc:${[...m.accessories].sort().join(',')}` : ''
+      ].filter(Boolean);
+      const colorsUsed = new Set([
+        m.eyeshadow ? m.eyeshadowColor : '',
+        m.blush ? m.blushColor : '',
+        m.lip ? m.lipColor : ''
+      ].filter(Boolean));
+      return {
+        coverage: activeCats.length, // 0..6
+        colorVariety: colorsUsed.size,
+        sig: activeCats.join('|') || 'EMPTY_MK'
+      };
+    },
+
+    evaluateDressQuality: function (dr) {
+      const d = dr || defaultDressState();
+      const parts = [];
+      let coverage = 0;
+      const colorsUsed = new Set();
+      if (d.onepiece) {
+        coverage += 2; // 원피스는 상하의 동시 커버
+        parts.push(`onepiece:${d.onepiece.id}:${d.onepiece.color || ''}`);
+        if (d.onepiece.color) colorsUsed.add(d.onepiece.color);
+      } else {
+        if (d.top) {
+          coverage += 1;
+          parts.push(`top:${d.top.id}:${d.top.color || ''}`);
+          if (d.top.color) colorsUsed.add(d.top.color);
+        }
+        if (d.bottom) {
+          coverage += 1;
+          parts.push(`bottom:${d.bottom.id}:${d.bottom.color || ''}`);
+          if (d.bottom.color) colorsUsed.add(d.bottom.color);
+        }
+      }
+      ['outer', 'accessory', 'etc'].forEach(k => {
+        if (d[k]) {
+          coverage += 1;
+          parts.push(`${k}:${d[k].id}:${d[k].color || ''}`);
+          if (d[k].color) colorsUsed.add(d[k].color);
+        }
+      });
+      return {
+        coverage, // 0..5
+        colorVariety: colorsUsed.size,
+        sig: parts.join('|') || 'EMPTY_DR'
+      };
+    },
+
+    recordBattleOutcome: function ({ artId, won, actionsUsed, usedUlt, usedGuard, usedAffinityAdv }) {
+      const g = getHiddenGrowth(artId);
+      const actionCount = Array.isArray(actionsUsed) ? new Set(actionsUsed).size : 1;
+      const base = won ? 14 : 5;
+      const diversityBonus = actionCount >= 4 ? 12 : (actionCount === 3 ? 8 : (actionCount === 2 ? 4 : 0));
+      const tacticBonus = ((usedAffinityAdv ? 3 : 0) + (usedGuard ? 2 : 0) + (usedUlt ? 3 : 0));
+      const gain = Math.min(34, base + diversityBonus + Math.min(6, tacticBonus));
+
+      g.combat = Math.min(100, Math.round(g.combat + gain));
+      g.battleCount = (g.battleCount || 0) + 1;
+      if (won) g.battleWins = (g.battleWins || 0) + 1;
+      persistState();
+      this.refreshDebugPanel();
+
+      let hint = '조형 타격 감각이 조금씩 깨어나고 있어요!';
+      if (won && actionCount >= 3) {
+        hint = '방어·기술·상성 전략이 어우러져 전투 기세가 눈부시게 자랐어요!';
+      } else if (won) {
+        hint = '멋진 승리! 다음엔 방어나 필살기, 상성 전략도 섞어 싸워보면 한층 성장해요!';
+      } else if (actionCount >= 3) {
+        hint = '아쉽게 패배했지만 다채로운 전술 시도가 소중한 실전 경험이 되었어요!';
+      }
+      return { won, actionCount, hint };
+    },
+
+    recordFashionActivity: function ({ artId, kind, trigger }) {
+      const custom = getCustomization(artId);
+      const g = custom.hiddenGrowth;
+      const isMakeup = kind === 'makeup';
+      const q = isMakeup ? this.evaluateMakeupQuality(custom.makeup) : this.evaluateDressQuality(custom.dress);
+
+      if (q.coverage === 0) {
+        this.refreshDebugPanel();
+        return { balanced: false, novel: false, hint: '아이템을 조합해 스타일을 꾸며보세요!' };
+      }
+
+      const lastKey = isMakeup ? 'lastFashionMakeupSig' : 'lastFashionDressSig';
+      const seenKey = isMakeup ? 'seenMakeupSigs' : 'seenDressSigs';
+      const seen = g[seenKey];
+      const isSameAsLast = g[lastKey] === q.sig;
+      const isNovel = !seen.includes(q.sig);
+      const isBalanced = q.coverage >= (isMakeup ? 4 : 3) && q.colorVariety >= 2;
+
+      let gain = 0;
+      if (trigger === 'save') {
+        const base = 6;
+        const balanceBonus = q.coverage >= (isMakeup ? 4 : 4) ? 8 : (q.coverage === 3 ? 4 : (q.coverage >= 2 ? 2 : 0));
+        const colorBonus = q.colorVariety >= 3 ? 3 : (q.colorVariety === 2 ? 1 : 0);
+        const noveltyBonus = isNovel ? 6 : (isSameAsLast ? 1 : 3);
+        gain = base + balanceBonus + colorBonus + noveltyBonus;
+      } else {
+        // 'apply' / 'preset'
+        if (isSameAsLast) {
+          this.refreshDebugPanel();
+          return { balanced: isBalanced, novel: false, hint: '' };
+        }
+        const base = q.coverage >= 2 ? 3 : 2;
+        const balanceBonus = isBalanced ? 3 : (q.coverage === 3 ? 1 : 0);
+        const noveltyBonus = isNovel ? 3 : 1;
+        gain = base + balanceBonus + noveltyBonus;
+      }
+
+      g[lastKey] = q.sig;
+      if (isNovel) {
+        seen.push(q.sig);
+        if (seen.length > 36) seen.shift();
+      }
+      g.fashion = Math.min(100, Math.round(g.fashion + gain));
+      persistState();
+      this.refreshDebugPanel();
+
+      let hint = '산뜻한 스타일 변화가 멋지게 스며들었어요!';
+      if (isBalanced && isNovel) {
+        hint = '여러 부위와 컬러를 조화롭게 맞춘 새로운 스타일링! 패션 감각이 크게 피어났어요!';
+      } else if (isSameAsLast && trigger === 'save') {
+        hint = '깔끔하게 저장되었어요! 새로운 소품이나 다른 컬러 조합을 시도해보면 더욱 다채로워져요!';
+      } else if (!isBalanced) {
+        hint = '다른 부위 포인트도 함께 조합하면 한결 완성도 높은 룩이 될 거예요!';
+      }
+      return { balanced: isBalanced, novel: isNovel, hint };
+    },
+
+    recordTalkStep: function ({ artId, delta, step, totalSteps, score }) {
+      const g = getHiddenGrowth(artId);
+      const base = 3;
+      const empathyBonus = delta >= 11 ? 10 : (delta >= 6 ? 6 : (delta > 0 ? 3 : 0));
+      let completionBonus = 0;
+      if (step >= totalSteps) {
+        g.talkSessionsCompleted = (g.talkSessionsCompleted || 0) + 1;
+        if (score >= 70) completionBonus = 5;
+      }
+      const gain = delta <= 0 ? 1 : (base + empathyBonus + completionBonus);
+
+      g.bond = Math.min(100, Math.round(g.bond + gain));
+      g.talkStepsCompleted = (g.talkStepsCompleted || 0) + 1;
+      persistState();
+      this.refreshDebugPanel();
+
+      if (delta >= 11) return '진심 어린 한마디에 마음의 거리가 활짝 가까워졌어요!';
+      if (delta >= 6) return '따뜻한 대화 덕분에 서로를 더 잘 이해하게 되었어요!';
+      if (delta <= 0) return '조금 어색한 대답이었지만 서로의 속마음을 조심스레 확인했어요.';
+      return '차분히 마음을 나누며 유대감이 이어졌어요.';
+    },
+
+    getEvaluationNumbers: function (artId) {
+      const g = getHiddenGrowth(artId);
+      const combat = Math.min(100, Math.max(0, Math.round(g.combat || 0)));
+      const fashion = Math.min(100, Math.max(0, Math.round(g.fashion || 0)));
+      const bond = Math.min(100, Math.max(0, Math.round(g.bond || 0)));
+      const total = combat + fashion + bond;
+      const min = Math.min(combat, fashion, bond);
+      const max = Math.max(combat, fashion, bond);
+      const avg = total / 3;
+      const spread = max - min;
+      return { combat, fashion, bond, total, min, max, avg, spread };
+    },
+
+    evaluateExhibitionAward: function (artId) {
+      const art = getAllAvailableMongmongs().find(a => a.id === artId) || getSelectedArtwork();
+      const s = this.getEvaluationNumbers(art.id);
+      const name = art.title || '몽몽이';
+
+      // 등수 판정 기준 (종합 + 균형도 반영)
+      let rank = 'third';
+      if ((s.combat >= 52 && s.fashion >= 52 && s.bond >= 52 && s.avg >= 60 && s.spread <= 36) || s.min >= 66) {
+        rank = 'first';
+      } else if (s.total >= 115 && (s.avg >= 40 || s.max >= 58)) {
+        rank = 'second';
+      } else if (s.total < 42 && s.max < 28) {
+        rank = 'last';
+      }
+
+      const axes = [
+        { key: 'combat', label: '전투 퍼포먼스', val: s.combat },
+        { key: 'fashion', label: '패션 & 스타일', val: s.fashion },
+        { key: 'bond', label: '교감 & 유대감', val: s.bond }
+      ];
+      const sortedAxes = [...axes].sort((a, b) => b.val - a.val);
+      const strongest = sortedAxes[0];
+      const weakest = sortedAxes[2];
+
+      const tierLevel = (val) => (val >= 58 ? 'high' : (val >= 28 ? 'mid' : 'low'));
+      const cLv = tierLevel(s.combat);
+      const fLv = tierLevel(s.fashion);
+      const bLv = tierLevel(s.bond);
+
+      const critiques = {
+        prof_kim: cLv === 'high'
+          ? `움직임과 기백이 단단합니다! ${strongest.key === 'combat' ? '특히 실전 감각에서 단연 압도적인 존재감을 보였어요.' : '전시 무대를 지탱하는 조형 에너지가 아주 탄탄해요.'}`
+          : (cLv === 'mid'
+            ? '기본적인 조형 에너지가 느껴지지만, 배틀 스테이지에서 다채로운 전술을 조금 더 연마하면 훨씬 빛날 겁니다.'
+            : '실전 무대 경험이 거의 보이지 않아 조형미에 긴장감과 활력이 다소 아쉽습니다. 배틀을 통해 단련해보길 추천해요.'),
+        prof_park: fLv === 'high'
+          ? '메이크업과 의상의 레이어드 균형이 미술관 작품처럼 정교합니다! 색감 조합과 독창적인 디테일이 심사위원단의 시선을 단숨에 사로잡았어요.'
+          : (fLv === 'mid'
+            ? '개성 있는 포인트는 좋았으나 여러 부위의 아이템을 조화롭게 맞추거나 새로운 시도를 더해보면 완성도가 배가될 겁니다.'
+            : '스타일링 흔적이 거의 보이지 않아 조금 허전한 인상이에요. 뷰티 살롱과 드레스룸에서 매력을 꾸며주고 와주세요!'),
+        prof_lee: bLv === 'high'
+          ? `눈빛과 표정에 주인님과의 깊은 신뢰가 고스란히 배어 있네요. '${name}'이(가) 무대 위에서도 생생하게 호흡하는 느낌이 감동적입니다!`
+          : (bLv === 'mid'
+            ? '따뜻한 온기는 전해지지만, 대화하기 공간에서 마음을 조금 더 깊이 나누면 한층 풍부한 표정이 살아날 거예요.'
+            : '표정에서 주인님과의 교감이 아직 낯설어 보입니다. 대화하기로 먼저 친해지면 작품의 영혼이 살아날 거예요!')
+      };
+
+      const rankConfig = {
+        first: {
+          rank: 'first',
+          rankLabel: '1등 · 대상 (우승)',
+          awardTitle: '🏆 MONGMONG-ISM 그랑프리 대상',
+          badgeBg: '#FFCA3A',
+          badgeColor: '#322942',
+          accentHex: '#8F1346',
+          sfx: 'ceremonyWin',
+          mood: 'maxjoy',
+          isEyeSmile: true,
+          summary: `세 교수님 만장일치! 전투 퍼포먼스·패션 스타일·깊은 유대감이 완벽한 삼위일체를 이룬 최고 완성작입니다.`,
+          charQuote: `주인님!! 우리 둘이 힘을 모아서 드디어 1등 대상을 받았어요!! 세상에서 제일 멋진 주인님 최고!! 🏆💖`
+        },
+        second: {
+          rank: 'second',
+          rankLabel: '2등 · 최우수상',
+          awardTitle: '🥈 MONGMONG-ISM 최우수 예술상',
+          badgeBg: '#117EAD',
+          badgeColor: '#FFFFFF',
+          accentHex: '#117EAD',
+          sfx: 'ceremonyMid',
+          mood: 'excited',
+          isEyeSmile: true,
+          summary: `전반적인 역량과 존재감이 아주 뛰어나지만, '${strongest.label}'에 비해 '${weakest.label}' 분야를 조금만 더 보완하면 대상이 눈앞입니다!`,
+          charQuote: `우와 2등 최우수상이에요 주인님! 칭찬 많이 받았어요~ 부족했던 '${weakest.label}'도 더 채워서 다음엔 꼭 1등 해요!! ✨`
+        },
+        third: {
+          rank: 'third',
+          rankLabel: '3등 · 장려상',
+          awardTitle: '🥉 MONGMONG-ISM 기대주 장려상',
+          badgeBg: '#1FAB95',
+          badgeColor: '#FFFFFF',
+          accentHex: '#1FAB95',
+          sfx: 'ceremonyMid',
+          mood: 'happy',
+          isEyeSmile: false,
+          summary: `기본적인 성장의 싹이 예쁘게 자리 잡았어요. 세 영역 중 아직 빈틈이 있는 '${weakest.label}'을(를) 고르게 채워보면 훨씬 눈부신 도약이 가능합니다!`,
+          charQuote: `3등 장려상 받았어요! 놀이터에서 주인님이랑 조금만 더 같이 놀면서 성장하면 더 큰 상도 탈 수 있을 거예요! 🌸`
+        },
+        last: {
+          rank: 'last',
+          rankLabel: '꼴찌 · 분발 특별상',
+          awardTitle: '🌱 MONGMONG-ISM 내일의 새싹상 (꼴찌)',
+          badgeBg: '#322942',
+          badgeColor: '#FFFDF9',
+          accentHex: '#322942',
+          sfx: 'ceremonyLow',
+          mood: 'gloomy',
+          isEyeSmile: false,
+          summary: `아직 본격적인 육성 없이 무대에 올라와 잠재력이 잠들어 있어요! 놀이터의 배틀·스타일링·대화하기를 두루 경험하고 다시 도전해 주세요.`,
+          charQuote: `으앙… 주인님, 아직 준비 운동도 못 하고 시상식에 서서 꼴찌를 해버렸어요 ㅠㅠ 광장에서 저 좀 더 쑥쑥 키워주세요…!`
+        }
+      };
+
+      const cfg = rankConfig[rank];
+      return {
+        ...cfg,
+        art,
+        name,
+        strongestLabel: strongest.label,
+        weakestLabel: weakest.label,
+        critiques,
+        statsSnapshot: s
+      };
+    },
+
+    // 화면에 수치를 직접 띄우지 않고, 말투·상태 배지·오라 연출로만 성장감을 전달
+    getGrowthProfile: function (artId) {
+      const s = this.getEvaluationNumbers(artId);
+      let badgeLabel = 'MY MONGMONG · 새싹 조형';
+      let auraTier = 0;
+      let hubGreet = '안녕! 난 아직 낯선 게 많아서 배틀도 꾸미기도 대화도 다 해보고 싶어!';
+      let exhibitionSub = '놀이터의 배틀·스타일링·대화로 성장한 몽몽이를 교수님들께 선보이세요!';
+      let isReady = false;
+
+      if ((s.combat >= 52 && s.fashion >= 52 && s.bond >= 52 && s.avg >= 60 && s.spread <= 36) || s.min >= 66) {
+        badgeLabel = 'MY MONGMONG · 🏆 전시회 대상 유망주 ✨';
+        auraTier = 3;
+        isReady = true;
+        hubGreet = '주인님!! 몸도 스타일도 마음도 반짝반짝 차올랐어요! 이제 전시회에서 교수님들께 상 받으러 가요!! 🏆✨';
+        exhibitionSub = '모든 준비가 무르익었어요! 지금 바로 전시회에서 대상에 도전해 보세요!';
+      } else if (s.total >= 115) {
+        badgeLabel = 'MY MONGMONG · 눈부신 상승세 🌟';
+        auraTier = 2;
+        hubGreet = s.min < 35
+          ? `많이 자랐지만 왠지 ${s.combat === s.min ? '배틀 승부 감각' : (s.fashion === s.min ? '거울 앞 스타일 변신' : '마주 앉은 깊은 수다')}이(가) 조금 더 그리워요!`
+          : '전반적으로 근사하게 성장 중이에요! 세 가지를 고루 조금씩 더 다듬으면 완벽해질 거예요!';
+        exhibitionSub = '꽤 멋지게 자랐어요! 부족한 부분을 더 채우거나 전시회 심사를 받아볼까요?';
+      } else if (s.total >= 42) {
+        badgeLabel = 'MY MONGMONG · 성장의 싹 🌱';
+        auraTier = 1;
+        hubGreet = s.combat === s.max
+          ? '전투 열기가 오르고 있어요! 예쁘게 옷 입히고 화장하거나 대화도 나눠볼까요?'
+          : (s.fashion === s.max
+            ? '스타일 감각이 살아나고 있어요! 배틀이나 대화로도 더 폭넓게 키워주세요!'
+            : '주인님이랑 대화해서 마음이 따뜻해요! 배틀과 코디도 함께 도전해 봐요!');
+      }
+
+      return { badgeLabel, auraTier, isReady, hubGreet, exhibitionSub };
+    },
+
+    debugInspect: function (artId) {
+      const art = artId ? (getAllAvailableMongmongs().find(a => a.id === artId) || getSelectedArtwork()) : getSelectedArtwork();
+      const evalRes = this.evaluateExhibitionAward(art.id);
+      const report = {
+        artId: art.id,
+        title: art.title || '몽몽이',
+        combat: evalRes.statsSnapshot.combat,
+        fashion: evalRes.statsSnapshot.fashion,
+        bond: evalRes.statsSnapshot.bond,
+        total: evalRes.statsSnapshot.total,
+        avg: Math.round(evalRes.statsSnapshot.avg * 10) / 10,
+        spread: evalRes.statsSnapshot.spread,
+        predictedRank: evalRes.rankLabel
+      };
+      if (typeof console !== 'undefined' && console.table) {
+        console.log('[MONGMONG Hidden Growth Debug]', report);
+      }
+      return report;
+    },
+
+    toggleDebugPanel: function (forceState) {
+      const el = document.getElementById('worldGrowthDebugPanel');
+      if (!el) return;
+      const next = typeof forceState === 'boolean' ? forceState : !el.classList.contains('visible');
+      el.classList.toggle('visible', next);
+      el.setAttribute('aria-hidden', String(!next));
+      if (next) this.refreshDebugPanel();
+    },
+
+    refreshDebugPanel: function () {
+      const el = document.getElementById('worldGrowthDebugPanel');
+      if (!el || !el.classList.contains('visible')) return;
+      const r = this.debugInspect(STATE_STORE.selectedArtId);
+      el.innerHTML = `
+        <div style="display:flex;justify-content:space-between;align-items:center;margin-bottom:6px;">
+          <strong style="color:#FFCA3A;">🧪 HIDDEN GROWTH (DEV ONLY)</strong>
+          <button type="button" onclick="MongmongWorld.Growth.toggleDebugPanel(false)" style="background:none;border:none;color:#FFF;cursor:pointer;font-weight:900;">✕</button>
+        </div>
+        <div>대상: <b>${r.title}</b></div>
+        <div>⚔️ 전투(combat): <b>${r.combat}</b> / 100</div>
+        <div>👗 패션(fashion): <b>${r.fashion}</b> / 100</div>
+        <div>💬 유대감(bond): <b>${r.bond}</b> / 100</div>
+        <div style="margin-top:4px;border-top:1px solid rgba(255,255,255,0.2);padding-top:4px;">
+          합계 ${r.total} · 편차 ${r.spread} → <b style="color:#1FAB95;">${r.predictedRank}</b>
+        </div>
+      `;
+    }
+  };
 
   function getAllAvailableMongmongs() {
     const userList = (typeof MuseumStorage !== 'undefined') ? MuseumStorage.getAll() : [];
@@ -825,7 +1249,33 @@
         backView: isBackView
       };
 
-      // 1. 발밑 바닥 그림자 + 정면 날개 (캐릭터 뒤 레이어)
+      // 1. 발밑 바닥 그림자 + 성장 오라(간접 피드백) + 정면 날개 (캐릭터 뒤 레이어)
+      if (opts.growthAuraTier && opts.growthAuraTier > 0) {
+        const tier = opts.growthAuraTier;
+        const pulse = 1 + Math.sin(t * 2.8) * 0.05;
+        const baseR = Math.min(w, h) * (0.28 + tier * 0.04) * pulse;
+        ctx.save();
+        const grad = ctx.createRadialGradient(w * 0.5, h * 0.5, baseR * 0.25, w * 0.5, h * 0.5, baseR);
+        grad.addColorStop(0, tier >= 3 ? 'rgba(255, 202, 58, 0.28)' : (tier === 2 ? 'rgba(31, 171, 149, 0.20)' : 'rgba(231, 190, 172, 0.16)'));
+        grad.addColorStop(1, 'rgba(255, 255, 255, 0)');
+        ctx.fillStyle = grad;
+        ctx.beginPath();
+        ctx.arc(w * 0.5, h * 0.5, baseR, 0, Math.PI * 2);
+        ctx.fill();
+        if (tier >= 2) {
+          const stars = tier >= 3 ? 6 : 3;
+          for (let si = 0; si < stars; si++) {
+            const ang = t * 0.8 + (si * Math.PI * 2) / stars;
+            const sx = w * 0.5 + Math.cos(ang) * baseR * 0.86;
+            const sy = h * 0.48 + Math.sin(ang) * baseR * 0.72;
+            ctx.fillStyle = si % 2 === 0 ? '#FFCA3A' : '#1FAB95';
+            ctx.beginPath();
+            ctx.arc(sx, sy, tier >= 3 ? 6 : 4, 0, Math.PI * 2);
+            ctx.fill();
+          }
+        }
+        ctx.restore();
+      }
       if (opts.showGroundShadow) {
         ctx.save();
         ctx.fillStyle = 'rgba(50, 41, 66, 0.18)';
@@ -2061,7 +2511,17 @@
 
     init: function () {
       loadPersistedState();
+      if (!this._debugShortcutBound) {
+        this._debugShortcutBound = true;
+        global.addEventListener('keydown', (e) => {
+          if (e.ctrlKey && e.shiftKey && (e.key === 'D' || e.key === 'd')) {
+            e.preventDefault();
+            GrowthEngine.toggleDebugPanel();
+          }
+        });
+      }
     },
+    Growth: GrowthEngine,
 
     enterFromClick: function (artData, clientX, clientY) {
       if (this.isTransitioning) return;
@@ -2171,7 +2631,7 @@
       }
       STATE_STORE.mode = modeName;
       if (global.MongmongAudio) {
-        const trackMap = { hub: 'hub', battle: 'battle', makeup: 'styling', date: 'styling', dressup: 'styling' };
+        const trackMap = { hub: 'hub', battle: 'battle', makeup: 'styling', date: 'styling', dressup: 'styling', exhibition: 'exhibition' };
         global.MongmongAudio.setTrack(trackMap[modeName] || 'hub');
         global.MongmongAudio.syncUI();
       }
@@ -2190,7 +2650,8 @@
           battle: '⚔️ MONGMONG BATTLE',
           makeup: '💄 MONGMONG MAKEUP',
           date: '💬 MONGMONG TALK · 대화하기',
-          dressup: '👗 MONGMONG DRESS UP'
+          dressup: '👗 MONGMONG DRESS UP',
+          exhibition: '🏆 MONGMONG EXHIBITION · 교수님 시상식'
         };
         titleEl.textContent = `${art.title || '몽몽이'} · ${modeMap[modeName] || ''}`;
       }
@@ -2200,6 +2661,8 @@
       else if (modeName === 'makeup') this.Makeup.mount();
       else if (modeName === 'date') this.Date.mount();
       else if (modeName === 'dressup') this.DressUp.mount();
+      else if (modeName === 'exhibition') this.Exhibition.mount();
+      GrowthEngine.refreshDebugPanel();
     },
 
     selectCharacter: function (artId) {
@@ -2212,18 +2675,21 @@
 
     lastHubGreetingIdx: -1,
     pokeHubCharacter: function () {
-      let idx = Math.floor(Math.random() * HUB_GREETINGS.length);
-      if (HUB_GREETINGS.length > 1 && idx === this.lastHubGreetingIdx) {
-        idx = (idx + 1 + Math.floor(Math.random() * (HUB_GREETINGS.length - 1))) % HUB_GREETINGS.length;
+      const art = getSelectedArtwork();
+      const gp = GrowthEngine.getGrowthProfile(art.id);
+      const pool = [gp.hubGreet, ...HUB_GREETINGS];
+      let idx = Math.floor(Math.random() * pool.length);
+      if (pool.length > 1 && idx === this.lastHubGreetingIdx) {
+        idx = (idx + 1) % pool.length;
       }
       this.lastHubGreetingIdx = idx;
-      const phrase = HUB_GREETINGS[idx];
+      const phrase = pool[idx];
       const b = document.getElementById('worldHubBubble');
       if (b) b.textContent = phrase;
       this.hubTalkUntil = performance.now() + 1800;
       if (global.MongmongAudio) {
         global.MongmongAudio.playVoiceBurst({
-          art: getSelectedArtwork(),
+          art,
           text: phrase,
           tag: 'hubBubble',
           contour: 'rising'
@@ -2236,10 +2702,24 @@
       const list = getAllAvailableMongmongs();
       const meta = document.getElementById('worldHubCharMeta');
       const custom = getCustomization(art.id);
+      const gp = GrowthEngine.getGrowthProfile(art.id);
+
       const mkCount = (custom.makeup.eyeshadow ? 1 : 0) + (custom.makeup.blush ? 1 : 0) + (custom.makeup.lip ? 1 : 0) +
         (custom.makeup.lashes ? 1 : 0) + custom.makeup.stickers.length + custom.makeup.accessories.length;
       const drCount = Object.values(custom.dress).filter(Boolean).length;
       if (meta) meta.textContent = `${art.title || '몽몽이'} · 메이크업 ${mkCount}개 · 코디 ${drCount}개`;
+
+      const pill = document.getElementById('worldHubStagePill');
+      if (pill) {
+        pill.innerHTML = `<span class="tag-dot" style="background:${gp.isReady ? '#FFCA3A' : '#8F1346'};"></span>${gp.badgeLabel}`;
+      }
+      const b = document.getElementById('worldHubBubble');
+      if (b) b.textContent = gp.hubGreet;
+
+      const exhBtn = document.getElementById('worldHubExhibitionBtn');
+      const exhSub = document.getElementById('worldHubExhibitionSub');
+      if (exhBtn) exhBtn.classList.toggle('is-ready', !!gp.isReady);
+      if (exhSub) exhSub.textContent = gp.exhibitionSub;
 
       const sw = document.getElementById('worldCharSwitcher');
       if (sw) {
@@ -2255,7 +2735,7 @@
       }
 
       const c = document.getElementById('worldHubCanvas');
-      if (c) renderMongmongOnCanvas(c, art, { zoom: 1.18 });
+      if (c) renderMongmongOnCanvas(c, art, { zoom: 1.18, growthAuraTier: gp.auraTier, isEyeSmile: gp.isReady });
     },
 
     startLoop: function () {
@@ -2271,9 +2751,10 @@
         if (STATE_STORE.mode === 'hub') {
           const c = document.getElementById('worldHubCanvas');
           const art = getSelectedArtwork();
+          const gp = GrowthEngine.getGrowthProfile(art.id);
           const isTalking = now < this.hubTalkUntil;
           const mouthOpen = isTalking ? ((Math.sin(t * 18) + 1) * 0.48) : 0;
-          if (c) renderMongmongOnCanvas(c, art, { zoom: 1.18, animTime: t, isEyeSmile: isTalking, mouthOpenRatio: mouthOpen });
+          if (c) renderMongmongOnCanvas(c, art, { zoom: 1.18, animTime: t, growthAuraTier: gp.auraTier, isEyeSmile: isTalking || gp.isReady, mouthOpenRatio: mouthOpen });
         } else if (STATE_STORE.mode === 'battle') {
           this.Battle.tickFx();
           const st = this.Battle.state;
@@ -2321,6 +2802,22 @@
               animTime: t,
               dateMood: st.mood || 'happy',
               mouthOpenRatio: mouthOpen
+            });
+          }
+        } else if (STATE_STORE.mode === 'exhibition') {
+          const c = document.getElementById('exhibitionCharCanvas');
+          const est = this.Exhibition.state;
+          const art = (est && est.art) || getSelectedArtwork();
+          if (c) {
+            const isRes = est && est.stage === 'ceremony' && est.result;
+            renderMongmongOnCanvas(c, art, {
+              zoom: 1.05,
+              showGroundShadow: true,
+              animTime: t,
+              growthAuraTier: isRes && est.result.rank === 'first' ? 3 : (isRes && est.result.rank === 'second' ? 2 : 0),
+              dateMood: isRes ? est.result.mood : 'happy',
+              isEyeSmile: isRes ? est.result.isEyeSmile : false,
+              rotAmp: isRes && est.result.rank === 'last' ? 0.08 : 0.25
             });
           }
         }
@@ -2406,7 +2903,9 @@
           busy: false,
           winner: null,
           promptText: `What will ${pProf.name} do?`,
-          itemsUsed: { candy: 2, battery: 2, prism: 1 }
+          itemsUsed: { candy: 2, battery: 2, prism: 1 },
+          matchStats: { actionsUsed: [], usedUlt: false, usedGuard: false, usedAffinityAdv: false },
+          growthFeedback: null
         };
         this.renderUI();
         this.typePrompt(this.state.promptText, this.state.player.art);
@@ -2448,6 +2947,7 @@
         const prof = deriveBattleProfile(nextArt);
         STATE_STORE.selectedArtId = nextArt.id;
         st.player = { ...prof, hp: prof.maxHp, en: 45, guarding: false };
+        if (st.matchStats && !st.matchStats.actionsUsed.includes('switch')) st.matchStats.actionsUsed.push('switch');
         st.subMenu = null;
         st.busy = true;
         st.promptText = `🔄 ${prof.name}(으)로 교체 출전했습니다!`;
@@ -2466,6 +2966,7 @@
         st.itemsUsed[itemId] -= 1;
         st.busy = true;
         st.subMenu = null;
+        if (st.matchStats && !st.matchStats.actionsUsed.includes('item')) st.matchStats.actionsUsed.push('item');
 
         if (it.effect === 'heal') {
           st.player.hp = Math.min(st.player.maxHp, st.player.hp + it.value);
@@ -2497,6 +2998,8 @@
         st.subMenu = null;
         st.player.guarding = false;
         st.player.en = Math.min(100, Math.max(0, st.player.en - skill.cost + (skill.gain || 0)));
+        const ms = st.matchStats || (st.matchStats = { actionsUsed: [], usedUlt: false, usedGuard: false, usedAffinityAdv: false });
+        if (!ms.actionsUsed.includes(skill.id)) ms.actionsUsed.push(skill.id);
 
         const pCanvas = document.getElementById('battlePlayerCanvas');
         const rCanvas = document.getElementById('battleRivalCanvas');
@@ -2504,6 +3007,7 @@
 
         if (skill.kind === 'guard') {
           st.player.guarding = true;
+          ms.usedGuard = true;
           const heal = 10;
           st.player.hp = Math.min(st.player.maxHp, st.player.hp + heal);
           this.spawnBattleFx('shield', 'left', '#1FAB95');
@@ -2512,7 +3016,13 @@
           this.updateBarsAndPrompt(st.player.art);
         } else {
           if (pCanvas) pCanvas.classList.add('lunge-right');
-          const raw = st.player.atk * skill.power - st.rival.def * 0.35;
+          if (skill.id === 'ult') ms.usedUlt = true;
+          const pShape = ((st.player.art && st.player.art.characterData) || st.player.art || {}).shapeType || 'circle';
+          const rShape = ((st.rival.art && st.rival.art.characterData) || st.rival.art || {}).shapeType || 'circle';
+          const aff = GrowthEngine.getShapeAffinity(pShape, rShape);
+          if (aff.relation === 'adv') ms.usedAffinityAdv = true;
+
+          const raw = (st.player.atk * skill.power * aff.mult) - st.rival.def * 0.35;
           const crit = Math.random() < (skill.id === 'ult' ? 0.35 : 0.16);
           let dmg = Math.max(8, Math.round(raw * (crit ? 1.35 : 1.0)));
           if (st.rival.guarding) {
@@ -2528,7 +3038,8 @@
             void arena.offsetWidth;
             arena.classList.add(skill.id === 'ult' ? 'shake-heavy' : 'shake-hit');
           }
-          st.promptText = `💥 ${st.player.name}의 [${skill.name}]! ${crit ? '크리티컬! ' : ''}-${dmg} HP!`;
+          const affPrefix = aff.label ? `${aff.label} ` : '';
+          st.promptText = `💥 ${st.player.name}의 [${skill.name}]! ${affPrefix}${crit ? '크리티컬! ' : ''}-${dmg} HP!`;
           this.updateBarsAndPrompt(st.player.art, crit || skill.id === 'ult' ? 'excited' : '');
         }
 
@@ -2538,6 +3049,14 @@
           if (st.rival.hp <= 0) {
             st.winner = 'player';
             st.busy = false;
+            st.growthFeedback = GrowthEngine.recordBattleOutcome({
+              artId: st.player.art.id,
+              won: true,
+              actionsUsed: ms.actionsUsed,
+              usedUlt: ms.usedUlt,
+              usedGuard: ms.usedGuard,
+              usedAffinityAdv: ms.usedAffinityAdv
+            });
             st.promptText = `🏆 ${st.player.name}이(가) 배틀에서 승리했습니다!`;
             if (global.MongmongAudio) global.MongmongAudio.playSfx('victory');
             this.renderUI();
@@ -2596,6 +3115,15 @@
           let nextVoiceMood = '';
           if (st.player.hp <= 0) {
             st.winner = 'rival';
+            const ms = st.matchStats || { actionsUsed: [], usedUlt: false, usedGuard: false, usedAffinityAdv: false };
+            st.growthFeedback = GrowthEngine.recordBattleOutcome({
+              artId: st.player.art.id,
+              won: false,
+              actionsUsed: ms.actionsUsed,
+              usedUlt: ms.usedUlt,
+              usedGuard: ms.usedGuard,
+              usedAffinityAdv: ms.usedAffinityAdv
+            });
             st.promptText = `💦 ${st.player.name}이(가) 쓰러졌습니다...`;
             nextVoiceMood = 'gloomy';
             if (global.MongmongAudio) global.MongmongAudio.playSfx('defeat');
@@ -2883,9 +3411,10 @@
                 <div class="world-panel" style="max-width:440px;width:90%;text-align:center;display:flex;flex-direction:column;align-items:center;gap:14px;">
                   <span class="world-mode-kicker" style="background:${st.winner === 'player' ? '#1FAB95' : '#8F1346'};color:#FFF;">${st.winner === 'player' ? '🏆 VICTORY!' : '💦 DEFEAT'}</span>
                   <h2 style="font-size:26px;font-weight:900;">${st.winner === 'player' ? `${st.player.name} 승리!` : `${st.rival.name}에게 아쉽게 패배!`}</h2>
-                  <p style="font-size:14.5px;font-weight:700;color:#4A3E5C;">${st.winner === 'player' ? '기하학적 입체 콤보로 배틀 스테이지를 제패했습니다!' : '방어와 아이템 타이밍을 맞춰 다시 도전해 보세요!'}</p>
-                  <div style="display:flex;gap:10px;">
+                  <p style="font-size:14.5px;font-weight:700;color:#4A3E5C;">${(st.growthFeedback && st.growthFeedback.hint) || (st.winner === 'player' ? '기하학적 입체 콤보로 배틀 스테이지를 제패했습니다!' : '방어와 아이템 타이밍을 맞춰 다시 도전해 보세요!')}</p>
+                  <div style="display:flex;gap:10px;flex-wrap:wrap;justify-content:center;">
                     <button type="button" class="world-btn primary" onclick="MongmongWorld.Battle.initMatch(MongmongWorld.Battle.state.player.art, MongmongWorld.Battle.state.rival.art)">🔄 다시 대결하기</button>
+                    <button type="button" class="world-btn mint" onclick="MongmongWorld.setMode('exhibition')">🏆 전시회 가기</button>
                     <button type="button" class="world-btn" onclick="MongmongWorld.setMode('hub')">🏠 놀이터 홈</button>
                   </div>
                 </div>
@@ -2938,6 +3467,7 @@
           mk[cat] = (mk[cat] === itemId) ? null : itemId;
         }
         persistState();
+        GrowthEngine.recordFashionActivity({ artId: art.id, kind: 'makeup', trigger: 'apply' });
         this.renderUI();
       },
 
@@ -2948,6 +3478,7 @@
         if (keyMap[cat]) mk[keyMap[cat]] = hex;
         if (!mk[cat]) mk[cat] = MAKEUP_CATALOG[cat].items[0].id;
         persistState();
+        GrowthEngine.recordFashionActivity({ artId: art.id, kind: 'makeup', trigger: 'apply' });
         this.renderUI();
       },
 
@@ -3007,11 +3538,12 @@
       finishMakeup: function () {
         const art = getSelectedArtwork();
         persistState();
+        const gRes = GrowthEngine.recordFashionActivity({ artId: art.id, kind: 'makeup', trigger: 'save' });
         this.mirrorSmileUntil = performance.now() + 1800;
         if (global.MongmongAudio) global.MongmongAudio.playSfx('save');
         const c = document.getElementById('worldMakeupCanvas');
         if (c) renderMongmongOnCanvas(c, art, { zoom: 2.35, focusFace: true, faceTargetYFrac: 0.52, rotAmp: 0.16, bobAmp: 0.015, isEyeSmile: true });
-        showToast(`✨ '${art.title || '몽몽이'}' 메이크업이 완성되어 저장되었습니다!`);
+        showToast(`✨ '${art.title || '몽몽이'}' 메이크업 저장! ${gRes.hint || ''}`);
       },
 
       renderUI: function () {
@@ -3461,6 +3993,13 @@
           st.score = Math.max(0, Math.min(100, st.score + opt.delta));
           st.lastDelta = opt.delta;
           st.chosenRecord.push({ topic: sc.topic, delta: opt.delta });
+          st.lastBondHint = GrowthEngine.recordTalkStep({
+            artId: st.char.art.id,
+            delta: opt.delta,
+            step: st.step,
+            totalSteps: st.scenario.length,
+            score: st.score
+          });
           const hitMax = st.score >= 100;
           st.mood = hitMax ? 'maxjoy' : opt.mood;
           st.speaker = st.char.name;
@@ -3631,6 +4170,7 @@
                   <p style="font-size:15px;font-weight:700;color:#4A3E5C;line-height:1.5;max-width:390px;">${verdict.desc}</p>
                   <div style="display:flex;gap:10px;flex-wrap:wrap;justify-content:center;margin-top:6px;">
                     <button type="button" class="world-btn primary" onclick="MongmongWorld.Date.startNewDate(MongmongWorld.Date.state.char.art)">🔄 다시 대화하기</button>
+                    <button type="button" class="world-btn blue" onclick="MongmongWorld.setMode('exhibition')">🏆 전시회 심사받기</button>
                     <button type="button" class="world-btn mint" onclick="MongmongWorld.Date.switchUserCharacter()">🎭 다른 내 몽몽 불러오기</button>
                     <button type="button" class="world-btn" onclick="MongmongWorld.setMode('hub')">🏠 메인 광장으로 돌아가기</button>
                   </div>
@@ -3673,6 +4213,7 @@
           else if (cat === 'top' || cat === 'bottom') { dr.onepiece = null; }
         }
         persistState();
+        GrowthEngine.recordFashionActivity({ artId: art.id, kind: 'dress', trigger: 'apply' });
         this.renderUI();
       },
 
@@ -3682,6 +4223,7 @@
         if (!dr[cat]) dr[cat] = { id: DRESS_CATALOG[cat].items[0].id, color: hex };
         else dr[cat].color = hex;
         persistState();
+        GrowthEngine.recordFashionActivity({ artId: art.id, kind: 'dress', trigger: 'apply' });
         this.renderUI();
       },
 
@@ -3692,8 +4234,9 @@
         getCustomization(art.id).dress = JSON.parse(JSON.stringify(preset.outfit));
         this.outfitNameInput = `${preset.label} 무드 룩`;
         persistState();
+        const gRes = GrowthEngine.recordFashionActivity({ artId: art.id, kind: 'dress', trigger: 'preset' });
         this.renderUI();
-        showToast(`✨ '${preset.label}' 코디를 입혔습니다!`);
+        showToast(`✨ '${preset.label}' 코디 적용! ${gRes.hint || ''}`);
       },
 
       randomizeOutfit: function () {
@@ -3710,8 +4253,9 @@
         });
         getCustomization(art.id).dress = dr;
         persistState();
+        const gRes = GrowthEngine.recordFashionActivity({ artId: art.id, kind: 'dress', trigger: 'preset' });
         this.renderUI();
-        showToast('🎲 랜덤 코디가 완성되었습니다!');
+        showToast(`🎲 랜덤 코디 완성! ${gRes.hint || ''}`);
       },
 
       resetOutfit: function () {
@@ -3731,9 +4275,10 @@
         STATE_STORE.savedOutfits.unshift({ id: 'look_' + Date.now(), artId: art.id, name, dress: JSON.parse(JSON.stringify(dr)) });
         STATE_STORE.savedOutfits = STATE_STORE.savedOutfits.slice(0, 6);
         persistState();
+        const gRes = GrowthEngine.recordFashionActivity({ artId: art.id, kind: 'dress', trigger: 'save' });
         if (global.MongmongAudio) global.MongmongAudio.playSfx('save');
         this.renderUI();
-        showToast(`💾 '${name}' 코디가 저장되었습니다!`);
+        showToast(`💾 '${name}' 저장! ${gRes.hint || ''}`);
       },
 
       wearSavedOutfit: function (lookId) {
@@ -3743,6 +4288,7 @@
         getCustomization(art.id).dress = JSON.parse(JSON.stringify(look.dress));
         this.outfitNameInput = look.name;
         persistState();
+        GrowthEngine.recordFashionActivity({ artId: art.id, kind: 'dress', trigger: 'preset' });
         this.renderUI();
       },
 
@@ -3836,6 +4382,208 @@
         `;
 
         renderMongmongOnCanvas(document.getElementById('worldDressupCanvas'), art, { zoom: 0.94, showGroundShadow: true });
+      }
+    },
+
+    // ═════════════════════════════════════════════════════════════════════════
+    // 6. MONGMONG EXHIBITION & PROFESSORS' AWARDS CEREMONY (전시회 & 시상식)
+    // ═════════════════════════════════════════════════════════════════════════
+    Exhibition: {
+      state: null,
+      judgeTimer: null,
+
+      mount: function () {
+        if (this.judgeTimer) {
+          clearTimeout(this.judgeTimer);
+          this.judgeTimer = null;
+        }
+        const art = getSelectedArtwork();
+        this.state = {
+          stage: 'lobby', // 'lobby' | 'judging' | 'ceremony'
+          art,
+          result: null
+        };
+        this.renderUI();
+      },
+
+      startJudging: function () {
+        if (!this.state || this.state.stage === 'judging') return;
+        const art = getSelectedArtwork();
+        this.state.art = art;
+        this.state.stage = 'judging';
+        this.renderUI();
+        if (global.MongmongAudio) global.MongmongAudio.playSfx('popout');
+
+        this.judgeTimer = setTimeout(() => {
+          this.judgeTimer = null;
+          if (!this.state || STATE_STORE.mode !== 'exhibition') return;
+          const res = GrowthEngine.evaluateExhibitionAward(art.id);
+          const g = getHiddenGrowth(art.id);
+          g.awardHistory.unshift({
+            rank: res.rank,
+            rankLabel: res.rankLabel,
+            awardTitle: res.awardTitle,
+            at: new Date().toISOString()
+          });
+          g.awardHistory = g.awardHistory.slice(0, 8);
+          persistState();
+          GrowthEngine.refreshDebugPanel();
+
+          this.state.result = res;
+          this.state.stage = 'ceremony';
+          this.renderUI();
+
+          if (global.MongmongAudio) {
+            global.MongmongAudio.playSfx(res.sfx || 'ceremonyMid');
+            setTimeout(() => {
+              if (STATE_STORE.mode === 'exhibition') {
+                global.MongmongAudio.playVoiceBurst({
+                  art,
+                  text: res.charQuote,
+                  mood: res.mood,
+                  tag: 'exhibitionResult',
+                  contour: res.rank === 'last' ? 'pleading' : 'rising'
+                });
+              }
+            }, 260);
+          }
+
+          if (res.rank === 'first' || res.rank === 'second') {
+            this.spawnConfetti(res.rank === 'first' ? 36 : 18);
+          }
+        }, 900);
+      },
+
+      spawnConfetti: function (count) {
+        const layer = document.getElementById('exhConfettiLayer');
+        if (!layer) return;
+        layer.innerHTML = '';
+        const cols = ['#FFCA3A', '#8F1346', '#1FAB95', '#117EAD', '#E7BEAC'];
+        for (let i = 0; i < count; i++) {
+          const piece = document.createElement('div');
+          piece.className = 'exh-confetti-piece';
+          piece.style.left = (4 + Math.random() * 92) + '%';
+          piece.style.background = cols[i % cols.length];
+          piece.style.borderRadius = i % 2 === 0 ? '50%' : '3px';
+          piece.style.animationDelay = (Math.random() * 0.65).toFixed(2) + 's';
+          layer.appendChild(piece);
+          setTimeout(() => piece.remove(), 3200);
+        }
+      },
+
+      renderUI: function () {
+        const root = document.getElementById('worldExhibitionRoot');
+        const st = this.state;
+        if (!root || !st) return;
+
+        const art = st.art || getSelectedArtwork();
+        const gp = GrowthEngine.getGrowthProfile(art.id);
+        const res = st.result;
+        const isCeremony = st.stage === 'ceremony' && res;
+        const isJudging = st.stage === 'judging';
+        const rankTone = isCeremony
+          ? { bg: res.badgeBg, col: res.badgeColor, label: res.rankLabel }
+          : { bg: '#FFFDF9', col: '#322942', label: isJudging ? '🔍 교수진 심사 중...' : '🏛️ 전시회 출품 대기' };
+
+        root.innerHTML = `
+          <div class="exh-hall-shell">
+            <div class="exh-confetti-layer" id="exhConfettiLayer"></div>
+
+            <div class="exh-topbar">
+              <div style="display:flex;align-items:center;gap:10px;flex-wrap:wrap;">
+                <span class="sculpt-tag-pill"><span class="tag-dot" style="background:#8F1346;"></span>MONGMONG EXHIBITION · 교수님 시상식</span>
+                <span style="font-size:14px;font-weight:800;color:#4A3E5C;">${art.title || '몽몽이'} · 작가 ${art.artist || 'MY STUDIO'}</span>
+              </div>
+              <button type="button" class="world-btn" onclick="MongmongWorld.setMode('hub')">← 놀이터에서 더 키우기</button>
+            </div>
+
+            <div class="exh-stage-grid">
+              <!-- 좌측: 3D 몽몽이 스포트라이트 단상 + 반응 대사 -->
+              <div class="exh-spotlight-card">
+                <span class="exh-rank-crown" style="background:${rankTone.bg};color:${rankTone.col};">${rankTone.label}</span>
+                <canvas id="exhibitionCharCanvas" class="exh-char-canvas" width="760" height="760"></canvas>
+                <div class="exh-char-quote">
+                  ${isCeremony
+                    ? res.charQuote
+                    : (isJudging
+                      ? '교수님 세 분이 저를 유심히 살펴보고 계세요… 두근두근!!'
+                      : `${gp.hubGreet}`)}
+                </div>
+              </div>
+
+              <!-- 우측: 교수님 3인 심사평 & 상장 패널 -->
+              <div class="exh-certificate-card">
+                ${isCeremony ? `
+                  <div class="exh-award-banner" style="background:${res.badgeBg};color:${res.badgeColor};">
+                    <div>
+                      <div style="font-size:12px;font-weight:900;letter-spacing:0.08em;opacity:0.86;">OFFICIAL EXHIBITION AWARD</div>
+                      <h2 style="font-size:24px;font-weight:900;margin-top:2px;">${res.awardTitle}</h2>
+                    </div>
+                    <div style="font-size:38px;">${res.rank === 'first' ? '🏆' : (res.rank === 'second' ? '🥈' : (res.rank === 'third' ? '🥉' : '🌱'))}</div>
+                  </div>
+                  <p style="font-size:15px;font-weight:800;color:#322942;line-height:1.55;word-break:keep-all;">
+                    ${res.summary}
+                  </p>
+                ` : `
+                  <div>
+                    <span class="world-mode-kicker" style="background:#8F1346;">PROFESSORS JURY PANEL</span>
+                    <h2 style="font-size:26px;font-weight:900;color:#322942;margin-top:8px;">
+                      ${isJudging ? '교수님들이 작품의 완성도를 심사하고 있습니다…' : `'${art.title || '몽몽이'}'을(를) 전시회에 출품할까요?`}
+                    </h2>
+                    <p style="font-size:14.5px;font-weight:700;color:#4A3E5C;margin-top:6px;line-height:1.5;word-break:keep-all;">
+                      ${isJudging
+                        ? '전투에서의 패기, 메이크업·의상의 조화, 대화로 다져진 교감의 깊이를 종합 심사 중입니다.'
+                        : '교수님들은 전투 경험·패션 조합·교감의 깊이 세 가지가 얼마나 풍부하고 균형 있게 성장했는지를 종합 평가해 상을 수여합니다.'}
+                    </p>
+                  </div>
+                `}
+
+                <div class="exh-jury-list">
+                  ${PROFESSORS_PANEL.map(p => `
+                    <div class="exh-prof-card">
+                      <div class="exh-prof-head">
+                        <span class="exh-prof-avatar" style="background:${p.badgeBg};color:#FFFFFF;">${p.icon}</span>
+                        <div>
+                          <div style="font-size:14px;font-weight:900;color:#322942;">${p.name}</div>
+                          <div style="font-size:11px;font-weight:800;color:#5B506D;">${p.role}</div>
+                        </div>
+                      </div>
+                      <div class="exh-prof-comment">
+                        ${isCeremony
+                          ? res.critiques[p.id]
+                          : (isJudging ? '꼼꼼하게 작품을 관찰하며 심사평을 작성하는 중…' : '심사를 시작하면 이 분야에서 몽몽이가 얼마나 성장했는지 들려드릴게요!')}
+                      </div>
+                    </div>
+                  `).join('')}
+                </div>
+
+                <div style="display:flex;gap:10px;flex-wrap:wrap;justify-content:flex-end;margin-top:4px;">
+                  ${isCeremony ? `
+                    <button type="button" class="world-btn primary" onclick="MongmongWorld.Exhibition.startJudging()">🔄 다시 심사받기</button>
+                    <button type="button" class="world-btn mint" onclick="MongmongWorld.setMode('hub')">🏠 놀이터에서 더 키우기</button>
+                    <button type="button" class="world-btn blue" onclick="MongmongWorld.returnToMuseum()">🖼️ 3D 미술관</button>
+                  ` : `
+                    <button type="button" class="world-btn primary" ${isJudging ? 'disabled' : ''} onclick="MongmongWorld.Exhibition.startJudging()">
+                      ${isJudging ? '⏳ 심사 중...' : '🎓 심사 시작 & 상 수여받기!'}
+                    </button>
+                    <button type="button" class="world-btn" ${isJudging ? 'disabled' : ''} onclick="MongmongWorld.setMode('hub')">← 돌아가서 더 키우기</button>
+                  `}
+                </div>
+              </div>
+            </div>
+          </div>
+        `;
+
+        const c = document.getElementById('exhibitionCharCanvas');
+        if (c) {
+          renderMongmongOnCanvas(c, art, {
+            zoom: 1.05,
+            showGroundShadow: true,
+            growthAuraTier: isCeremony && res.rank === 'first' ? 3 : (isCeremony && res.rank === 'second' ? 2 : 0),
+            dateMood: isCeremony ? res.mood : 'happy',
+            isEyeSmile: isCeremony ? res.isEyeSmile : false
+          });
+        }
       }
     },
 
