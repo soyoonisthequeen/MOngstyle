@@ -207,7 +207,7 @@
     .opening-tap-prompt {
       position: fixed;
       left: 50%;
-      bottom: 92px;
+      bottom: 48px;
       transform: translate(-50%, 10px) scale(0.92);
       opacity: 0;
       pointer-events: none;
@@ -215,16 +215,16 @@
       display: inline-flex;
       align-items: center;
       justify-content: center;
-      padding: 13px 32px;
+      padding: 22px 64px;
       border-radius: 999px;
-      border: 3px solid #322942;
+      border: 4px solid #322942;
       background: #FFFDF9;
       color: #8F1346;
       font-family: ui-monospace, "Pretendard", sans-serif;
-      font-size: 20px;
+      font-size: 34px;
       font-weight: 950;
-      letter-spacing: 0.08em;
-      box-shadow: -5px 6px 0 rgba(50, 41, 66, 0.86);
+      letter-spacing: 0.14em;
+      box-shadow: -8px 10px 0 rgba(50, 41, 66, 0.88);
       white-space: nowrap;
       transition: opacity 0.25s ease, transform 0.25s cubic-bezier(0.22, 1.4, 0.36, 1);
     }
@@ -706,13 +706,16 @@
     }
     #studioThreeContainer.paint-mode { cursor: crosshair; }
 
-    /* 주변부 연속 기하학 변형 UI 레이어 */
+    /* 주변부 연속 기하학 변형 UI 레이어 (전면 컨트롤 뒤로 차분히 물러난 위계) */
     .sculpt-perimeter-layer {
       position: absolute;
       inset: 0;
       pointer-events: none;
-      z-index: 6;
+      z-index: 4;
       overflow: hidden;
+    }
+    .sculpt-perimeter-layer .orbital-bg-node {
+      opacity: 0.56 !important;
     }
 
     /* 기본 기하 단위 클러스터 (원/사각/삼각 겹침 — 화이트 테두리 없음) */
@@ -756,7 +759,8 @@
       min-width: 4px;
       min-height: 4px;
       border-radius: 50%;
-      background: rgba(255, 255, 255, 0.94);
+      background: rgba(255, 255, 255, 0.96);
+      box-shadow: 0 0 0 1px rgba(50, 41, 66, 0.14);
       pointer-events: none;
     }
     .geo-square {
@@ -783,7 +787,8 @@
       min-width: 4px;
       min-height: 4px;
       border-radius: 1px;
-      background: rgba(255, 255, 255, 0.94);
+      background: rgba(255, 255, 255, 0.96);
+      box-shadow: 0 0 0 1px rgba(50, 41, 66, 0.14);
       pointer-events: none;
     }
     .geo-tri-btn {
@@ -876,22 +881,53 @@
       transition: transform 0.8s cubic-bezier(0.22, 1, 0.36, 1), opacity 0.6s ease, background-color 0.5s ease;
     }
 
-    /* 좌측 유틸리티 겹침 버튼群 */
+    /* 좌측 유틸리티 버튼群 (여백 확보 · 오클릭 방지) */
     .left-sculpt-actions {
       position: absolute;
       left: 22px;
-      top: 112px;
+      top: 110px;
       display: flex;
       flex-direction: column;
-      gap: 0;
+      align-items: flex-start;
+      gap: 12px;
       z-index: 15;
       pointer-events: auto;
     }
     .left-sculpt-row {
       display: flex;
       align-items: center;
+      flex-wrap: wrap;
+      gap: 10px;
     }
-    .left-sculpt-row + .left-sculpt-row { margin-top: -10px; }
+    .studio-util-btn {
+      position: relative;
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      gap: 6px;
+      min-height: 46px;
+      padding: 10px 18px;
+      border-radius: 14px;
+      border: 2.5px solid #322942;
+      background: #FFFDF9;
+      color: #322942;
+      font-family: inherit;
+      font-size: 14.5px;
+      font-weight: 900;
+      letter-spacing: -0.01em;
+      white-space: nowrap;
+      cursor: pointer;
+      box-shadow: var(--lx, -4px) var(--ly, 5px) 0 rgba(50, 41, 66, 0.82);
+      transition: transform 0.2s cubic-bezier(0.2, 0.9, 0.25, 1.25), box-shadow 0.2s ease, background-color 0.2s ease;
+    }
+    .studio-util-btn:hover {
+      transform: translateY(-2px);
+      box-shadow: var(--lx, -5px) var(--ly, 6px) 0 rgba(50, 41, 66, 0.9);
+    }
+    .studio-util-btn:active {
+      transform: translateY(1px);
+      box-shadow: -2px 2px 0 rgba(50, 41, 66, 0.85);
+    }
 
     /* 좌측 소장 작품 원형 드로어 (버튼 클릭 시 펼쳐짐) */
     .collection-orb-drawer {
@@ -974,30 +1010,42 @@
       word-break: keep-all;
     }
 
-    /* 3단계 팔레트 프리셋 기하학 디스크 */
+    /* 3단계 팔레트 프리셋 기하학 디스크 (원형 5색 배지 + 80% 그림자 + 화이트 점 + 여유 간격) */
     .palette-preset-btn {
       position: relative;
-      width: 68px;
-      height: 68px;
+      width: 64px;
+      height: 64px;
       border-radius: 50%;
       border: 2.5px solid #322942;
-      box-shadow: var(--lx, -5px) var(--ly, 6px) 0 rgba(50, 41, 66, 0.8);
+      box-shadow: var(--lx, -4px) var(--ly, 5px) 0 rgba(50, 41, 66, 0.8);
       cursor: pointer;
       display: inline-flex;
       align-items: center;
       justify-content: center;
       padding: 0;
       font-family: inherit;
-      transition: transform 0.25s cubic-bezier(0.2, 0.9, 0.25, 1.25), outline-color 0.2s ease;
+      transition: transform 0.22s cubic-bezier(0.2, 0.9, 0.25, 1.25), outline-color 0.2s ease;
     }
-    .palette-preset-btn:hover { transform: scale(1.08) translateY(-2px); }
+    .palette-preset-btn::after {
+      content: '';
+      position: absolute;
+      top: 13%;
+      left: 16%;
+      width: 7px;
+      height: 7px;
+      border-radius: 50%;
+      background: rgba(255, 255, 255, 0.96);
+      box-shadow: 0 0 0 1px rgba(50, 41, 66, 0.18);
+      pointer-events: none;
+    }
+    .palette-preset-btn:hover { transform: scale(1.06) translateY(-2px); }
     .palette-preset-btn.active-node {
       outline: 3.5px solid #1FAB95;
       outline-offset: 2px;
-      transform: scale(1.08);
+      transform: scale(1.06);
     }
     .palette-preset-label {
-      padding: 3px 8px;
+      padding: 3px 7px;
       border-radius: 999px;
       background: #322942;
       color: #FFFFFF;
@@ -1007,15 +1055,83 @@
       text-align: center;
       pointer-events: none;
       white-space: nowrap;
+      box-shadow: 0 1px 0 rgba(0, 0, 0, 0.25);
     }
 
-    /* 오른쪽: 단계별 세부 설정 — 50% 확대된 기하학적 입체 컨트롤 */
+    /* 3단계 5색 스와치 칩 & 아틀리에 직관형 키캡/알약 버튼 */
+    .studio-swatch-btn {
+      position: relative;
+      min-width: 82px;
+      height: 44px;
+      padding: 0 12px;
+      border-radius: 12px;
+      border: 2.5px solid #322942;
+      box-shadow: var(--lx, -3px) var(--ly, 4px) 0 rgba(50, 41, 66, 0.8);
+      font-family: ui-monospace, monospace;
+      font-size: 12px;
+      font-weight: 900;
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      cursor: pointer;
+      white-space: nowrap;
+      transition: transform 0.2s cubic-bezier(0.2, 0.9, 0.25, 1.25), outline-color 0.2s ease;
+    }
+    .studio-swatch-btn:hover { transform: translateY(-2px); }
+    .studio-swatch-btn.active-node {
+      outline: 3.5px solid #1FAB95;
+      outline-offset: 2px;
+      transform: translateY(-2px) scale(1.04);
+    }
+    .studio-chip-btn {
+      position: relative;
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      gap: 6px;
+      min-height: 44px;
+      padding: 9px 15px;
+      border-radius: 14px;
+      border: 2.5px solid #322942;
+      background: #FFFDF9;
+      color: #322942;
+      font-family: inherit;
+      font-size: 13.5px;
+      font-weight: 900;
+      line-height: 1.2;
+      white-space: nowrap;
+      cursor: pointer;
+      box-shadow: var(--lx, -3px) var(--ly, 4px) 0 rgba(50, 41, 66, 0.8);
+      transition: transform 0.2s cubic-bezier(0.2, 0.9, 0.25, 1.25), background-color 0.2s ease, color 0.2s ease, outline-color 0.2s ease;
+    }
+    .studio-chip-btn:hover { transform: translateY(-2px); }
+    .studio-chip-btn.active-node {
+      background: #8F1346;
+      color: #FFFFFF;
+      outline: 3px solid #1FAB95;
+      outline-offset: 2px;
+      transform: translateY(-2px);
+    }
+    .studio-chip-btn[data-eye].active-node {
+      background: #322942;
+      color: #FFFFFF;
+    }
+    .studio-chip-btn[data-mouth].active-node {
+      background: #117EAD;
+      color: #FFFFFF;
+    }
+    .studio-chip-btn[data-target].active-node {
+      background: #8F1346;
+      color: #FFFFFF;
+    }
+
+    /* 오른쪽: 단계별 세부 설정 — 호흡감이 있는 그룹 카드 & 직관적 컨트롤 */
     .sculpt-right-dock {
       position: absolute;
       right: 22px;
-      top: 16px;
-      bottom: 112px;
-      width: 410px;
+      top: 14px;
+      bottom: 92px;
+      width: clamp(392px, 35vw, 468px);
       z-index: 16;
       pointer-events: none;
     }
@@ -1025,32 +1141,38 @@
       display: flex;
       flex-direction: column;
       align-items: flex-end;
-      justify-content: center;
-      gap: 14px;
+      justify-content: flex-start;
+      gap: 16px;
       transition: transform 0.72s cubic-bezier(0.22, 1, 0.36, 1), opacity 0.5s ease;
       will-change: transform, opacity;
       pointer-events: none;
     }
+    .stage-panel-sculpt > *:first-child { margin-top: auto; }
+    .stage-panel-sculpt > *:last-child { margin-bottom: auto; }
     .stage-panel-sculpt.is-active-stage {
       transform: translate3d(0, 0, 0) scale(1);
       opacity: 1;
       z-index: 20;
       pointer-events: auto;
+      overflow-y: auto;
+      scrollbar-width: none;
+      padding: 8px 6px 12px;
     }
+    .stage-panel-sculpt.is-active-stage::-webkit-scrollbar { display: none; }
     .stage-panel-sculpt.is-past-stage {
       transform: translate3d(-130px, -32px, 0) scale(0.52);
-      opacity: 0.08;
+      opacity: 0;
       z-index: 3;
       pointer-events: none;
     }
     .stage-panel-sculpt.is-future-stage {
       transform: translate3d(110px, 28px, 0) scale(0.58);
-      opacity: 0.08;
+      opacity: 0;
       z-index: 2;
       pointer-events: none;
     }
 
-    /* 단계 세부 조형 클러스터 그룹 */
+    /* 단계 세부 조형 클러스터 그룹 (그룹 내 밀착 / 그룹 간 여유) */
     .sculpt-control-cluster {
       position: relative;
       display: flex;
@@ -1060,6 +1182,38 @@
       width: 100%;
       pointer-events: auto;
     }
+    .sculpt-panel-box {
+      width: 100%;
+      background: rgba(255, 253, 249, 0.94);
+      backdrop-filter: blur(8px);
+      border: 2.5px solid rgba(50, 41, 66, 0.28);
+      border-radius: 22px;
+      padding: 15px 18px 17px;
+      box-shadow: var(--lx, -4px) var(--ly, 5px) 0 rgba(50, 41, 66, 0.16);
+      gap: 12px;
+    }
+    .sculpt-subrow {
+      display: flex;
+      flex-direction: column;
+      align-items: flex-end;
+      gap: 8px;
+      width: 100%;
+    }
+    .sculpt-subrow + .sculpt-subrow {
+      margin-top: 14px;
+    }
+    .sculpt-sublabel {
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+      font-size: 12px;
+      font-weight: 900;
+      color: #5C506B;
+      letter-spacing: 0.02em;
+      padding: 2px 10px;
+      border-radius: 999px;
+      background: rgba(50, 41, 66, 0.07);
+    }
     .sculpt-tag-pill {
       position: relative;
       display: inline-flex;
@@ -1067,68 +1221,102 @@
       gap: 9px;
       background: #FFFDF9;
       color: #322942;
-      padding: 9px 18px 9px 14px;
+      padding: 8px 16px 8px 13px;
       border-radius: 999px;
       border: 2px solid #322942;
-      box-shadow: var(--lx, -4px) var(--ly, 5px) 0 rgba(50, 41, 66, 0.78);
+      box-shadow: var(--lx, -3px) var(--ly, 4px) 0 rgba(50, 41, 66, 0.78);
       font-size: 13.5px;
       font-weight: 900;
       letter-spacing: 0.02em;
     }
     .sculpt-tag-pill .tag-dot {
-      width: 14px; height: 14px;
+      width: 13px; height: 13px;
       border-radius: 50%;
       background: #E7BEAC;
       border: 1.5px solid #322942;
       flex-shrink: 0;
     }
 
-    /* 겹쳐진 원형/사각/삼각 버튼 행 */
+    /* 버튼 클러스터 (충분한 가로·세로 간격 확보, 오클릭 방지) */
     .sculpt-btn-cluster {
       display: flex;
       align-items: center;
       justify-content: flex-end;
       flex-wrap: wrap;
-      gap: 6px;
+      gap: 10px 10px;
+      width: 100%;
     }
     .sculpt-btn-cluster.overlap-row > * {
-      margin-left: -8px;
+      margin-left: 0;
     }
-    .sculpt-btn-cluster.overlap-row > *:first-child { margin-left: 0; }
 
-    /* 기하학적 조형 슬라이더 (50% 확대) */
+    /* 직관형 트랙 + 핸들 + 현재값 + 눈금 슬라이더 */
     .geo-slider-wrap {
       display: flex;
       flex-direction: column;
-      align-items: flex-end;
+      align-items: stretch;
       gap: 8px;
-      width: 320px;
+      width: 100%;
+      max-width: 392px;
+      background: rgba(255, 253, 249, 0.96);
+      border: 2.5px solid #322942;
+      border-radius: 18px;
+      padding: 12px 16px 10px;
+      box-shadow: var(--lx, -4px) var(--ly, 5px) 0 rgba(50, 41, 66, 0.78);
+      --slider-accent: #8F1346;
+    }
+    .geo-slider-wrap + .geo-slider-wrap {
+      margin-top: 4px;
     }
     .geo-slider-head {
       display: flex;
       align-items: center;
-      gap: 9px;
+      justify-content: space-between;
+      gap: 10px;
       font-size: 13.5px;
       font-weight: 900;
       color: #322942;
-      background: #FFFDF9;
-      padding: 6px 15px;
-      border-radius: 999px;
-      border: 2px solid #322942;
-      box-shadow: -3px 4px 0 rgba(50, 41, 66, 0.78);
     }
     .geo-slider-head b {
       font-family: ui-monospace, monospace;
-      color: #8F1346;
+      font-size: 13px;
+      color: #FFFFFF;
+      background: #322942;
+      padding: 3px 10px;
+      border-radius: 999px;
+      letter-spacing: 0.01em;
     }
     .geo-slider-track {
       position: relative;
-      width: 310px;
-      height: 44px;
+      width: 100%;
+      height: 34px;
       display: flex;
       align-items: center;
       cursor: pointer;
       touch-action: none;
+      user-select: none;
+    }
+    .geo-slider-rail {
+      position: relative;
+      width: 100%;
+      height: 14px;
+      border-radius: 999px;
+      background: #ECE2D6;
+      border: 2.5px solid #322942;
+      box-shadow: inset 0 2px 0 rgba(50, 41, 66, 0.14);
+      overflow: hidden;
+      pointer-events: none;
+    }
+    .geo-slider-fill {
+      position: absolute;
+      left: 0;
+      top: 0;
+      bottom: 0;
+      width: 50%;
+      background: var(--slider-accent, #8F1346);
+      border-right: 2px solid #322942;
+      pointer-events: none;
+      transition: width 0.05s linear;
     }
     .geo-slider-discs {
       position: absolute;
@@ -1136,39 +1324,73 @@
       display: flex;
       align-items: center;
       justify-content: space-between;
-      padding: 0 12px;
+      padding: 0 10px;
       pointer-events: none;
+      z-index: 1;
     }
     .geo-slider-discs i {
       display: block;
-      border-radius: 50%;
-      background: #E7BEAC;
-      border: none;
-      box-shadow: 2px 3px 0 rgba(50, 41, 66, 0.75);
-      transition: background 0.2s ease, transform 0.2s ease;
+      width: 2.5px;
+      height: 7px;
+      border-radius: 2px;
+      background: rgba(50, 41, 66, 0.34);
+      transition: background 0.15s ease;
     }
-    .geo-slider-discs i.filled { background: #117EAD; }
+    .geo-slider-discs i.filled {
+      background: rgba(255, 255, 255, 0.78);
+    }
     .geo-slider-knob {
       position: absolute;
       top: 50%;
       left: 50%;
-      width: 36px;
-      height: 36px;
+      width: 28px;
+      height: 28px;
       transform: translate(-50%, -50%);
       border-radius: 50%;
-      background: #8F1346;
-      border: none;
-      box-shadow: var(--lx, -4px) var(--ly, 5px) 0 rgba(50, 41, 66, 0.85);
+      background: #FFFDF9;
+      border: 3px solid #322942;
+      box-shadow: -2px 3px 0 rgba(50, 41, 66, 0.85);
       pointer-events: none;
-      transition: transform 0.12s ease;
+      z-index: 3;
+      transition: transform 0.12s ease, box-shadow 0.12s ease;
+    }
+    .geo-slider-knob::before {
+      content: '';
+      position: absolute;
+      inset: 5px;
+      border-radius: 50%;
+      background: var(--slider-accent, #8F1346);
     }
     .geo-slider-knob::after {
       content: '';
       position: absolute;
-      top: 5px; left: 6px;
-      width: 6px; height: 6px;
+      top: 4px;
+      left: 5px;
+      width: 5px;
+      height: 5px;
       border-radius: 50%;
-      background: #FFFFFF;
+      background: rgba(255, 255, 255, 0.92);
+    }
+    .geo-slider-track:hover .geo-slider-knob {
+      transform: translate(-50%, -50%) scale(1.1);
+    }
+    .geo-slider-track.is-dragging {
+      cursor: grabbing;
+    }
+    .geo-slider-track.is-dragging .geo-slider-knob {
+      transform: translate(-50%, -50%) scale(1.16);
+      box-shadow: -3px 4px 0 rgba(50, 41, 66, 0.92);
+    }
+    .geo-slider-scale {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      font-size: 11px;
+      font-weight: 800;
+      color: #6B5F7A;
+      font-family: ui-monospace, monospace;
+      padding: 0 2px;
+      pointer-events: none;
     }
 
     /* 3단계: 방사형 빛 방향 조형 다이얼 (확대) */
@@ -1495,7 +1717,8 @@
       width: 100%;
       height: 100%;
       position: relative;
-      background: #DDD7CE;
+      background: #E6E0D7;
+      overflow: hidden;
     }
     #threeCanvasContainer {
       width: 100%;
@@ -1503,6 +1726,702 @@
       display: block;
       touch-action: none;
       cursor: pointer;
+    }
+
+    /* ── 인터랙티브 아트북(도록) 모드 전환: Intro Spread vs Gallery Single-Page ── */
+    .museum-3d-view.mode-intro .hud-3d-controls,
+    .museum-3d-view.mode-intro .hud-stack-hint,
+    .museum-3d-view.mode-intro .museum-gallery-dock,
+    .museum-3d-view.mode-intro .hud-instruction {
+      opacity: 0 !important;
+      pointer-events: none !important;
+      transform: translateY(10px);
+    }
+    .museum-3d-view.mode-intro .empty-museum-overlay {
+      left: 50%;
+      top: var(--book-top, 7%);
+      height: var(--book-h, 86%);
+      width: var(--book-w, 44%);
+      right: auto;
+      bottom: auto;
+      background: #FAF6EF;
+      border: 3px solid #322942;
+      border-left: none;
+      border-radius: 2px 18px 18px 2px;
+      box-shadow: 10px 12px 0 rgba(50, 41, 66, 0.18);
+    }
+    .museum-3d-view.mode-gallery .hud-3d-controls,
+    .museum-3d-view.mode-gallery .museum-gallery-dock,
+    .museum-3d-view.mode-gallery .hud-instruction {
+      transition: opacity 0.38s ease, transform 0.38s ease;
+    }
+    .artbook-intro-corner-nav {
+      position: absolute;
+      top: 16px;
+      left: 18px;
+      z-index: 62;
+      display: flex;
+      align-items: center;
+      gap: 10px;
+      opacity: 0;
+      pointer-events: none;
+      transition: opacity 0.35s ease;
+    }
+    .museum-3d-view.mode-intro .artbook-intro-corner-nav {
+      opacity: 1;
+      pointer-events: auto;
+    }
+    .artbook-corner-pill {
+      display: inline-flex;
+      align-items: center;
+      gap: 7px;
+      padding: 9px 16px;
+      border-radius: 999px;
+      border: 2.5px solid #322942;
+      background: #FFFDF9;
+      color: #322942;
+      font-family: inherit;
+      font-size: 13.5px;
+      font-weight: 900;
+      cursor: pointer;
+      box-shadow: -3px 4px 0 rgba(50, 41, 66, 0.82);
+      transition: transform 0.2s ease, background-color 0.2s ease;
+    }
+    .artbook-corner-pill:hover {
+      transform: translateY(-2px);
+      background: #F4ECE1;
+    }
+
+    /* ── 1. 진입 연출: 덮인 도록 등장 -> 휘리릭 펼쳐짐 ── */
+    .artbook-cover-overlay {
+      position: absolute;
+      inset: 0;
+      z-index: 95;
+      display: none;
+      align-items: center;
+      justify-content: center;
+      background: radial-gradient(circle at 50% 48%, rgba(239, 233, 223, 0.94) 0%, rgba(213, 206, 196, 0.96) 100%);
+      perspective: 2000px;
+      pointer-events: auto;
+      transition: opacity 0.48s ease;
+    }
+    .artbook-cover-overlay.is-visible {
+      display: flex;
+    }
+    .artbook-cover-overlay.is-fading {
+      opacity: 0;
+      pointer-events: none;
+    }
+    .artbook-closed-book {
+      position: relative;
+      width: min(460px, 42vw);
+      height: min(600px, 76vh);
+      transform-style: preserve-3d;
+      cursor: pointer;
+      animation: artbookSettleIn 0.42s cubic-bezier(0.22, 1, 0.36, 1) forwards;
+    }
+    @keyframes artbookSettleIn {
+      0% { opacity: 1; transform: scale(0.90) translateY(14px); }
+      100% { opacity: 1; transform: scale(1) translateY(0); }
+    }
+    .artbook-back-board {
+      position: absolute;
+      inset: 0;
+      border-radius: 8px 22px 22px 8px;
+      background: #F6EFE6;
+      border: 3px solid #322942;
+      box-shadow:
+        12px 16px 0 rgba(50, 41, 66, 0.84),
+        inset -10px 0 0 #E7BEAC,
+        inset -14px 0 0 rgba(50, 41, 66, 0.2);
+    }
+    .artbook-flutter-sheet {
+      position: absolute;
+      top: 10px;
+      bottom: 10px;
+      left: 16px;
+      right: 12px;
+      border-radius: 4px 16px 16px 4px;
+      background: linear-gradient(90deg, #EFE5D8 0%, #FFFDF9 14%, #FAF5EC 100%);
+      border: 2px solid rgba(50, 41, 66, 0.55);
+      transform-origin: left center;
+      transform: rotateY(0deg);
+      backface-visibility: hidden;
+      pointer-events: none;
+      box-shadow: 2px 3px 10px rgba(50, 41, 66, 0.16);
+    }
+    .artbook-front-cover {
+      position: absolute;
+      inset: 0;
+      border-radius: 8px 22px 22px 8px;
+      background:
+        linear-gradient(155deg, #3A2F4D 0%, #2B2239 100%);
+      border: 3px solid #1E1728;
+      box-shadow: -6px 10px 0 rgba(50, 41, 66, 0.32);
+      transform-origin: left center;
+      transform-style: preserve-3d;
+      backface-visibility: hidden;
+      padding: 28px 28px 26px 38px;
+      display: flex;
+      flex-direction: column;
+      justify-content: space-between;
+      color: #FFFDF9;
+    }
+    .artbook-front-cover::before {
+      content: '';
+      position: absolute;
+      top: 0; bottom: 0; left: 0;
+      width: 22px;
+      background: linear-gradient(90deg, #1E1728 0%, #483B5E 70%, rgba(0,0,0,0.22) 100%);
+      border-right: 2px solid rgba(231, 190, 172, 0.4);
+      border-radius: 6px 0 0 6px;
+    }
+    .artbook-cover-plaque {
+      background: #FFFDF9;
+      color: #322942;
+      border: 2.5px solid #E7BEAC;
+      border-radius: 14px;
+      padding: 18px 20px;
+      box-shadow: -4px 5px 0 rgba(17, 126, 173, 0.65);
+    }
+    .artbook-cover-emblem {
+      align-self: center;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      position: relative;
+      width: 170px;
+      height: 150px;
+    }
+    .artbook-cover-footer {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      font-family: ui-monospace, monospace;
+      font-size: 11.5px;
+      font-weight: 900;
+      color: #E7BEAC;
+      letter-spacing: 0.06em;
+      border-top: 1.5px solid rgba(231, 190, 172, 0.32);
+      padding-top: 12px;
+    }
+    .artbook-cover-overlay.is-opening .artbook-front-cover {
+      animation: coverSwingOpen 0.72s cubic-bezier(0.22, 1, 0.36, 1) forwards;
+    }
+    .artbook-cover-overlay.is-opening .artbook-flutter-sheet.s1 {
+      animation: sheetFlutterOpen 0.56s 0.14s cubic-bezier(0.22, 1, 0.36, 1) forwards;
+    }
+    .artbook-cover-overlay.is-opening .artbook-flutter-sheet.s2 {
+      animation: sheetFlutterOpen 0.56s 0.24s cubic-bezier(0.22, 1, 0.36, 1) forwards;
+    }
+    .artbook-cover-overlay.is-opening .artbook-flutter-sheet.s3 {
+      animation: sheetFlutterOpen 0.56s 0.34s cubic-bezier(0.22, 1, 0.36, 1) forwards;
+    }
+    @keyframes coverSwingOpen {
+      0% { transform: rotateY(0deg); }
+      100% { transform: rotateY(-176deg) scale(1.03); opacity: 0.15; }
+    }
+    @keyframes sheetFlutterOpen {
+      0% { transform: rotateY(0deg) skewY(0deg); opacity: 1; }
+      45% { transform: rotateY(-88deg) skewY(-3deg); opacity: 0.96; }
+      100% { transform: rotateY(-172deg) skewY(0deg); opacity: 0; }
+    }
+
+    /* ── 2. 펼친 도록 양면 스프레드 (왼쪽 소개/입체박스카드/책갈피 + 오른쪽 3D 작품 원근 일체화) ── */
+    .artbook-spread-stage {
+      position: absolute;
+      inset: 0;
+      z-index: 32;
+      pointer-events: none;
+      perspective: 2200px;
+    }
+    .artbook-spine-bridge {
+      position: absolute;
+      left: 50%;
+      top: var(--book-top, 7%);
+      height: var(--book-h, 86%);
+      width: 14px;
+      transform: translateX(-50%);
+      background: linear-gradient(90deg, rgba(50, 41, 66, 0.36) 0%, rgba(28, 22, 38, 0.72) 50%, rgba(50, 41, 66, 0.28) 100%);
+      z-index: 38;
+      pointer-events: none;
+      border-radius: 3px;
+      transition: opacity 0.42s ease;
+    }
+    .museum-3d-view.mode-gallery .artbook-spine-bridge {
+      opacity: 0;
+    }
+    .artbook-right-folio-tag {
+      position: absolute;
+      top: calc(var(--book-top, 7%) + 14px);
+      right: calc(50% - var(--book-w, 44%) + 16px);
+      font-family: ui-monospace, monospace;
+      font-size: 11px;
+      font-weight: 900;
+      letter-spacing: 0.06em;
+      color: #6B5D7A;
+      background: rgba(255, 253, 249, 0.92);
+      border: 1.5px solid rgba(50, 41, 66, 0.32);
+      padding: 4px 11px;
+      border-radius: 999px;
+      pointer-events: none;
+      transition: opacity 0.38s ease;
+    }
+    .museum-3d-view.mode-gallery .artbook-right-folio-tag {
+      opacity: 0;
+    }
+
+    .artbook-left-page {
+      position: absolute;
+      top: var(--book-top, 7%);
+      height: var(--book-h, 86%);
+      width: var(--book-w, 44%);
+      right: 50%;
+      left: auto;
+      border-radius: 16px 2px 2px 16px;
+      background:
+        linear-gradient(rgba(50, 41, 66, 0.032) 1px, transparent 1px) 0 0 / 22px 22px,
+        linear-gradient(90deg, rgba(50, 41, 66, 0.032) 1px, transparent 1px) 0 0 / 22px 22px,
+        linear-gradient(90deg, #FBF7F0 0%, #FFFDF9 88%, #EFE6D8 98%, #DFD3C3 100%);
+      border: 3px solid #322942;
+      border-right-width: 2px;
+      box-shadow:
+        -10px 12px 0 rgba(50, 41, 66, 0.82),
+        inset -18px 0 24px -16px rgba(50, 41, 66, 0.34);
+      padding: 24px 30px 22px 30px;
+      display: flex;
+      flex-direction: column;
+      justify-content: space-between;
+      gap: 14px;
+      pointer-events: auto;
+      transform-origin: right center;
+      transition: transform 0.68s cubic-bezier(0.22, 1, 0.36, 1), opacity 0.45s ease;
+      z-index: 36;
+    }
+    .artbook-left-page.is-flipped-away {
+      transform: rotateY(-132deg) translateX(-40px);
+      opacity: 0;
+      pointer-events: none;
+    }
+
+    .artbook-preface-block {
+      display: flex;
+      flex-direction: column;
+      gap: 12px;
+      padding-top: 22px;
+    }
+    .artbook-folio-badge {
+      display: inline-flex;
+      align-self: flex-start;
+      align-items: center;
+      gap: 8px;
+      padding: 5px 13px;
+      border-radius: 999px;
+      background: #322942;
+      color: #FFFDF9;
+      font-family: ui-monospace, monospace;
+      font-size: 11px;
+      font-weight: 900;
+      letter-spacing: 0.07em;
+    }
+    .artbook-preface-title {
+      font-size: clamp(23px, 2.15vw, 30px);
+      font-weight: 900;
+      color: #322942;
+      line-height: 1.22;
+      letter-spacing: -0.02em;
+      margin: 0;
+    }
+    .artbook-preface-title span {
+      color: #8F1346;
+    }
+    .artbook-preface-desc {
+      font-size: 14.5px;
+      font-weight: 700;
+      line-height: 1.7;
+      color: #463B57;
+      margin: 0;
+      word-break: keep-all;
+      background: rgba(255, 255, 255, 0.78);
+      border-left: 4px solid #8F1346;
+      padding: 12px 15px;
+      border-radius: 0 12px 12px 0;
+    }
+    .artbook-preface-desc b {
+      color: #322942;
+      font-weight: 900;
+    }
+    .artbook-loop-pills {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 8px;
+      margin-top: 2px;
+    }
+    .artbook-loop-chip {
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+      padding: 6px 12px;
+      border-radius: 10px;
+      background: #F4ECE1;
+      border: 2px solid #322942;
+      font-size: 12.5px;
+      font-weight: 900;
+      color: #322942;
+      box-shadow: -2px 3px 0 rgba(50, 41, 66, 0.72);
+    }
+    .artbook-loop-chip i {
+      font-style: normal;
+      font-family: ui-monospace, monospace;
+      color: #FFFFFF;
+      background: #117EAD;
+      padding: 1px 6px;
+      border-radius: 6px;
+      font-size: 11px;
+    }
+
+    /* ── 왼쪽 페이지 아래: 접힌 입체 박스 카드 (참고 이미지 스타일 3D 힌지 팝업 카드) ── */
+    .artbook-card-dock {
+      position: relative;
+      display: flex;
+      flex-direction: column;
+      align-items: flex-start;
+      width: 100%;
+      padding-right: 118px;
+      margin-top: auto;
+    }
+    .artbook-folded-card-trigger {
+      position: relative;
+      width: 100%;
+      max-width: 378px;
+      padding: 15px 18px 18px 20px;
+      border-radius: 14px;
+      background: linear-gradient(160deg, #FFFDF9 0%, #F4ECE1 100%);
+      border: 2.5px solid #322942;
+      box-shadow: -5px 6px 0 rgba(50, 41, 66, 0.85);
+      cursor: pointer;
+      text-align: left;
+      font-family: inherit;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 12px;
+      overflow: hidden;
+      transition: transform 0.28s cubic-bezier(0.34, 1.56, 0.64, 1), box-shadow 0.2s ease;
+    }
+    /* 닫힌 박스 카드 하단의 깅엄 체크 테두리 (참고 이미지 피자박스 감성) */
+    .artbook-folded-card-trigger::after {
+      content: '';
+      position: absolute;
+      left: 0; right: 0; bottom: 0;
+      height: 8px;
+      background-image:
+        linear-gradient(45deg, #8F1346 25%, transparent 25%),
+        linear-gradient(-45deg, #8F1346 25%, transparent 25%),
+        linear-gradient(45deg, transparent 75%, #8F1346 75%),
+        linear-gradient(-45deg, transparent 75%, #8F1346 75%);
+      background-size: 10px 10px;
+      background-position: 0 0, 0 5px, 5px -5px, -5px 0;
+      background-color: #FFFDF9;
+      border-top: 2px solid #322942;
+    }
+    .artbook-folded-card-trigger::before {
+      content: '';
+      position: absolute;
+      top: 0; right: 24px;
+      width: 44px; height: 8px;
+      background: #8F1346;
+      border: 2px solid #322942;
+      border-top: none;
+      border-radius: 0 0 8px 8px;
+    }
+    .artbook-folded-card-trigger:hover {
+      transform: translateY(-4px) rotate(-0.6deg);
+      box-shadow: -7px 9px 0 rgba(50, 41, 66, 0.9);
+    }
+    .artbook-folded-title {
+      font-size: 15.5px;
+      font-weight: 900;
+      color: #322942;
+      line-height: 1.3;
+    }
+    .artbook-folded-sub {
+      font-size: 12px;
+      font-weight: 800;
+      color: #8F1346;
+      margin-top: 3px;
+    }
+    .artbook-folded-mini-icon {
+      width: 44px;
+      height: 44px;
+      border-radius: 12px;
+      background: #1FAB95;
+      border: 2.5px solid #322942;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      font-size: 20px;
+      flex-shrink: 0;
+      box-shadow: -2px 3px 0 rgba(50, 41, 66, 0.82);
+    }
+
+    /* 펼쳐진 입체 박스 카드 (상단 뚜껑 힌지 개방 + 중앙 L폴드 입체 팝업 디오라마 + 하단 체크 트레이 규칙) */
+    .artbook-system-popup {
+      position: absolute;
+      inset: 14px 18px 18px 18px;
+      z-index: 52;
+      perspective: 1400px;
+      display: flex;
+      flex-direction: column;
+      pointer-events: none;
+      opacity: 0;
+      transition: opacity 0.24s ease;
+    }
+    .artbook-system-popup.is-open {
+      opacity: 1;
+      pointer-events: auto;
+    }
+    .popup-box-shell {
+      position: relative;
+      width: 100%;
+      height: 100%;
+      display: flex;
+      flex-direction: column;
+      transform-style: preserve-3d;
+    }
+    /* 상단 뚜껑 플랩: 아래 접힘선에서 위쪽으로 젖혀지며 열림 */
+    .popup-box-lid {
+      position: relative;
+      background: linear-gradient(175deg, #FFFDF9 0%, #F7EFE5 100%);
+      border: 3px solid #322942;
+      border-bottom: 2.5px dashed rgba(50, 41, 66, 0.45);
+      border-radius: 16px 16px 6px 6px;
+      padding: 12px 16px 10px;
+      box-shadow: -6px -2px 0 rgba(50, 41, 66, 0.14), inset 0 6px 0 #8F1346;
+      transform-origin: bottom center;
+      transform: rotateX(-88deg);
+      opacity: 0.2;
+      transition: transform 0.56s cubic-bezier(0.22, 1, 0.36, 1), opacity 0.32s ease;
+      z-index: 3;
+      flex-shrink: 0;
+    }
+    .artbook-system-popup.is-open .popup-box-lid {
+      transform: rotateX(10deg);
+      opacity: 1;
+    }
+    .artbook-popup-head {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 10px;
+    }
+    .artbook-popup-title {
+      font-size: 16px;
+      font-weight: 900;
+      color: #322942;
+      display: flex;
+      align-items: center;
+      gap: 8px;
+    }
+    .artbook-popup-close {
+      padding: 6px 14px;
+      border-radius: 999px;
+      border: 2px solid #322942;
+      background: #8F1346;
+      color: #FFFFFF;
+      font-family: inherit;
+      font-size: 12.5px;
+      font-weight: 900;
+      cursor: pointer;
+      box-shadow: -2px 3px 0 rgba(50, 41, 66, 0.8);
+      transition: transform 0.16s ease;
+    }
+    .artbook-popup-close:hover { transform: translateY(-2px); }
+
+    /* 중앙 3D L-폴드 팝업 디오라마 (바닥 평면 원판에서 수직 스트럿과 3D 몽몽이가 솟아오름) */
+    .popup-box-diorama {
+      position: relative;
+      height: 118px;
+      margin: -2px 8px 0;
+      background: linear-gradient(180deg, #FBF6EE 0%, #F3E9DC 100%);
+      border-left: 3px solid #322942;
+      border-right: 3px solid #322942;
+      display: flex;
+      align-items: flex-end;
+      justify-content: center;
+      perspective: 900px;
+      overflow: visible;
+      flex-shrink: 0;
+      z-index: 4;
+    }
+    .diorama-floor-disc {
+      position: absolute;
+      bottom: 8px;
+      width: 224px;
+      height: 54px;
+      border-radius: 50%;
+      background: #FFFDF9;
+      border: 2.5px solid #322942;
+      box-shadow: inset 0 -6px 0 #E7BEAC, -3px 5px 0 rgba(50, 41, 66, 0.35);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      transform: rotateX(48deg);
+    }
+    .diorama-floor-cutout {
+      width: 78px;
+      height: 30px;
+      border-radius: 50%;
+      background: rgba(50, 41, 66, 0.82);
+      border: 2px dashed #FFFDF9;
+    }
+    .diorama-pop-riser {
+      position: relative;
+      bottom: 24px;
+      width: 112px;
+      height: 108px;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: flex-end;
+      transform-origin: bottom center;
+      transform: rotateX(92deg) scaleY(0.1);
+      opacity: 0;
+      transition: transform 0.62s 0.14s cubic-bezier(0.34, 1.56, 0.64, 1), opacity 0.25s 0.12s ease;
+    }
+    .artbook-system-popup.is-open .diorama-pop-riser {
+      transform: rotateX(-6deg) scaleY(1);
+      opacity: 1;
+    }
+    .diorama-riser-pillars {
+      width: 58px;
+      height: 38px;
+      background: repeating-linear-gradient(
+        90deg,
+        #E7BEAC 0 8px,
+        #8F1346 8px 13px,
+        #FFFDF9 13px 19px,
+        #1FAB95 19px 25px
+      );
+      border: 2px solid #322942;
+      border-top: none;
+      border-radius: 0 0 8px 8px;
+      box-shadow: -4px 4px 0 rgba(50, 41, 66, 0.75);
+      margin-top: -8px;
+    }
+    .diorama-mong-badge {
+      position: relative;
+      z-index: 2;
+      filter: drop-shadow(-4px 5px 0 rgba(50, 41, 66, 0.82));
+    }
+
+    /* 하단 박스 트레이 (깅엄 체크 외벽 + 7대 원리 스크롤 시트) */
+    .popup-box-tray {
+      flex: 1;
+      min-height: 0;
+      background: #FFFDF9;
+      border: 3px solid #322942;
+      border-top: 2px solid rgba(50, 41, 66, 0.3);
+      border-radius: 6px 6px 16px 16px;
+      box-shadow: -8px 10px 0 rgba(50, 41, 66, 0.88);
+      display: flex;
+      flex-direction: column;
+      overflow: hidden;
+      transform-origin: top center;
+      transform: rotateX(22deg) scaleY(0.88);
+      transition: transform 0.5s 0.06s cubic-bezier(0.22, 1, 0.36, 1);
+      z-index: 3;
+    }
+    .artbook-system-popup.is-open .popup-box-tray {
+      transform: rotateX(0deg) scaleY(1);
+    }
+    .popup-box-check-rim {
+      height: 11px;
+      flex-shrink: 0;
+      background-image:
+        linear-gradient(45deg, #8F1346 25%, transparent 25%),
+        linear-gradient(-45deg, #8F1346 25%, transparent 25%),
+        linear-gradient(45deg, transparent 75%, #8F1346 75%),
+        linear-gradient(-45deg, transparent 75%, #8F1346 75%);
+      background-size: 12px 12px;
+      background-position: 0 0, 0 6px, 6px -6px, -6px 0;
+      background-color: #FFFDF9;
+      border-top: 2px solid #322942;
+    }
+    .artbook-rules-scroll {
+      flex: 1;
+      overflow-y: auto;
+      padding: 12px 16px 14px;
+      display: flex;
+      flex-direction: column;
+      gap: 9px;
+    }
+    .artbook-rule-item {
+      background: #F7F1E8;
+      border: 1.8px solid rgba(50, 41, 66, 0.28);
+      border-radius: 12px;
+      padding: 9px 13px;
+    }
+    .artbook-rule-item h4 {
+      margin: 0 0 3px 0;
+      font-size: 13.5px;
+      font-weight: 900;
+      color: #8F1346;
+    }
+    .artbook-rule-item p {
+      margin: 0;
+      font-size: 12.8px;
+      font-weight: 700;
+      line-height: 1.54;
+      color: #322942;
+      word-break: keep-all;
+    }
+    .artbook-rule-invariant {
+      background: #322942;
+      color: #FFFDF9;
+      border-radius: 12px;
+      padding: 10px 13px;
+      font-size: 12.8px;
+      font-weight: 800;
+      line-height: 1.56;
+      border: 2px solid #1FAB95;
+      word-break: keep-all;
+    }
+
+    /* ── 책갈피 스타일 '작품 보기' 버튼 (왼쪽 페이지 오른쪽 아래 경계) ── */
+    .artbook-bookmark-btn {
+      position: absolute;
+      right: -24px;
+      bottom: 26px;
+      z-index: 42;
+      display: inline-flex;
+      align-items: center;
+      gap: 8px;
+      padding: 13px 22px 13px 24px;
+      background: #8F1346;
+      color: #FFFFFF;
+      border: 2.5px solid #322942;
+      border-radius: 14px 6px 6px 14px;
+      font-family: inherit;
+      font-size: 15px;
+      font-weight: 900;
+      letter-spacing: 0.01em;
+      cursor: pointer;
+      box-shadow: -5px 6px 0 rgba(50, 41, 66, 0.88);
+      transition: transform 0.22s cubic-bezier(0.34, 1.56, 0.64, 1), background-color 0.2s ease;
+    }
+    .artbook-bookmark-btn::before {
+      content: '';
+      width: 10px;
+      height: 10px;
+      border-radius: 50%;
+      background: #E7BEAC;
+      border: 2px solid #322942;
+      flex-shrink: 0;
+    }
+    .artbook-bookmark-btn:hover {
+      transform: translateX(6px) translateY(-2px);
+      background: #117EAD;
     }
 
     /* ── 3D 미술관 조형 UI (아틀리에와 동일한 7규칙 겹침 · 80% 그림자 · 하이라이트 · 화이트 테두리 없음) ── */
@@ -3988,13 +4907,6 @@
   <div id="splashScreen" class="splash-overlay">
     <div id="splashThreeWrap" class="splash-three-wrap" aria-label="18초 3D 오프닝 시퀀스"></div>
 
-    <div class="splash-topline">
-      MONGMONG-ISM
-      <span class="sl-sub">DOMAIN · Mongstyle · 2D FRAME → 3D WORLD</span>
-      <span class="sl-count" id="splashCounter">SCENE 01/08 · 00:00</span>
-      <div class="opening-progress-track"><div class="opening-progress-fill" id="openingProgressFill"></div></div>
-    </div>
-
     <!-- Scene 1 & Scene 4 말풍선 -->
     <div id="openingBubble" class="opening-bubble">
       <span class="opening-bubble-badge" id="openingBubbleTag">2D</span>
@@ -4054,9 +4966,8 @@
       <button id="btnAudioSplash" class="btn-opening-ctrl btn-audio-toggle" type="button" onclick="MongmongAudio.toggleMute()" title="배경음악(BGM) 켜기/끄기 (효과음은 유지)">🎵 BGM ON</button>
     </div>
 
-    <!-- 우측 하단: MP4 저장 · 재생 중 Skip / 종료 후 Replay -->
+    <!-- 우측 하단: 재생 중 Skip / 종료 후 Replay -->
     <div class="opening-corner-controls">
-      <button id="btnDownloadMp4" class="btn-opening-ctrl splash-mp4" type="button" onclick="exportOpeningMP4()">🎬 MP4 저장</button>
       <button id="btnSkipSplash" class="btn-opening-ctrl splash-skip" type="button" onclick="dismissSplashScreen('studio', event)">Skip ↗</button>
       <button id="btnReplayEnd" class="btn-opening-ctrl splash-replay" type="button" onclick="replayIntroSequence()">↺ Replay</button>
     </div>
@@ -4127,27 +5038,27 @@
         <div class="geo-cluster orbital-bg-node" id="orbitNode5"></div>
       </div>
 
-      <!-- 좌측 주변부: 단계 이동 · 형태 재구성 · 새 캐릭터 입체 조형 버튼 (확대 & 고대비) -->
+      <!-- 좌측 주변부: 단계 이동 · 형태 재구성 · 새 캐릭터 조형 버튼 (단위 도형 감각 + 넉넉한 여백) -->
       <div class="left-sculpt-actions">
-        <div class="left-sculpt-row">
-          <button type="button" class="geo-disc" id="btnPrevStage" onclick="studioUI.prevStage()" style="width:88px;height:88px;background:#FFFDF9;color:#322942;border:2.5px solid #322942;font-size:15px;font-weight:900;z-index:3;">‹ 이전</button>
-          <button type="button" class="geo-disc" id="btnNextStage" onclick="studioUI.nextStage()" style="width:100px;height:100px;background:#8F1346;border:2.5px solid #322942;margin-left:-10px;font-size:16.5px;font-weight:900;z-index:4;">다음 ›</button>
-          <button type="button" class="geo-square" id="btnReconstruct" onclick="studioUI.reconstruct()" style="width:82px;height:82px;background:#117EAD;border:2.5px solid #322942;margin-left:6px;margin-top:20px;font-size:13.5px;font-weight:900;z-index:2;">↻ 재구성</button>
+        <div class="left-sculpt-row" style="gap:12px;">
+          <button type="button" class="geo-disc" id="btnPrevStage" onclick="studioUI.prevStage()" style="width:70px;height:70px;background:#FFFDF9;color:#322942;border:2.5px solid #322942;font-size:13.5px;font-weight:900;">‹ 이전</button>
+          <button type="button" class="geo-disc" id="btnNextStage" onclick="studioUI.nextStage()" style="width:78px;height:78px;background:#8F1346;color:#FFFFFF;border:2.5px solid #322942;font-size:15px;font-weight:900;">다음 ›</button>
+          <button type="button" class="geo-square" id="btnReconstruct" onclick="studioUI.reconstruct()" style="width:70px;height:70px;border-radius:12px;background:#117EAD;color:#FFFFFF;border:2.5px solid #322942;font-size:13px;font-weight:900;">↻ 재구성</button>
         </div>
-        <div class="left-sculpt-row" style="padding-left:20px;">
-          <button type="button" class="geo-disc" id="btnResetCameraStudio" onclick="if(typeof creatorEngine !== 'undefined') creatorEngine.resetCamera()" style="width:78px;height:78px;background:#FFFDF9;color:#322942;border:2.5px solid #322942;font-size:13.5px;font-weight:900;z-index:2;">정면뷰</button>
-          <button type="button" class="geo-disc" id="btnNewCharTop" onclick="resetForNewCharacter()" style="width:84px;height:84px;background:#1FAB95;color:#FFFFFF;border:2.5px solid #322942;margin-left:-8px;font-size:14px;font-weight:900;z-index:3;">＋ 신규</button>
+        <div class="left-sculpt-row" style="gap:12px;">
+          <button type="button" class="geo-disc" id="btnResetCameraStudio" onclick="if(typeof creatorEngine !== 'undefined') creatorEngine.resetCamera()" style="width:68px;height:68px;background:#FFFDF9;color:#322942;border:2.5px solid #322942;font-size:13px;font-weight:900;">정면뷰</button>
+          <button type="button" class="geo-disc" id="btnNewCharTop" onclick="resetForNewCharacter()" style="width:72px;height:72px;background:#1FAB95;color:#FFFFFF;border:2.5px solid #322942;font-size:13.5px;font-weight:900;">＋ 신규</button>
         </div>
       </div>
 
-      <!-- 좌하단: 저장된 사용자 캐릭터 소장품 겹침 원형 드로어 -->
+      <!-- 좌하단: 저장된 사용자 캐릭터 소장품 드로어 -->
       <div class="collection-orb-drawer">
         <div class="collection-chips-float" id="studioCollectionChips"></div>
-        <div style="display:flex;align-items:center;">
-          <button type="button" class="geo-disc" id="btnToggleCollectionDrawer" onclick="studioUI.toggleCollectionDrawer()" style="width:94px;height:94px;background:#FFFDF9;color:#322942;border:2.5px solid #322942;font-size:14.5px;font-weight:900;z-index:3;">
-            소장품<span id="studioArtCountBadge" style="font-size:12.5px;color:#8F1346;font-weight:900;">0점</span>
+        <div style="display:flex;align-items:center;gap:12px;">
+          <button type="button" class="geo-disc" id="btnToggleCollectionDrawer" onclick="studioUI.toggleCollectionDrawer()" style="width:78px;height:78px;background:#FFFDF9;color:#322942;border:2.5px solid #322942;font-size:13px;font-weight:900;line-height:1.25;">
+            소장품<span id="studioArtCountBadge" style="color:#8F1346;font-weight:900;font-size:12px;">0점</span>
           </button>
-          <button type="button" class="geo-disc" id="btnGoTo3D" onclick="switchView('3d')" style="width:88px;height:88px;background:#117EAD;border:2.5px solid #322942;margin-left:-12px;font-size:14px;font-weight:900;z-index:4;">
+          <button type="button" class="geo-disc" id="btnGoTo3D" onclick="switchView('3d')" style="width:74px;height:74px;background:#117EAD;color:#FFFFFF;border:2.5px solid #322942;font-size:13.5px;font-weight:900;">
             3D관 ↗
           </button>
         </div>
@@ -4158,134 +5069,151 @@
 
         <!-- ── STAGE 1: 단위 요소 크기 (UNIT ELEMENT SIZE) ── -->
         <div class="stage-panel-sculpt is-active-stage" data-stage="1">
-          <div class="sculpt-control-cluster">
+          <div class="sculpt-control-cluster sculpt-panel-box">
             <div class="sculpt-tag-pill"><span class="tag-dot" style="background:#8F1346;"></span> 1단계 · 단위 요소 크기 &amp; 기본 조형</div>
-            <div class="sculpt-btn-cluster overlap-row" id="shapeSelector">
-              <button type="button" class="geo-disc active-node" data-shape="circle" style="width:94px;height:94px;background:#8F1346;font-size:16px;font-weight:900;z-index:3;">○ 원</button>
-              <button type="button" class="geo-square" data-shape="square" style="width:90px;height:90px;background:#117EAD;font-size:15px;font-weight:900;z-index:2;">□ 사각</button>
-              <button type="button" class="geo-tri-btn" data-shape="triangle" style="width:100px;height:94px;z-index:1;">
-                <svg viewBox="0 0 64 58" width="100" height="94"><polygon points="32,3 61,55 3,55" fill="#1FAB95"/><circle cx="32" cy="18" r="3.4" fill="#FFFFFF"/><text x="32" y="45" text-anchor="middle" fill="#FFFFFF" font-size="11.5" font-weight="900">△ 삼각</text></svg>
+            <div class="sculpt-btn-cluster" id="shapeSelector" style="gap:14px;">
+              <button type="button" class="geo-disc active-node" data-shape="circle" style="width:88px;height:88px;background:#8F1346;font-size:15.5px;font-weight:900;">○ 원</button>
+              <button type="button" class="geo-square" data-shape="square" style="width:86px;height:86px;background:#117EAD;font-size:15px;font-weight:900;">□ 사각</button>
+              <button type="button" class="geo-tri-btn" data-shape="triangle" style="width:94px;height:88px;">
+                <svg viewBox="0 0 64 58" width="94" height="88"><polygon points="32,3 61,55 3,55" fill="#1FAB95"/><circle cx="32" cy="18" r="3.4" fill="#FFFFFF"/><text x="32" y="45" text-anchor="middle" fill="#FFFFFF" font-size="11.5" font-weight="900">△ 삼각</text></svg>
               </button>
             </div>
           </div>
 
-          <div class="sculpt-control-cluster">
-            <div class="geo-slider-wrap" data-slider="unitScale" data-min="0.45" data-max="1.75" data-step="0.05" data-val="1.0">
+          <div class="sculpt-control-cluster" style="gap:14px;">
+            <div class="geo-slider-wrap" data-slider="unitScale" data-min="0.45" data-max="1.75" data-step="0.05" data-val="1.0" style="--slider-accent:#8F1346;">
               <div class="geo-slider-head"><span>기본 요소 크기</span><b id="valUnitScale">1.00x (100%)</b></div>
-              <div class="geo-slider-track"><div class="geo-slider-discs"></div><div class="geo-slider-knob"></div></div>
+              <div class="geo-slider-track"><div class="geo-slider-rail"><div class="geo-slider-fill"></div><div class="geo-slider-discs"></div></div><div class="geo-slider-knob"></div></div>
+              <div class="geo-slider-scale"><span>0.45x</span><span>기준 1.00x</span><span>1.75x</span></div>
             </div>
-            <div class="geo-slider-wrap" data-slider="sizeVariance" data-min="0.30" data-max="1.15" data-step="0.05" data-val="0.85">
-              <div class="geo-slider-head"><span>반복 크기 편차 (30–115%)</span><b id="valSizeVariance">85%</b></div>
-              <div class="geo-slider-track"><div class="geo-slider-discs"></div><div class="geo-slider-knob" style="border-radius:4px;background:#117EAD;"></div></div>
+            <div class="geo-slider-wrap" data-slider="sizeVariance" data-min="0.30" data-max="1.15" data-step="0.05" data-val="0.85" style="--slider-accent:#117EAD;">
+              <div class="geo-slider-head"><span>반복 크기 편차</span><b id="valSizeVariance">85%</b></div>
+              <div class="geo-slider-track"><div class="geo-slider-rail"><div class="geo-slider-fill"></div><div class="geo-slider-discs"></div></div><div class="geo-slider-knob"></div></div>
+              <div class="geo-slider-scale"><span>30% 균일</span><span>75%</span><span>115% 역동</span></div>
             </div>
           </div>
         </div>
 
         <!-- ── STAGE 2: 빛의 방향 및 캐릭터 밀도 (LIGHT DIRECTION & DENSITY) ── -->
         <div class="stage-panel-sculpt is-future-stage" data-stage="2">
-          <div class="sculpt-control-cluster">
+          <div class="sculpt-control-cluster sculpt-panel-box">
             <div class="sculpt-tag-pill"><span class="tag-dot" style="background:#E7BEAC;"></span> 2단계 · 빛 방향 다이얼 &amp; 그림자</div>
-            <div style="display:flex;align-items:center;gap:14px;">
-              <div class="sculpt-btn-cluster" style="flex-direction:column;gap:8px;">
-                <button type="button" class="geo-disc btn-light active-node" data-angle="135" style="width:60px;height:60px;background:#322942;font-size:16px;font-weight:900;">↖</button>
-                <button type="button" class="geo-disc btn-light" data-angle="45" style="width:60px;height:60px;background:#322942;font-size:16px;font-weight:900;">↗</button>
+            <div style="display:flex;align-items:center;justify-content:flex-end;gap:14px;width:100%;">
+              <div class="sculpt-btn-cluster" style="flex-direction:column;gap:10px;width:auto;">
+                <button type="button" class="geo-disc btn-light active-node" data-angle="135" style="width:50px;height:50px;background:#322942;font-size:16px;font-weight:900;">↖</button>
+                <button type="button" class="geo-disc btn-light" data-angle="45" style="width:50px;height:50px;background:#322942;font-size:16px;font-weight:900;">↗</button>
               </div>
-              <div class="light-dial-sculpt" id="lightDialSculpt" title="드래그하여 빛 방향 회전">
-                <div class="light-dial-inner"><span id="angleDisplay">135°</span><span style="font-size:9px;opacity:0.75;">LIGHT</span></div>
+              <div class="light-dial-sculpt" id="lightDialSculpt" title="드래그하여 빛 방향 회전" style="width:144px;height:144px;flex-shrink:0;">
+                <div class="light-dial-inner" style="width:72px;height:72px;"><span id="angleDisplay">135°</span><span style="font-size:9px;opacity:0.75;">LIGHT</span></div>
                 <div class="light-dial-sun" id="lightDialSun"></div>
               </div>
-              <div class="sculpt-btn-cluster" style="flex-direction:column;gap:8px;">
-                <button type="button" class="geo-disc btn-light" data-angle="225" style="width:60px;height:60px;background:#322942;font-size:16px;font-weight:900;">↙</button>
-                <button type="button" class="geo-disc btn-light" data-angle="315" style="width:60px;height:60px;background:#322942;font-size:16px;font-weight:900;">↘</button>
+              <div class="sculpt-btn-cluster" style="flex-direction:column;gap:10px;width:auto;">
+                <button type="button" class="geo-disc btn-light" data-angle="225" style="width:50px;height:50px;background:#322942;font-size:16px;font-weight:900;">↙</button>
+                <button type="button" class="geo-disc btn-light" data-angle="315" style="width:50px;height:50px;background:#322942;font-size:16px;font-weight:900;">↘</button>
               </div>
             </div>
           </div>
 
-          <div class="sculpt-control-cluster">
-            <div class="geo-slider-wrap" data-slider="density" data-min="0.6" data-max="1.6" data-step="0.1" data-val="1.0">
+          <div class="sculpt-control-cluster" style="gap:16px;">
+            <div class="geo-slider-wrap" data-slider="density" data-min="0.6" data-max="1.6" data-step="0.1" data-val="1.0" style="--slider-accent:#1FAB95;">
               <div class="geo-slider-head"><span>요소 밀도 &amp; 반복수</span><b id="valDensity">100%</b></div>
-              <div class="geo-slider-track"><div class="geo-slider-discs"></div><div class="geo-slider-knob" style="background:#1FAB95;"></div></div>
+              <div class="geo-slider-track"><div class="geo-slider-rail"><div class="geo-slider-fill"></div><div class="geo-slider-discs"></div></div><div class="geo-slider-knob"></div></div>
+              <div class="geo-slider-scale"><span>60% 여백</span><span>100%</span><span>160% 고밀도</span></div>
             </div>
-            <div class="sculpt-btn-cluster overlap-row" id="distributionSelector">
-              <button type="button" class="geo-disc active-node" data-dist="top" style="width:92px;height:92px;background:#8F1346;font-size:13px;font-weight:900;z-index:4;line-height:1.25;">자신감<br>+120%상부</button>
-              <button type="button" class="geo-disc" data-dist="bottom" style="width:92px;height:92px;background:#322942;font-size:13px;font-weight:900;z-index:3;line-height:1.25;">무기력<br>+120%하부</button>
-              <button type="button" class="geo-square" data-dist="balanced" style="width:82px;height:82px;background:#117EAD;font-size:13.5px;font-weight:900;z-index:2;">균형배치</button>
-              <button type="button" class="geo-disc" data-dist="wings" style="width:82px;height:82px;background:#1FAB95;font-size:13.5px;font-weight:900;z-index:1;">날개확산</button>
+            <div class="sculpt-panel-box sculpt-control-cluster" style="gap:10px;">
+              <span class="sculpt-sublabel">조형 분포 패턴</span>
+              <div class="sculpt-btn-cluster" id="distributionSelector" style="gap:12px;">
+                <button type="button" class="geo-disc active-node" data-dist="top" style="width:78px;height:78px;background:#8F1346;border:2.5px solid #322942;font-size:12px;font-weight:900;line-height:1.22;">자신감<br>+120%상부</button>
+                <button type="button" class="geo-disc" data-dist="bottom" style="width:78px;height:78px;background:#322942;border:2.5px solid #322942;font-size:12px;font-weight:900;line-height:1.22;">무기력<br>+120%하부</button>
+                <button type="button" class="geo-square" data-dist="balanced" style="width:72px;height:72px;border-radius:12px;background:#117EAD;border:2.5px solid #322942;font-size:13px;font-weight:900;">균형배치</button>
+                <button type="button" class="geo-disc" data-dist="wings" style="width:74px;height:74px;background:#1FAB95;border:2.5px solid #322942;font-size:13px;font-weight:900;">날개확산</button>
+              </div>
             </div>
           </div>
         </div>
 
         <!-- ── STAGE 3: 캐릭터 색상 (CHARACTER COLOR) ── -->
         <div class="stage-panel-sculpt is-future-stage" data-stage="3">
-          <div class="sculpt-control-cluster">
+          <div class="sculpt-control-cluster sculpt-panel-box">
             <div class="sculpt-tag-pill"><span class="tag-dot" style="background:#8F1346;"></span> 3단계 · 컬러 팔레트 프리셋 (6종)</div>
-            <div class="sculpt-btn-cluster overlap-row" id="palettePresetRow" style="flex-wrap:wrap;justify-content:flex-end;">
-              <button type="button" class="palette-preset-btn active-node" data-theme="spatialbook" style="background:conic-gradient(#8F1346 0 72deg,#E7BEAC 72deg 144deg,#1FAB95 144deg 216deg,#322942 216deg 288deg,#117EAD 288deg 360deg);z-index:6;" title="몽몽 기본 5색"><span class="palette-preset-label">몽몽기본</span></button>
-              <button type="button" class="palette-preset-btn" data-theme="sunset_pop" style="background:conic-gradient(#FF595E 0 72deg,#FFCA3A 72deg 144deg,#8AC926 144deg 216deg,#1982C4 216deg 288deg,#6A4C93 288deg 360deg);z-index:5;" title="선셋 팝 5색"><span class="palette-preset-label">선셋팝</span></button>
-              <button type="button" class="palette-preset-btn" data-theme="pastel_candy" style="background:conic-gradient(#FF99C8 0 72deg,#FCF6BD 72deg 144deg,#D0F4DE 144deg 216deg,#A9DEF9 216deg 288deg,#E4C1F9 288deg 360deg);z-index:4;" title="파스텔 캔디 5색"><span class="palette-preset-label">파스텔</span></button>
-              <button type="button" class="palette-preset-btn" data-theme="cyber_mint" style="background:conic-gradient(#00F5D4 0 72deg,#00BBF9 72deg 144deg,#FEE440 144deg 216deg,#F15BB5 216deg 288deg,#9B5DE5 288deg 360deg);z-index:3;" title="네온 아케이드 5색"><span class="palette-preset-label">네온팝</span></button>
-              <button type="button" class="palette-preset-btn" data-theme="terracotta" style="background:conic-gradient(#E07A5F 0 72deg,#F2CC8F 72deg 144deg,#81B29A 144deg 216deg,#3D405B 216deg 288deg,#F4F1DE 288deg 360deg);z-index:2;" title="어스 테라코타 5색"><span class="palette-preset-label">테라코타</span></button>
-              <button type="button" class="palette-preset-btn" data-theme="midnight_berry" style="background:conic-gradient(#F72585 0 72deg,#7209B7 72deg 144deg,#3A0CA3 144deg 216deg,#4361EE 216deg 288deg,#4CC9F0 288deg 360deg);z-index:1;" title="미드나잇 베리 5색"><span class="palette-preset-label">베리나잇</span></button>
+            <div class="sculpt-btn-cluster" id="palettePresetRow" style="gap:12px 14px;">
+              <button type="button" class="palette-preset-btn active-node" data-theme="spatialbook" style="background:conic-gradient(#8F1346 0 72deg,#E7BEAC 72deg 144deg,#1FAB95 144deg 216deg,#322942 216deg 288deg,#117EAD 288deg 360deg);" title="몽몽 기본 5색"><span class="palette-preset-label">몽몽기본</span></button>
+              <button type="button" class="palette-preset-btn" data-theme="sunset_pop" style="background:conic-gradient(#FF595E 0 72deg,#FFCA3A 72deg 144deg,#8AC926 144deg 216deg,#1982C4 216deg 288deg,#6A4C93 288deg 360deg);" title="선셋 팝 5색"><span class="palette-preset-label">선셋팝</span></button>
+              <button type="button" class="palette-preset-btn" data-theme="pastel_candy" style="background:conic-gradient(#FF99C8 0 72deg,#FCF6BD 72deg 144deg,#D0F4DE 144deg 216deg,#A9DEF9 216deg 288deg,#E4C1F9 288deg 360deg);" title="파스텔 캔디 5색"><span class="palette-preset-label">파스텔</span></button>
+              <button type="button" class="palette-preset-btn" data-theme="cyber_mint" style="background:conic-gradient(#00F5D4 0 72deg,#00BBF9 72deg 144deg,#FEE440 144deg 216deg,#F15BB5 216deg 288deg,#9B5DE5 288deg 360deg);" title="네온 아케이드 5색"><span class="palette-preset-label">네온팝</span></button>
+              <button type="button" class="palette-preset-btn" data-theme="terracotta" style="background:conic-gradient(#E07A5F 0 72deg,#F2CC8F 72deg 144deg,#81B29A 144deg 216deg,#3D405B 216deg 288deg,#F4F1DE 288deg 360deg);" title="어스 테라코타 5색"><span class="palette-preset-label">테라코타</span></button>
+              <button type="button" class="palette-preset-btn" data-theme="midnight_berry" style="background:conic-gradient(#F72585 0 72deg,#7209B7 72deg 144deg,#3A0CA3 144deg 216deg,#4361EE 216deg 288deg,#4CC9F0 288deg 360deg);" title="미드나잇 베리 5색"><span class="palette-preset-label">베리나잇</span></button>
             </div>
           </div>
 
-          <div class="sculpt-control-cluster">
-            <div class="sculpt-tag-pill"><span class="tag-dot" style="background:#117EAD;"></span> 5색 개별 페인트 스와치 (클릭 선택)</div>
-            <div class="sculpt-btn-cluster overlap-row" id="stage2SwatchRow">
-              <button type="button" class="geo-disc active-node" data-paint="#8F1346" style="width:80px;height:80px;background:#8F1346;border:2px solid #322942;font-size:11.5px;font-weight:900;z-index:5;">#8F1346</button>
-              <button type="button" class="geo-disc" data-paint="#E7BEAC" style="width:76px;height:76px;background:#E7BEAC;color:#322942;border:2px solid #322942;font-size:11.5px;font-weight:900;z-index:4;">#E7BEAC</button>
-              <button type="button" class="geo-disc" data-paint="#1FAB95" style="width:76px;height:76px;background:#1FAB95;border:2px solid #322942;font-size:11.5px;font-weight:900;z-index:3;">#1FAB95</button>
-              <button type="button" class="geo-disc" data-paint="#322942" style="width:76px;height:76px;background:#322942;border:2px solid #322942;font-size:11.5px;font-weight:900;z-index:2;">#322942</button>
-              <button type="button" class="geo-disc" data-paint="#117EAD" style="width:76px;height:76px;background:#117EAD;border:2px solid #322942;font-size:11.5px;font-weight:900;z-index:1;">#117EAD</button>
+          <div class="sculpt-control-cluster sculpt-panel-box">
+            <div class="sculpt-tag-pill"><span class="tag-dot" style="background:#117EAD;"></span> 5색 개별 페인트 스와치</div>
+            <div class="sculpt-btn-cluster" id="stage2SwatchRow" style="gap:10px;">
+              <button type="button" class="geo-disc active-node" data-paint="#8F1346" style="width:58px;height:58px;background:#8F1346;color:#FFFFFF;border:2.5px solid #322942;font-family:ui-monospace,monospace;font-size:10.5px;font-weight:900;">#8F1346</button>
+              <button type="button" class="geo-square" data-paint="#E7BEAC" style="width:56px;height:56px;border-radius:11px;background:#E7BEAC;color:#322942;border:2.5px solid #322942;font-family:ui-monospace,monospace;font-size:10.5px;font-weight:900;">#E7BEAC</button>
+              <button type="button" class="geo-disc" data-paint="#1FAB95" style="width:58px;height:58px;background:#1FAB95;color:#FFFFFF;border:2.5px solid #322942;font-family:ui-monospace,monospace;font-size:10.5px;font-weight:900;">#1FAB95</button>
+              <button type="button" class="geo-square" data-paint="#322942" style="width:56px;height:56px;border-radius:11px;background:#322942;color:#FFFFFF;border:2.5px solid #322942;font-family:ui-monospace,monospace;font-size:10.5px;font-weight:900;">#322942</button>
+              <button type="button" class="geo-disc" data-paint="#117EAD" style="width:58px;height:58px;background:#117EAD;color:#FFFFFF;border:2.5px solid #322942;font-family:ui-monospace,monospace;font-size:10.5px;font-weight:900;">#117EAD</button>
             </div>
           </div>
 
-          <div class="sculpt-control-cluster">
+          <div class="sculpt-control-cluster sculpt-panel-box">
             <div class="sculpt-tag-pill"><span class="tag-dot" style="background:#1FAB95;"></span> 적용 대상 (개별 단위 직접 클릭 가능)</div>
-            <div class="sculpt-btn-cluster overlap-row" id="paintTargetRow">
-              <button type="button" class="geo-square active-node" data-target="unit" style="width:94px;height:72px;background:#8F1346;font-size:13px;font-weight:900;z-index:6;">🎯 개별클릭</button>
-              <button type="button" class="geo-disc" data-target="head" style="width:72px;height:72px;background:#FFFDF9;color:#322942;border:2px solid #322942;font-size:13px;font-weight:900;z-index:5;">머리</button>
-              <button type="button" class="geo-disc" data-target="torso" style="width:72px;height:72px;background:#FFFDF9;color:#322942;border:2px solid #322942;font-size:13px;font-weight:900;z-index:4;">몸통</button>
-              <button type="button" class="geo-disc" data-target="arms" style="width:72px;height:72px;background:#FFFDF9;color:#322942;border:2px solid #322942;font-size:13px;font-weight:900;z-index:3;">양팔</button>
-              <button type="button" class="geo-disc" data-target="tail" style="width:72px;height:72px;background:#FFFDF9;color:#322942;border:2px solid #322942;font-size:13px;font-weight:900;z-index:2;">꼬리</button>
-              <button type="button" class="geo-disc" data-target="all" style="width:78px;height:78px;background:#117EAD;font-size:13px;font-weight:900;z-index:1;">전체mix</button>
+            <div class="sculpt-btn-cluster" id="paintTargetRow" style="gap:10px 11px;">
+              <button type="button" class="geo-square active-node" data-target="unit" style="width:86px;height:58px;border-radius:12px;background:#8F1346;border:2.5px solid #322942;font-size:12.5px;font-weight:900;">🎯 개별클릭</button>
+              <button type="button" class="geo-disc" data-target="head" style="width:60px;height:60px;background:#FFFDF9;color:#322942;border:2.5px solid #322942;font-size:13px;font-weight:900;">머리</button>
+              <button type="button" class="geo-disc" data-target="torso" style="width:60px;height:60px;background:#FFFDF9;color:#322942;border:2.5px solid #322942;font-size:13px;font-weight:900;">몸통</button>
+              <button type="button" class="geo-disc" data-target="arms" style="width:60px;height:60px;background:#FFFDF9;color:#322942;border:2.5px solid #322942;font-size:13px;font-weight:900;">양팔</button>
+              <button type="button" class="geo-disc" data-target="tail" style="width:60px;height:60px;background:#FFFDF9;color:#322942;border:2.5px solid #322942;font-size:13px;font-weight:900;">꼬리</button>
+              <button type="button" class="geo-disc" data-target="all" style="width:66px;height:66px;background:#117EAD;border:2.5px solid #322942;font-size:12.5px;font-weight:900;">전체mix</button>
             </div>
           </div>
         </div>
 
         <!-- ── STAGE 4: 이목구비 및 표정 (FACIAL FEATURES & EXPRESSIONS) ── -->
-        <div class="stage-panel-sculpt is-future-stage" data-stage="4">
-          <div class="sculpt-control-cluster">
+        <div class="stage-panel-sculpt is-future-stage" data-stage="4" style="gap:14px;">
+          <div class="sculpt-control-cluster sculpt-panel-box" style="padding:12px 15px 13px;gap:10px;">
             <div class="sculpt-tag-pill"><span class="tag-dot" style="background:#1FAB95;"></span> 4단계 · 표정 프리셋</div>
-            <div class="sculpt-btn-cluster overlap-row" id="moodPresetSelector">
-              <button type="button" class="geo-disc active-node" data-mood="happy" style="width:84px;height:84px;background:#8F1346;font-size:13.5px;font-weight:900;z-index:5;">행복함</button>
-              <button type="button" class="geo-disc" data-mood="surprised" style="width:80px;height:80px;background:#117EAD;font-size:13.5px;font-weight:900;z-index:4;">놀람</button>
-              <button type="button" class="geo-disc" data-mood="sleepy" style="width:80px;height:80px;background:#322942;font-size:13.5px;font-weight:900;z-index:3;">졸림</button>
-              <button type="button" class="geo-disc" data-mood="confident" style="width:84px;height:84px;background:#1FAB95;font-size:13.5px;font-weight:900;z-index:2;">자신감</button>
-              <button type="button" class="geo-square" data-mood="neutral" style="width:78px;height:78px;background:#FFFDF9;color:#322942;border:2px solid #322942;font-size:13.5px;font-weight:900;z-index:1;">무표정</button>
+            <div class="sculpt-btn-cluster" id="moodPresetSelector" style="gap:9px;">
+              <button type="button" class="geo-disc active-node" data-mood="happy" style="width:58px;height:58px;background:#8F1346;border:2.5px solid #322942;font-size:12px;font-weight:900;">행복함</button>
+              <button type="button" class="geo-disc" data-mood="surprised" style="width:56px;height:56px;background:#117EAD;border:2.5px solid #322942;font-size:12px;font-weight:900;">놀람</button>
+              <button type="button" class="geo-disc" data-mood="sleepy" style="width:56px;height:56px;background:#322942;border:2.5px solid #322942;font-size:12px;font-weight:900;">졸림</button>
+              <button type="button" class="geo-disc" data-mood="confident" style="width:58px;height:58px;background:#1FAB95;border:2.5px solid #322942;font-size:12px;font-weight:900;">자신감</button>
+              <button type="button" class="geo-square" data-mood="neutral" style="width:58px;height:54px;border-radius:11px;background:#FFFDF9;color:#322942;border:2.5px solid #322942;font-size:12px;font-weight:900;">무표정</button>
             </div>
           </div>
 
-          <div class="sculpt-control-cluster">
-            <div class="sculpt-btn-cluster overlap-row" id="eyeSelector">
-              <button type="button" class="geo-disc active-node" data-eye="cartoon" style="width:78px;height:78px;background:#322942;font-size:12.5px;font-weight:900;z-index:4;">비대칭눈</button>
-              <button type="button" class="geo-disc" data-eye="dreamy" style="width:74px;height:74px;background:#322942;font-size:12.5px;font-weight:900;z-index:3;">반감김</button>
-              <button type="button" class="geo-square" data-eye="cubist" style="width:74px;height:74px;background:#322942;font-size:12.5px;font-weight:900;z-index:2;">오드아이</button>
-              <button type="button" class="geo-disc" data-eye="sparkle" style="width:74px;height:74px;background:#322942;font-size:12.5px;font-weight:900;z-index:1;">별빛</button>
+          <div class="sculpt-control-cluster sculpt-panel-box" style="padding:12px 15px 14px;gap:12px;">
+            <div class="sculpt-subrow">
+              <span class="sculpt-sublabel">👁️ 눈 스타일</span>
+              <div class="sculpt-btn-cluster" id="eyeSelector" style="gap:10px;">
+                <button type="button" class="geo-disc active-node" data-eye="cartoon" style="width:64px;height:64px;background:#322942;border:2.5px solid #322942;font-size:11.5px;font-weight:900;">비대칭눈</button>
+                <button type="button" class="geo-disc" data-eye="dreamy" style="width:60px;height:60px;background:#322942;border:2.5px solid #322942;font-size:12px;font-weight:900;">반감김</button>
+                <button type="button" class="geo-square" data-eye="cubist" style="width:64px;height:58px;border-radius:11px;background:#322942;border:2.5px solid #322942;font-size:11.5px;font-weight:900;">오드아이</button>
+                <button type="button" class="geo-disc" data-eye="sparkle" style="width:58px;height:58px;background:#322942;border:2.5px solid #322942;font-size:12px;font-weight:900;">별빛</button>
+              </div>
             </div>
-            <div class="sculpt-btn-cluster overlap-row" id="mouthSelector">
-              <button type="button" class="geo-disc active-node" data-mouth="smile" style="width:74px;height:74px;background:#117EAD;font-size:12.5px;font-weight:900;z-index:4;">미소</button>
-              <button type="button" class="geo-disc" data-mouth="surprised" style="width:74px;height:74px;background:#117EAD;font-size:12.5px;font-weight:900;z-index:3;">감탄</button>
-              <button type="button" class="geo-square" data-mouth="zigzag" style="width:74px;height:74px;background:#117EAD;font-size:12.5px;font-weight:900;z-index:2;">지그재그</button>
-              <button type="button" class="geo-disc" data-mouth="blush" style="width:74px;height:74px;background:#117EAD;font-size:12.5px;font-weight:900;z-index:1;">볼터치</button>
+            <div class="sculpt-subrow" style="margin-top:10px;">
+              <span class="sculpt-sublabel">👄 입 · 볼 스타일</span>
+              <div class="sculpt-btn-cluster" id="mouthSelector" style="gap:10px;">
+                <button type="button" class="geo-disc active-node" data-mouth="smile" style="width:58px;height:58px;background:#117EAD;border:2.5px solid #322942;font-size:12px;font-weight:900;">미소</button>
+                <button type="button" class="geo-disc" data-mouth="surprised" style="width:58px;height:58px;background:#117EAD;border:2.5px solid #322942;font-size:12px;font-weight:900;">감탄</button>
+                <button type="button" class="geo-square" data-mouth="zigzag" style="width:64px;height:58px;border-radius:11px;background:#117EAD;border:2.5px solid #322942;font-size:11.5px;font-weight:900;">지그재그</button>
+                <button type="button" class="geo-disc" data-mouth="blush" style="width:60px;height:60px;background:#117EAD;border:2.5px solid #322942;font-size:12px;font-weight:900;">볼터치</button>
+              </div>
             </div>
-            <div class="geo-slider-wrap" data-slider="eyeSpacing" data-min="0.6" data-max="1.7" data-step="0.05" data-val="1.0">
+          </div>
+
+          <div class="sculpt-control-cluster" style="gap:10px;">
+            <div class="geo-slider-wrap" data-slider="eyeSpacing" data-min="0.6" data-max="1.7" data-step="0.05" data-val="1.0" style="--slider-accent:#8F1346;">
               <div class="geo-slider-head"><span>눈 간격</span><b id="valEyeSpacing">100%</b></div>
-              <div class="geo-slider-track"><div class="geo-slider-discs"></div><div class="geo-slider-knob"></div></div>
+              <div class="geo-slider-track"><div class="geo-slider-rail"><div class="geo-slider-fill"></div><div class="geo-slider-discs"></div></div><div class="geo-slider-knob"></div></div>
+              <div class="geo-slider-scale"><span>60% 좁게</span><span>100%</span><span>170% 넓게</span></div>
             </div>
-            <div class="geo-slider-wrap" data-slider="faceScale" data-min="0.65" data-max="1.65" data-step="0.05" data-val="1.0">
+            <div class="geo-slider-wrap" data-slider="faceScale" data-min="0.65" data-max="1.65" data-step="0.05" data-val="1.0" style="--slider-accent:#1FAB95;">
               <div class="geo-slider-head"><span>표정 크기</span><b id="valFaceScale">100%</b></div>
-              <div class="geo-slider-track"><div class="geo-slider-discs"></div><div class="geo-slider-knob" style="background:#1FAB95;"></div></div>
+              <div class="geo-slider-track"><div class="geo-slider-rail"><div class="geo-slider-fill"></div><div class="geo-slider-discs"></div></div><div class="geo-slider-knob"></div></div>
+              <div class="geo-slider-scale"><span>65% 작게</span><span>100%</span><span>165% 크게</span></div>
             </div>
           </div>
         </div>
@@ -4360,28 +5288,154 @@
       </nav>
     </section>
 
-    <!-- ─── 뷰 2: 거대한 입체 책(Giant Spatial Book) 3D 가상 미술관 (7규칙 조형 UI) ─── -->
-    <section class="view-view museum-3d-view" id="view3DMuseum">
-      <!-- 배경 기하학 궤도 조형 레이어 -->
-      <div class="museum-sculpt-bg" aria-hidden="true">
-        <div class="museum-orbit-node" style="right:42px;top:24px;">
-          <div class="geo-disc" style="width:74px;height:74px;background:#E7BEAC;cursor:default;"></div>
-          <div class="geo-disc" style="width:44px;height:44px;background:#1FAB95;margin-left:-18px;margin-top:26px;cursor:default;"></div>
+    <!-- ─── 뷰 2: 거대한 입체 책(Giant Spatial Book) 인터랙티브 아트북 3D 미술관 ─── -->
+    <section class="view-view museum-3d-view mode-intro" id="view3DMuseum">
+      <!-- 1. 진입 연출: 닫힌 도록 등장 -> 휘리릭 펼쳐짐 -->
+      <div class="artbook-cover-overlay" id="artbookCoverOverlay" onclick="if(typeof threeEngine !== 'undefined') threeEngine.skipArtbookCover()" title="클릭하면 바로 펼쳐집니다">
+        <div class="artbook-closed-book">
+          <div class="artbook-back-board"></div>
+          <div class="artbook-flutter-sheet s3"></div>
+          <div class="artbook-flutter-sheet s2"></div>
+          <div class="artbook-flutter-sheet s1"></div>
+          <div class="artbook-front-cover">
+            <div class="artbook-cover-plaque">
+              <div style="font-family:ui-monospace,monospace;font-size:11px;font-weight:900;color:#8F1346;letter-spacing:0.08em;">ARCHIVAL MONOGRAPH // NO. 01</div>
+              <div style="font-size:26px;font-weight:900;line-height:1.2;margin-top:4px;">MONGMONG<br>3D ARTBOOK</div>
+              <div style="font-size:12.5px;font-weight:800;color:#5B4F6B;margin-top:6px;">입체화 시스템 7규칙 &amp; 전시 작품 도록</div>
+            </div>
+            <div class="artbook-cover-emblem" aria-hidden="true">
+              <div style="width:92px;height:92px;border-radius:50%;background:#8F1346;border:3px solid #FFFDF9;box-shadow:-6px 7px 0 rgba(20,14,30,0.65);"></div>
+              <div style="width:68px;height:68px;border-radius:50%;background:#117EAD;border:3px solid #FFFDF9;margin-left:-24px;margin-top:26px;box-shadow:-5px 6px 0 rgba(20,14,30,0.65);"></div>
+              <div style="width:46px;height:46px;border-radius:50%;background:#E7BEAC;border:2.5px solid #322942;margin-left:-18px;margin-top:-32px;box-shadow:-4px 5px 0 rgba(20,14,30,0.65);"></div>
+            </div>
+            <div class="artbook-cover-footer">
+              <span>7-RULE SPATIAL SYSTEM</span>
+              <span>EDITION · 2026</span>
+            </div>
+          </div>
         </div>
-        <div class="museum-orbit-node" style="left:28px;bottom:84px;">
-          <div class="geo-square" style="width:58px;height:58px;background:#117EAD;cursor:default;"></div>
-          <div class="geo-disc" style="width:36px;height:36px;background:#8F1346;margin-left:-14px;margin-top:22px;cursor:default;"></div>
-        </div>
-        <div class="museum-orbit-node" style="right:36px;bottom:92px;">
-          <div class="geo-disc" style="width:62px;height:62px;background:#8F1346;cursor:default;"></div>
-          <div class="geo-disc" style="width:34px;height:34px;background:#322942;margin-left:-14px;cursor:default;"></div>
-        </div>
+      </div>
+
+      <!-- Intro Spread 전용 좌상단 빠른 복귀 pill -->
+      <div class="artbook-intro-corner-nav">
+        <button type="button" class="artbook-corner-pill" onclick="switchView('studio')">← 아틀리에로</button>
+      </div>
+
+      <!-- 2. 펼친 도록 양면 스프레드 (왼쪽 소개페이지 + 힌지 입체 박스 카드 + 책갈피 / 오른쪽 3D 작품 원근 연결) -->
+      <div class="artbook-spread-stage" id="artbookSpreadStage">
+        <div class="artbook-spine-bridge" aria-hidden="true"></div>
+        <div class="artbook-right-folio-tag">EXHIBITION FOLIO · 한 장에 한 작품 · 마우스 휠로 넘기기</div>
+
+        <aside class="artbook-left-page" id="artbookLeftPage" aria-label="몽몽 아트북 소개 페이지">
+          <div class="artbook-preface-block">
+            <span class="artbook-folio-badge">FOLIO 00 // EXHIBITION PREFACE</span>
+            <h2 class="artbook-preface-title">나만의 <span>몽몽이</span>를 키워<br>전시하는 3D 아트북</h2>
+            <p class="artbook-preface-desc">
+              이 사이트는 나의 <b>입체화 시스템</b>을 바탕으로 사용자가 직접 평면 도형 캐릭터를 조형하고,
+              <b>몽몽 월드</b>에서 대화·스타일링·배틀을 통해 교감하며 성장시킨 예술 작품을
+              <b>전시회에 출품해 교수님들의 심사</b>를 받아보는 인터랙티브 아트북 전시 공간입니다.
+            </p>
+            <div class="artbook-loop-pills">
+              <span class="artbook-loop-chip"><i>01</i> 아틀리에 조형</span>
+              <span class="artbook-loop-chip"><i>02</i> 몽몽 월드 육성</span>
+              <span class="artbook-loop-chip"><i>03</i> 도록 감상 · 시상식</span>
+            </div>
+          </div>
+
+          <!-- 왼쪽 페이지 아래: 접힌 3D 박스 팝업 카드 -->
+          <div class="artbook-card-dock">
+            <button type="button" class="artbook-folded-card-trigger" id="btnOpenSystemCard" onclick="if(typeof threeEngine !== 'undefined') threeEngine.toggleSystemPopup(true)">
+              <div>
+                <div class="artbook-folded-title">입체화 시스템이 궁금한가요?</div>
+                <div class="artbook-folded-sub">클릭하면 상자가 열리며 입체 몽몽이가 솟아나요 ↗</div>
+              </div>
+              <div class="artbook-folded-mini-icon" aria-hidden="true">📦</div>
+            </button>
+          </div>
+
+          <!-- 펼쳐진 3D 힌지 팝업 박스 카드 (상단 뚜껑 개방 + 중앙 L-폴드 팝업 몽몽이 + 하단 트레이 7규칙) -->
+          <div class="artbook-system-popup" id="artbookSystemPopup" aria-hidden="true">
+            <div class="popup-box-shell">
+              <div class="popup-box-lid">
+                <div class="artbook-popup-head">
+                  <div class="artbook-popup-title">✨ 몽몽 입체화 시스템 · 7대 생성 원리</div>
+                  <button type="button" class="artbook-popup-close" onclick="if(typeof threeEngine !== 'undefined') threeEngine.toggleSystemPopup(false)">카드 접기 ✕</button>
+                </div>
+              </div>
+
+              <div class="popup-box-diorama" aria-hidden="true">
+                <div class="diorama-floor-disc">
+                  <div class="diorama-floor-cutout"></div>
+                </div>
+                <div class="diorama-pop-riser">
+                  <svg class="diorama-mong-badge" width="102" height="72" viewBox="0 0 102 72">
+                    <circle cx="54" cy="40" r="24" fill="rgba(50,41,66,0.78)"/>
+                    <circle cx="24" cy="44" r="14" fill="#117EAD" stroke="#322942" stroke-width="2.5"/>
+                    <circle cx="78" cy="42" r="15" fill="#E7BEAC" stroke="#322942" stroke-width="2.5"/>
+                    <circle cx="50" cy="34" r="24" fill="#8F1346" stroke="#322942" stroke-width="2.5"/>
+                    <circle cx="38" cy="24" r="4" fill="#FFFFFF"/>
+                    <circle cx="64" cy="24" r="6" fill="#1FAB95" stroke="#322942" stroke-width="2"/>
+                    <circle cx="42" cy="34" r="3" fill="#FFFDF9"/>
+                    <circle cx="58" cy="34" r="3" fill="#FFFDF9"/>
+                    <path d="M43 42 Q50 47 57 42" fill="none" stroke="#FFFDF9" stroke-width="2.6" stroke-linecap="round"/>
+                  </svg>
+                  <div class="diorama-riser-pillars"></div>
+                </div>
+              </div>
+
+              <div class="popup-box-tray">
+                <div class="artbook-rules-scroll">
+                  <div class="artbook-rule-item">
+                    <h4>1. 기본 형태 선정</h4>
+                    <p>표현하고 싶은 전체적인 형상에 어울리는 기본 평면 물체(단위 요소)를 하나 고른다. (형태가 단순할수록 조합하고 조절하기 편하다.) 그리고 원하는 빛의 방향을 정한다.</p>
+                  </div>
+                  <div class="artbook-rule-item">
+                    <h4>2. 요소 배치 및 겹침 구성</h4>
+                    <p>선택한 물체들을 서로 겹치게 배치한다. (최소 물체의 40% 이상, 최대 85%.) 크기는 원한다면 물체의 30%~115% 사이에서 조정한다.</p>
+                  </div>
+                  <div class="artbook-rule-item">
+                    <h4>3. 그림자 효과 적용</h4>
+                    <p>앞쪽에 있는 물체의 그림자 형태를 뒷물체에 불투명도 80%로 적용해서 전후 관계와 깊이감을 살려준다.</p>
+                  </div>
+                  <div class="artbook-rule-item">
+                    <h4>4. 하이라이트(가장 밝은 부분) 표현</h4>
+                    <p>빛을 가장 강하게 받는 부분에는 물체의 3%~15% 크기의 하얀색 물체를 배치해서 시각적인 밝기와 반짝임을 준다.</p>
+                  </div>
+                  <div class="artbook-rule-item">
+                    <h4>5. 반복을 통한 길이감 및 원근감 극대화</h4>
+                    <p>위 과정을 최소 10번 이상 반복해서 전체적인 덩어리의 흐름과 깊은 길이감을 완성한다.</p>
+                  </div>
+                  <div class="artbook-rule-item">
+                    <h4>6. 캐릭터화</h4>
+                    <p>캐릭터의 머리를 한 개로 설정하고 긴 꼬리와 4개의 팔을 설정한다. 자신감이 가득찬 캐릭터라면 물체를 상부에 120% 더 많이 분포시키고, 힘이 다 빠진 캐릭터라면 하부에 120% 더 많이 분포시킨다.</p>
+                  </div>
+                  <div class="artbook-rule-item">
+                    <h4>7. 명암 대비 및 양감 부여</h4>
+                    <p>설정한 빛과 가장 거리가 먼 부분은 어두운 색상으로 칠한 물체들을 10번 반복해서 배치해 자연스러운 명암과 입체적인 덩어리감(양감)이 느껴지게 한다. 이때 물체의 크기는 12%로 설정한다.</p>
+                  </div>
+                  <div class="artbook-rule-invariant">
+                    모든 과정에서 1번에서 선택한 물체를 바꾸거나 변형시키지 않는다. 평면도형의 각도는 수정하지 않는다. (항상 시청자를 정면으로 바라보는 형태)
+                  </div>
+                </div>
+                <div class="popup-box-check-rim" aria-hidden="true"></div>
+              </div>
+            </div>
+          </div>
+
+          <!-- 왼쪽 페이지 오른쪽 아래 경계: 책갈피 스타일 '작품 보기' 버튼 -->
+          <button type="button" class="artbook-bookmark-btn" id="btnBookmarkViewArt" onclick="if(typeof threeEngine !== 'undefined') threeEngine.enterGalleryMode()">
+            작품 보기 ›
+          </button>
+        </aside>
       </div>
 
       <div class="hud-3d-controls">
         <div class="hud-button-row">
-          <button class="geo-disc hud-sculpt-btn" id="btnBackToStudioFrom3D" onclick="switchView('studio')" style="width:84px;height:84px;background:#FFFDF9;color:#322942;font-size:13px;z-index:6;">
+          <button class="geo-disc hud-sculpt-btn" id="btnBackToStudioFrom3D" onclick="switchView('studio')" style="width:84px;height:84px;background:#FFFDF9;color:#322942;font-size:13px;z-index:8;">
             ←<br>아틀리에
+          </button>
+          <button class="geo-disc hud-sculpt-btn" id="btnBackToArtbookIntro" onclick="if(typeof threeEngine !== 'undefined') threeEngine.returnToArtbookIntro()" style="width:84px;height:84px;background:#E7BEAC;color:#322942;font-size:12.5px;z-index:7;">
+            📖<br>책소개로
           </button>
           <button class="geo-disc hud-sculpt-btn btn-popout" id="btnPopout3D" onclick="if(typeof threeEngine !== 'undefined') threeEngine.togglePopout()" style="width:94px;height:94px;background:#8F1346;color:#FFFFFF;font-size:14px;z-index:7;">
             ✨<br>깨우기
@@ -4440,7 +5494,7 @@
 
       <div class="hud-instruction">
         <span class="key-pill">좌우 드래그</span> 책장 넘기기 ·
-        <span class="key-pill">휠 스크롤</span> 깊은 페이지 ·
+        <span class="key-pill">휠 스크롤</span> 한 장씩 넘김 ·
         <span class="key-pill">1차 클릭</span> 입체화 ·
         <span class="key-pill">2차 클릭</span> 놀이터
       </div>
@@ -7646,35 +8700,40 @@
       },
 
       initGeoSliders: function() {
+        const applySliderMap = {};
         document.querySelectorAll('.geo-slider-wrap').forEach(wrap => {
           const track = wrap.querySelector('.geo-slider-track');
+          const fill = wrap.querySelector('.geo-slider-fill');
           const discsBox = wrap.querySelector('.geo-slider-discs');
           const knob = wrap.querySelector('.geo-slider-knob');
           if (!track || !discsBox || !knob) return;
 
           discsBox.innerHTML = '';
-          const discCount = 8;
-          for (let i = 0; i < discCount; i++) {
-            const d = document.createElement('i');
-            const sz = 10 + i * 2;
-            d.style.width = sz + 'px';
-            d.style.height = sz + 'px';
-            discsBox.appendChild(d);
-          }
-
           const min = parseFloat(wrap.dataset.min);
           const max = parseFloat(wrap.dataset.max);
           const step = parseFloat(wrap.dataset.step);
           const name = wrap.dataset.slider;
+          const totalTicks = 9;
+          for (let i = 0; i < totalTicks; i++) {
+            const d = document.createElement('i');
+            if (i === 0 || i === totalTicks - 1 || i === Math.floor(totalTicks / 2)) {
+              d.style.height = '10px';
+            }
+            discsBox.appendChild(d);
+          }
 
           const applyVal = (rawVal, triggerRebuild = true) => {
             const stepped = Math.round((Math.max(min, Math.min(max, rawVal)) - min) / step) * step + min;
             const val = parseFloat(stepped.toFixed(2));
             wrap.dataset.val = String(val);
-            const pct = (val - min) / (max - min);
-            knob.style.left = (8 + pct * 84) + '%';
+            const pct = Math.max(0, Math.min(1, (val - min) / (max - min)));
+            const knobLeft = `calc(14px + ${pct.toFixed(4)} * (100% - 28px))`;
+            knob.style.left = knobLeft;
+            if (fill) {
+              fill.style.width = pct <= 0.001 ? '0%' : (pct >= 0.999 ? '100%' : knobLeft);
+            }
             discsBox.querySelectorAll('i').forEach((d, idx) => {
-              d.classList.toggle('filled', idx / (discCount - 1) <= pct);
+              d.classList.toggle('filled', idx / (totalTicks - 1) <= pct + 0.001);
             });
 
             if (name === 'unitScale') {
@@ -7702,23 +8761,39 @@
             if (triggerRebuild && creatorEngine.isInitialized) creatorEngine.rebuildCharacter();
           };
 
+          applySliderMap[name] = applyVal;
           applyVal(parseFloat(wrap.dataset.val), false);
 
           const updateFromPointer = (clientX) => {
             const rect = track.getBoundingClientRect();
-            const frac = Math.max(0, Math.min(1, (clientX - rect.left) / rect.width));
+            const usable = Math.max(1, rect.width - 28);
+            const frac = Math.max(0, Math.min(1, (clientX - (rect.left + 14)) / usable));
             applyVal(min + frac * (max - min), true);
           };
 
           let dragging = false;
           track.addEventListener('pointerdown', (e) => {
             dragging = true;
+            track.classList.add('is-dragging');
             track.setPointerCapture(e.pointerId);
             updateFromPointer(e.clientX);
           });
           track.addEventListener('pointermove', (e) => { if (dragging) updateFromPointer(e.clientX); });
-          track.addEventListener('pointerup', () => { dragging = false; });
+          const endDrag = () => {
+            dragging = false;
+            track.classList.remove('is-dragging');
+          };
+          track.addEventListener('pointerup', endDrag);
+          track.addEventListener('pointercancel', endDrag);
         });
+
+        this.syncSlidersFromState = () => {
+          if (applySliderMap.unitScale) applySliderMap.unitScale(STATE.baseSizeMultiplier || 1.0, false);
+          if (applySliderMap.sizeVariance) applySliderMap.sizeVariance(STATE.sizeVariance || 0.85, false);
+          if (applySliderMap.density) applySliderMap.density(STATE.densityMultiplier || 1.0, false);
+          if (applySliderMap.eyeSpacing) applySliderMap.eyeSpacing((STATE.faceTransform && STATE.faceTransform.eyeSpacing) || 1.0, false);
+          if (applySliderMap.faceScale) applySliderMap.faceScale((STATE.faceTransform && STATE.faceTransform.scale) || 1.0, false);
+        };
       },
 
       initLightDial: function() {
@@ -7825,11 +8900,6 @@
       if (sig === lastSavedSignature && lastSavedIndex >= 0 && lastSavedIndex < existing.length) {
         if (shouldSwitchTo3D) {
           switchView('3d');
-          setTimeout(() => {
-            if (threeEngine.artworks && threeEngine.artworks[lastSavedIndex]) {
-              threeEngine.focusArtwork(lastSavedIndex, false);
-            }
-          }, 200);
         } else {
           showToast('💾 이미 동일한 상태로 미술관에 저장되어 있습니다.');
         }
@@ -7881,18 +8951,10 @@
 
       if (threeEngine.isInitialized) {
         threeEngine.rebuildGallery();
-        threeEngine.focusArtwork(newIndex, false);
       }
 
       if (shouldSwitchTo3D) {
         switchView('3d');
-        if (shouldPopout) {
-          setTimeout(() => {
-            if (threeEngine.artworks && threeEngine.artworks[newIndex]) {
-              threeEngine.focusArtwork(newIndex, false);
-            }
-          }, 250);
-        }
       }
 
       showToast(`🏛️ '${newArt.title}' 캐릭터가 3D 미술관 [${newIndex + 1}번 페이지]에 전시되었습니다!`);
@@ -7952,6 +9014,7 @@
       if (inputNotes) inputNotes.value = STATE.notes;
 
       studioUI.updateLightVars();
+      if (studioUI.syncSlidersFromState) studioUI.syncSlidersFromState();
       if (creatorEngine.isInitialized) creatorEngine.rebuildCharacter();
       switchView('studio');
       showToast(`🎨 '${art.title}' 캐릭터를 몽몽 아틀리에로 불러왔습니다.`);
@@ -8012,7 +9075,15 @@
       stackSpread: 0.0,
       targetSpread: 0.0,
 
-      // 거대한 책 네비게이션 상태
+      // 거대한 책 네비게이션 상태 & 인터랙티브 아트북 모드 ('intro' | 'gallery')
+      BOOK_PAGE_W: 3.90,
+      BOOK_PAGE_H: 4.45,
+      BOOK_SPINE_X: -2.35,
+      BOOK_MID_Y: 1.65,
+      bookViewMode: 'intro',
+      lastWheelFlipAt: 0,
+      _artbookOpenTimer: null,
+      _artbookFadeTimer: null,
       bookProgress: 0.0,
       targetProgress: 0.0,
       hoverTurn: 0.0,
@@ -8048,8 +9119,8 @@
         const h = container.clientHeight || (window.innerHeight - 80);
 
         this.scene = new THREE.Scene();
-        this.scene.background = new THREE.Color(0xE2DCD3);
-        this.scene.fog = new THREE.FogExp2(0xE2DCD3, 0.032);
+        this.scene.background = new THREE.Color(0xE6E0D7);
+        this.scene.fog = null;
 
         this.camera = new THREE.PerspectiveCamera(44, w / h, 0.1, 120);
         this.camera.position.copy(this.targetCameraPos);
@@ -8105,33 +9176,27 @@
       },
 
       buildGalleryRoom: function() {
-        // 3D 공간 인공 조명 제거 — 자연스러운 스튜디오 무광(Flat Studio) 톤 유지
-        // 차분한 스튜디오 바닥 & 책 등뼈 구조
-        this.floorMesh = new THREE.Mesh(
-          new THREE.PlaneGeometry(60, 80),
-          new THREE.MeshBasicMaterial({ color: 0xD5CFC6 })
-        );
-        this.floorMesh.rotation.x = -Math.PI / 2;
-        this.floorMesh.position.set(0, -0.55, -18);
-        this.scene.add(this.floorMesh);
+        // 3D 미술관 배경 요소(바닥 경계/부유 도형 등) 없이 깔끔한 단일 배경 유지
+        this.floorMesh = null;
 
-        // 왼쪽 책 등뼈(Architectural Book Spine) 구조물
+        // 왼쪽 책 등뼈(Architectural Book Spine) 구조물 (서가펼침 시에만 노출)
         this.spineGroup = new THREE.Group();
         const spinePillar = new THREE.Mesh(
-          new THREE.BoxGeometry(0.32, 4.1, 44),
+          new THREE.BoxGeometry(0.22, 3.55, 28),
           new THREE.MeshBasicMaterial({ color: 0x322942 })
         );
-        spinePillar.position.set(-2.48, 1.65, -16);
+        spinePillar.position.set(-2.45, 1.65, -14.25);
         this.spineGroup.add(spinePillar);
 
         // 등뼈를 따라 깊게 반복되는 바인딩 링 (원근감 강화)
         const ringMat = new THREE.MeshBasicMaterial({ color: 0xE7BEAC });
-        for (let z = 0.5; z > -36; z -= 1.8) {
-          const ring = new THREE.Mesh(new THREE.TorusGeometry(0.24, 0.032, 10, 24), ringMat);
-          ring.position.set(-2.35, 0.2 + ((Math.abs(z) % 3.6) < 1.8 ? 0.55 : 2.35), z);
+        for (let z = -0.6; z > -28; z -= 1.8) {
+          const ring = new THREE.Mesh(new THREE.TorusGeometry(0.16, 0.026, 10, 24), ringMat);
+          ring.position.set(-2.36, 0.25 + ((Math.abs(z) % 3.6) < 1.8 ? 0.55 : 2.35), z);
           ring.rotation.y = Math.PI / 2;
           this.spineGroup.add(ring);
         }
+        this.spineGroup.visible = false;
         this.scene.add(this.spineGroup);
 
         this.galleryGroup = new THREE.Group();
@@ -8192,15 +9257,252 @@
           }
         });
 
-        container.addEventListener('wheel', (e) => {
+        const museumView = document.getElementById('view3DMuseum') || container;
+        museumView.addEventListener('wheel', (e) => {
+          const viewEl = document.getElementById('view3DMuseum');
+          if (!viewEl || !viewEl.classList.contains('active')) return;
+          const worldEl = document.getElementById('viewMongmongWorld');
+          if (worldEl && worldEl.classList.contains('active')) return;
+
+          // 펼쳐진 입체 카드 내부 설명 스크롤은 그대로 허용
+          const popupEl = document.getElementById('artbookSystemPopup');
+          if (popupEl && popupEl.classList.contains('is-open') && e.target.closest && e.target.closest('#artbookSystemPopup')) {
+            return;
+          }
+
           e.preventDefault();
-          const maxP = Math.max(0, this.artworks.length - 1);
-          const step = Math.sign(e.deltaY) * Math.min(0.9, Math.max(0.45, Math.abs(e.deltaY) * 0.0032));
-          this.targetProgress = THREE.MathUtils.clamp(this.targetProgress + step, 0, maxP);
-          this.syncFocusFromProgress();
+
+          const coverEl = document.getElementById('artbookCoverOverlay');
+          if (coverEl && coverEl.classList.contains('is-visible') && !coverEl.classList.contains('is-fading')) {
+            this.skipArtbookCover();
+            return;
+          }
+
+          if (Math.abs(e.deltaY) < 4) return;
+          const now = performance.now();
+          if (now - (this.lastWheelFlipAt || 0) < 260) return;
+          this.lastWheelFlipAt = now;
+
+          if (this.bookViewMode === 'intro') {
+            if (e.deltaY > 0) {
+              this.enterGalleryMode(this.focusIndex || 0);
+            }
+            return;
+          }
+
+          if (!this.isStackMode) {
+            this.focusArtwork(this.focusIndex || 0, true);
+            return;
+          }
+
+          const count = this.artworks ? this.artworks.length : 0;
+          if (e.deltaY > 0) {
+            if (this.focusIndex < count - 1) {
+              this.focusArtwork(this.focusIndex + 1, true);
+            }
+          } else {
+            if (this.focusIndex > 0) {
+              this.focusArtwork(this.focusIndex - 1, true);
+            } else {
+              this.returnToArtbookIntro();
+            }
+          }
           const hint = document.getElementById('hudStackHint');
           if (hint) hint.classList.add('fade-out');
         }, { passive: false });
+      },
+
+      getSpreadCam: function(mode) {
+        const aspect = (this.camera && this.camera.aspect) ? this.camera.aspect : 1.6;
+        const tanHalf = Math.tan((22 * Math.PI) / 180);
+        const pageW = this.BOOK_PAGE_W || 3.90;
+        const pageH = this.BOOK_PAGE_H || 4.45;
+        const spineX = this.BOOK_SPINE_X || -2.35;
+        const midY = this.BOOK_MID_Y || 1.65;
+        if (mode === 'intro') {
+          const zByH = pageH / (2 * 0.85 * tanHalf);
+          const zByW = pageW / (2 * 0.455 * tanHalf * Math.max(0.85, aspect));
+          const z = Math.max(zByH, zByW);
+          return { x: spineX, y: midY, z, tx: spineX, ty: midY, tz: 0 };
+        }
+        const zGalH = pageH / (2 * 0.72 * tanHalf);
+        const zGalW = pageW / (2 * 0.78 * tanHalf * Math.max(0.85, aspect));
+        const zGal = Math.max(zGalH, zGalW);
+        const centerX = spineX + pageW * 0.5;
+        const centerY = midY - 0.16;
+        return { x: centerX, y: centerY, z: zGal, tx: centerX, ty: centerY, tz: 0 };
+      },
+
+      syncArtbookSpreadLayout: function() {
+        const viewEl = document.getElementById('view3DMuseum');
+        if (!viewEl) return;
+        const container = document.getElementById('threeCanvasContainer');
+        const w = (container && container.clientWidth) ? container.clientWidth : (window.innerWidth || 1440);
+        const h = (container && container.clientHeight) ? container.clientHeight : (window.innerHeight - 60);
+        const aspect = w / Math.max(1, h);
+        if (this.camera && Math.abs(this.camera.aspect - aspect) > 0.001) {
+          this.camera.aspect = aspect;
+          this.camera.updateProjectionMatrix();
+        }
+        const tanHalf = Math.tan((22 * Math.PI) / 180);
+        const pageW = this.BOOK_PAGE_W || 3.90;
+        const pageH = this.BOOK_PAGE_H || 4.45;
+        const c = this.getSpreadCam('intro');
+        const visH = 2 * c.z * tanHalf;
+        const visW = visH * aspect;
+        const heightPct = (pageH / visH) * 100;
+        const widthPct = (pageW / visW) * 100;
+        const topPct = 50 - heightPct * 0.5;
+        viewEl.style.setProperty('--book-top', topPct.toFixed(3) + '%');
+        viewEl.style.setProperty('--book-h', heightPct.toFixed(3) + '%');
+        viewEl.style.setProperty('--book-w', widthPct.toFixed(3) + '%');
+      },
+
+      startArtbookEntry: function() {
+        clearTimeout(this._artbookOpenTimer);
+        clearTimeout(this._artbookFadeTimer);
+
+        // 3D 전시장 진입 시 항상 맨 처음 페이지(사이트 소개 + P.1)가 펼쳐지도록 초기화
+        this.bookViewMode = 'intro';
+        this.focusIndex = 0;
+        this.targetProgress = 0.0;
+        this.bookProgress = 0.0;
+        this.targetSpread = 0.0;
+        this.stackSpread = 0.0;
+        this.isStackMode = true;
+        this.syncArtbookSpreadLayout();
+
+        const dockCards = document.getElementById('dockArtCards');
+        document.querySelectorAll('.dock-card').forEach((card, idx) => {
+          card.classList.toggle('active', idx === 0);
+        });
+        if (dockCards) dockCards.scrollTo({ left: 0 });
+        if (this.artworks && this.artworks[0]) {
+          this.artworks.forEach(a => { a.isPoppedOut = false; });
+          STATE.current3DAction = this.artworks[0].data.action || 'flying';
+          updateActionHUDButtons(STATE.current3DAction);
+          this.updatePopoutButtonUI(false);
+        }
+
+        const c = this.getSpreadCam('intro');
+        if (this.targetCameraPos && this.targetControlsTarget) {
+          this.targetCameraPos.set(c.x, c.y, c.z);
+          this.targetControlsTarget.set(c.tx, c.ty, c.tz);
+          this.cameraAnimating = false;
+          if (this.camera && this.controls) {
+            this.camera.position.set(c.x, c.y, c.z);
+            this.controls.target.set(c.tx, c.ty, c.tz);
+            this.controls.update();
+          }
+        }
+
+        const viewEl = document.getElementById('view3DMuseum');
+        if (viewEl) {
+          viewEl.classList.add('mode-intro');
+          viewEl.classList.remove('mode-gallery');
+          viewEl.scrollLeft = 0;
+          viewEl.scrollTop = 0;
+        }
+        const leftPage = document.getElementById('artbookLeftPage');
+        if (leftPage) leftPage.classList.remove('is-flipped-away');
+        this.toggleSystemPopup(false, true);
+
+        const cover = document.getElementById('artbookCoverOverlay');
+        if (!cover) return;
+        cover.classList.remove('is-opening', 'is-fading');
+        cover.classList.add('is-visible');
+        void cover.offsetWidth;
+
+        this._artbookOpenTimer = setTimeout(() => {
+          cover.classList.add('is-opening');
+          if (window.MongmongAudio) window.MongmongAudio.playSfx('pageFlip');
+          this._artbookFadeTimer = setTimeout(() => {
+            cover.classList.add('is-fading');
+            setTimeout(() => {
+              cover.classList.remove('is-visible', 'is-opening', 'is-fading');
+            }, 460);
+          }, 780);
+        }, 540);
+      },
+
+      skipArtbookCover: function() {
+        const cover = document.getElementById('artbookCoverOverlay');
+        if (!cover || !cover.classList.contains('is-visible')) return;
+        clearTimeout(this._artbookOpenTimer);
+        clearTimeout(this._artbookFadeTimer);
+        if (!cover.classList.contains('is-opening')) {
+          cover.classList.add('is-opening');
+          if (window.MongmongAudio) window.MongmongAudio.playSfx('pageFlip');
+        }
+        this._artbookFadeTimer = setTimeout(() => {
+          cover.classList.add('is-fading');
+          setTimeout(() => {
+            cover.classList.remove('is-visible', 'is-opening', 'is-fading');
+          }, 420);
+        }, 480);
+      },
+
+      toggleSystemPopup: function(forceOpen, silent = false) {
+        const popup = document.getElementById('artbookSystemPopup');
+        if (!popup) return;
+        const willOpen = (typeof forceOpen === 'boolean') ? forceOpen : !popup.classList.contains('is-open');
+        popup.classList.toggle('is-open', willOpen);
+        popup.setAttribute('aria-hidden', willOpen ? 'false' : 'true');
+        if (!silent && window.MongmongAudio) {
+          window.MongmongAudio.playSfx(willOpen ? 'popout' : 'click');
+        }
+      },
+
+      enterGalleryMode: function(targetIdx) {
+        this.bookViewMode = 'gallery';
+        this.toggleSystemPopup(false, true);
+
+        const viewEl = document.getElementById('view3DMuseum');
+        if (viewEl) {
+          viewEl.classList.remove('mode-intro');
+          viewEl.classList.add('mode-gallery');
+          viewEl.scrollLeft = 0;
+          viewEl.scrollTop = 0;
+        }
+        const leftPage = document.getElementById('artbookLeftPage');
+        if (leftPage) leftPage.classList.add('is-flipped-away');
+        if (window.MongmongAudio) window.MongmongAudio.playSfx('pageFlip');
+
+        const idx = (typeof targetIdx === 'number') ? targetIdx : (this.focusIndex || 0);
+        if (this.artworks && this.artworks.length > 0) {
+          this.focusArtwork(Math.max(0, Math.min(idx, this.artworks.length - 1)), true, true);
+        } else {
+          this.targetSpread = 0.0;
+          this.isStackMode = true;
+          const c = this.getSpreadCam('gallery');
+          this.targetCameraPos.set(c.x, c.y, c.z);
+          this.targetControlsTarget.set(c.tx, c.ty, c.tz);
+          this.cameraAnimating = true;
+        }
+      },
+
+      returnToArtbookIntro: function() {
+        this.bookViewMode = 'intro';
+        this.targetSpread = 0.0;
+        this.isStackMode = true;
+
+        const viewEl = document.getElementById('view3DMuseum');
+        if (viewEl) {
+          viewEl.classList.add('mode-intro');
+          viewEl.classList.remove('mode-gallery');
+          viewEl.scrollLeft = 0;
+          viewEl.scrollTop = 0;
+        }
+        const leftPage = document.getElementById('artbookLeftPage');
+        if (leftPage) leftPage.classList.remove('is-flipped-away');
+        if (window.MongmongAudio) window.MongmongAudio.playSfx('pageFlip');
+
+        if (this.targetCameraPos && this.targetControlsTarget) {
+          const c = this.getSpreadCam('intro');
+          this.targetCameraPos.set(c.x, c.y, c.z);
+          this.targetControlsTarget.set(c.tx, c.ty, c.tz);
+          this.cameraAnimating = true;
+        }
       },
 
       syncFocusFromProgress: function() {
@@ -8214,10 +9516,14 @@
             STATE.current3DAction = art.data.action || 'flying';
             updateActionHUDButtons(STATE.current3DAction);
             this.updatePopoutButtonUI(art.isPoppedOut);
+            const dockCards = document.getElementById('dockArtCards');
             document.querySelectorAll('.dock-card').forEach((card, idx) => {
               const isAct = idx === nearest;
               card.classList.toggle('active', isAct);
-              if (isAct) card.scrollIntoView({ behavior: 'smooth', inline: 'center', block: 'nearest' });
+              if (isAct && dockCards) {
+                const targetScroll = card.offsetLeft - (dockCards.clientWidth - card.offsetWidth) * 0.5;
+                dockCards.scrollTo({ left: Math.max(0, targetScroll), behavior: 'smooth' });
+              }
             });
           }
         }
@@ -8456,19 +9762,32 @@
         const pageGroup = new THREE.Group();
         const accent = artData.accent || BOOK_PALETTE[index % BOOK_PALETTE.length];
 
-        // 1. 주 페이지 패널 (인공 조명 없는 자연스러운 종이/캔버스 톤)
+        // 1. 주 페이지 패널 (왼쪽 소개 페이지와 동일한 크림 종이 + #322942 외곽선)
         const baseGeo = new THREE.BoxGeometry(pageW, pageH, 0.036);
-        const baseMat = new THREE.MeshBasicMaterial({ color: 0xEAE4DB });
+        const baseMat = new THREE.MeshBasicMaterial({ color: 0xFAF6EF });
         const pageBaseMesh = new THREE.Mesh(baseGeo, baseMat);
         pageBaseMesh.position.set(pageW / 2, 0, -0.018);
         pageBaseMesh.userData.artIndex = index;
         pageGroup.add(pageBaseMesh);
 
+        // 왼쪽 도록 페이지 테두리와 맞물리는 외곽 책 표지 립(상·우·하)
+        const rimMat = new THREE.MeshBasicMaterial({ color: 0x322942 });
+        const rimThick = 0.042;
+        [
+          [pageW, rimThick, 0.042, pageW / 2, pageH / 2 - rimThick * 0.5, -0.016],
+          [pageW, rimThick, 0.042, pageW / 2, -pageH / 2 + rimThick * 0.5, -0.016],
+          [rimThick, pageH, 0.042, pageW - rimThick * 0.5, 0, -0.016]
+        ].forEach(([w, h, d, x, y, z]) => {
+          const rm = new THREE.Mesh(new THREE.BoxGeometry(w, h, d), rimMat);
+          rm.position.set(x, y, z);
+          pageGroup.add(rm);
+        });
+
         // 2. 액자 내부 캔버스 매트 (Flat Artwork Mount)
         const frameW = pageW * 0.78;
-        const frameH = pageH * 0.78;
-        const frameCX = pageW * 0.52;
-        const frameCY = 0.05;
+        const frameH = pageH * 0.65;
+        const frameCX = pageW * 0.51;
+        const frameCY = 0.16;
 
         const innerMatMesh = new THREE.Mesh(
           new THREE.PlaneGeometry(frameW - 0.16, frameH - 0.16),
@@ -8516,32 +9835,32 @@
           pageGroup.add(lipMesh);
         });
 
-        // 4. 페이지 좌측 바인딩 스트립 & 코너 디스크
+        // 4. 페이지 좌측 바인딩 접힘선 & 코너 디스크
         const spineStrip = new THREE.Mesh(
-          new THREE.BoxGeometry(0.18, pageH, 0.054),
+          new THREE.BoxGeometry(0.08, pageH, 0.044),
           new THREE.MeshBasicMaterial({ color: 0x322942 })
         );
-        spineStrip.position.set(0.09, 0, 0.008);
+        spineStrip.position.set(0.04, 0, -0.004);
         pageGroup.add(spineStrip);
 
         const topBar = new THREE.Mesh(
-          new THREE.BoxGeometry(pageW * 0.30, 0.11, 0.022),
+          new THREE.BoxGeometry(pageW * 0.28, 0.10, 0.022),
           new THREE.MeshBasicMaterial({ color: new THREE.Color(accent) })
         );
-        topBar.position.set(pageW - pageW * 0.18, pageH * 0.5 - 0.13, 0.016);
+        topBar.position.set(pageW - pageW * 0.18, pageH * 0.5 - 0.16, 0.016);
         pageGroup.add(topBar);
 
         const cornerDisc = new THREE.Mesh(
-          new THREE.CylinderGeometry(0.15, 0.15, 0.022, 28),
+          new THREE.CylinderGeometry(0.14, 0.14, 0.022, 28),
           new THREE.MeshBasicMaterial({ color: 0xE7BEAC })
         );
         cornerDisc.rotation.x = Math.PI / 2;
-        cornerDisc.position.set(0.42, pageH * 0.5 - 0.28, 0.016);
+        cornerDisc.position.set(0.38, pageH * 0.5 - 0.28, 0.016);
         pageGroup.add(cornerDisc);
 
         // 5. 페이지 명판 (우하단 작품 번호)
         const placardMesh = this.buildPlacardMesh(artData.title, artData.artist, index + 1);
-        placardMesh.position.set(pageW - 0.85, -pageH * 0.5 + 0.25, 0.028);
+        placardMesh.position.set(pageW - 0.80, -pageH * 0.5 + 0.36, 0.028);
         pageGroup.add(placardMesh);
 
         return { pageGroup, pageBaseMesh };
@@ -8873,14 +10192,14 @@
           return;
         }
 
-        const pageW = 4.7;
-        const pageH = 3.55;
-        const spineX = -2.35;
+        const pageW = this.BOOK_PAGE_W || 3.90;
+        const pageH = this.BOOK_PAGE_H || 4.45;
+        const spineX = this.BOOK_SPINE_X || -2.35;
 
         combinedList.forEach((artData, i) => {
           // 왼쪽 등뼈(spineX)를 회전축으로 하는 거대한 책 페이지 피벗
           const spinePivot = new THREE.Group();
-          spinePivot.position.set(spineX, 1.65, -i * 2.5);
+          spinePivot.position.set(spineX, this.BOOK_MID_Y || 1.65, -i * 2.5);
 
           const { pageGroup, pageBaseMesh } = this.buildBookPageStructure(artData, i, pageW, pageH);
           spinePivot.add(pageGroup);
@@ -8895,7 +10214,7 @@
           const shadowDir = { x: -lightDir.x, y: -lightDir.y };
 
           const sculptureGroup = new THREE.Group();
-          sculptureGroup.position.set(pageW * 0.52, -0.02, 0.026);
+          sculptureGroup.position.set(pageW * 0.51, 0.12, 0.03);
 
           const partsMap = {
             head: new THREE.Group(), torso: new THREE.Group(),
@@ -8989,7 +10308,7 @@
         if (this.focusIndex < 0) this.focusIndex = 0;
         this.targetProgress = this.focusIndex;
         this.bookProgress = this.focusIndex;
-        this.focusArtwork(this.focusIndex, false);
+        this.focusArtwork(this.focusIndex, false, true);
       },
 
       attachFaceTextureToGroup: function(headGroup, charData, layout, facingUnits) {
@@ -9103,8 +10422,9 @@
         });
       },
 
-      focusArtwork: function(index, animate = true) {
+      focusArtwork: function(index, animate = true, keepMode = false) {
         if (index === -1) {
+          if (this.bookViewMode === 'intro') this.enterGalleryMode(this.focusIndex || 0);
           this.targetSpread = 1.0;
           this.isStackMode = false;
           this.targetCameraPos.set(0.4, 2.7, 9.6);
@@ -9116,6 +10436,11 @@
         }
 
         if (index < 0 || index >= this.artworks.length) return;
+        if (!keepMode && this.bookViewMode === 'intro') {
+          this.enterGalleryMode(index);
+          return;
+        }
+
         const changedPage = this.focusIndex !== index;
         this.focusIndex = index;
         this.targetProgress = index;
@@ -9128,17 +10453,22 @@
         if (btnToggle) btnToggle.innerHTML = '📖<br>서가펼침';
 
         const art = this.artworks[index];
-        this.targetCameraPos.set(0.35, 1.75, 5.2);
-        this.targetControlsTarget.set(0.05, 1.6, -1.2);
+        const c = this.getSpreadCam(this.bookViewMode === 'intro' ? 'intro' : 'gallery');
+        this.targetCameraPos.set(c.x, c.y, c.z);
+        this.targetControlsTarget.set(c.tx, c.ty, c.tz);
         this.cameraAnimating = animate;
 
         STATE.current3DAction = art.data.action || 'flying';
         updateActionHUDButtons(STATE.current3DAction);
         this.updatePopoutButtonUI(art.isPoppedOut);
+        const dockCards = document.getElementById('dockArtCards');
         document.querySelectorAll('.dock-card').forEach((card, idx) => {
           const isAct = idx === index;
           card.classList.toggle('active', isAct);
-          if (isAct) card.scrollIntoView({ behavior: 'smooth', inline: 'center', block: 'nearest' });
+          if (isAct && dockCards) {
+            const targetScroll = card.offsetLeft - (dockCards.clientWidth - card.offsetWidth) * 0.5;
+            dockCards.scrollTo({ left: Math.max(0, targetScroll), behavior: 'smooth' });
+          }
         });
       },
 
@@ -9206,8 +10536,9 @@
       resetCamera: function() {
         this.targetSpread = 0.0;
         this.isStackMode = true;
-        this.targetCameraPos.set(0.35, 1.75, 5.2);
-        this.targetControlsTarget.set(0.05, 1.6, -1.2);
+        const c = this.getSpreadCam(this.bookViewMode === 'intro' ? 'intro' : 'gallery');
+        this.targetCameraPos.set(c.x, c.y, c.z);
+        this.targetControlsTarget.set(c.tx, c.ty, c.tz);
         this.cameraAnimating = true;
       },
 
@@ -9245,18 +10576,27 @@
 
         this.stackSpread = THREE.MathUtils.lerp(this.stackSpread, this.targetSpread, 0.055);
         this.bookProgress = THREE.MathUtils.lerp(this.bookProgress, this.targetProgress, 0.075);
+        if (this.spineGroup) this.spineGroup.visible = this.stackSpread > 0.15;
 
-        // 마우스를 오른쪽으로 움직이면 현재 페이지가 서서히 들려 다음 페이지가 드러남
-        const desiredHoverTurn = (!this.isDragging && this.stackSpread < 0.3 && this.mouseGuideX > 0.05)
+        // 마우스를 오른쪽으로 움직이면 현재 페이지가 서서히 들려 다음 페이지가 드러남 (인트로 양면 상태에선 책등 연결 고정)
+        const isIntroSpreadNow = (this.bookViewMode === 'intro' && this.stackSpread < 0.2);
+        const desiredHoverTurn = (!isIntroSpreadNow && !this.isDragging && this.stackSpread < 0.3 && this.mouseGuideX > 0.05)
           ? THREE.MathUtils.smoothstep(this.mouseGuideX, 0.05, 0.95) * 0.65
           : 0.0;
         this.hoverTurn = THREE.MathUtils.lerp(this.hoverTurn, desiredHoverTurn, 0.06);
 
         const count = this.artworks.length;
-        const pageW = 4.7;
+        const pageW = this.BOOK_PAGE_W || 3.90;
 
         this.artworks.forEach((art, i) => {
-          const rel = i - this.bookProgress; // 0 = 현재 페이지, >0 = 뒤쪽 깊은 페이지, <0 = 왼쪽으로 넘겨진 페이지
+          const rel = i - this.bookProgress; // 0 = 현재 페이지, >0 = 다음 페이지, <0 = 왼쪽으로 넘겨진 페이지
+
+          // 한 장에 몽몽이 하나씩 모드(stackSpread < 0.15)에서는 현재·전환 중인 페이지만 깔끔히 노출
+          if (this.stackSpread < 0.15 && Math.abs(rel) > 1.08) {
+            art.spinePivot.visible = false;
+            return;
+          }
+          art.spinePivot.visible = true;
 
           // 1. 책장 넘김 & 원근 배치 계산
           let bookX = -2.35;
@@ -9268,18 +10608,18 @@
           if (rel < 0) {
             // 이미 넘겨진 페이지: 왼쪽 책등뼈를 축으로 회전하며 펼쳐짐
             const turnFrac = THREE.MathUtils.clamp(-rel, 0, 1.35);
-            bookRotY = -turnFrac * (Math.PI * 0.68);
-            bookZ = 0.25 + rel * 0.45;
+            bookRotY = -turnFrac * (Math.PI * 0.72);
+            bookZ = 0.16 + rel * 0.35;
             bookX = -2.35;
-            bookScale = THREE.MathUtils.clamp(1.0 + rel * 0.12, 0.72, 1.0);
+            bookScale = THREE.MathUtils.clamp(1.0 + rel * 0.1, 0.76, 1.0);
           } else {
-            // 현재 및 뒤쪽 페이지: 앞 페이지는 크고 선명하며, 뒤쪽 페이지일수록 작아지고 겹치며 깊은 원근감 형성
+            // 현재 페이지 아래 다음 페이지를 정갈하게 겹쳐 두어 한 장에 한 작품씩 선명히 감상
             const isFront = rel < 0.85 ? (1.0 - rel / 0.85) : 0;
-            bookRotY = -this.hoverTurn * isFront - Math.min(rel, 3) * 0.045;
-            bookZ = -rel * 2.35;
-            bookX = -2.35 + Math.min(rel, 6) * 0.34;
-            bookY = 1.65 + Math.min(rel, 6) * 0.06;
-            bookScale = Math.max(0.46, 1.0 - rel * 0.055);
+            bookRotY = -this.hoverTurn * isFront - Math.min(rel, 1) * 0.02;
+            bookZ = -rel * 0.42 - (rel > 0.02 ? 0.08 : 0);
+            bookX = -2.35 + Math.min(rel, 2) * 0.07;
+            bookY = 1.65;
+            bookScale = Math.max(0.92, 1.0 - rel * 0.035);
           }
 
           // 서가 전체 펼치기(Wide View) 보간
@@ -9298,20 +10638,28 @@
           art.pageGroup.rotation.z = Math.sin(t * 1.2 + i * 0.7) * 0.008;
         });
 
-        // 카메라 & 시차(Parallax): 전경이 배경보다 빠르게 움직여 깊은 공간감 생성
+        // 카메라 & 시차(Parallax) — 인트로 양면 펼침에서는 왼쪽 소개 페이지와 오른쪽 3D 페이지가 정확히 맞물리도록 카메라 고정
         if (this.cameraAnimating && this.targetCameraPos) {
-          this.camera.position.lerp(this.targetCameraPos, 0.06);
-          this.controls.target.lerp(this.targetControlsTarget, 0.06);
+          this.camera.position.lerp(this.targetCameraPos, 0.08);
+          this.controls.target.lerp(this.targetControlsTarget, 0.08);
           if (this.camera.position.distanceTo(this.targetCameraPos) < 0.03) this.cameraAnimating = false;
         } else {
-          const baseCamX = this.stackSpread > 0.4 ? 0.4 : 0.25 + this.mouseGuideX * 0.38;
-          const baseCamY = this.stackSpread > 0.4 ? 2.7 : 1.75 + this.mouseGuideY * 0.22;
-          const baseCamZ = this.stackSpread > 0.4 ? 9.6 : 5.2;
-          this.camera.position.x = THREE.MathUtils.lerp(this.camera.position.x, baseCamX, 0.045);
-          this.camera.position.y = THREE.MathUtils.lerp(this.camera.position.y, baseCamY, 0.045);
-          this.camera.position.z = THREE.MathUtils.lerp(this.camera.position.z, baseCamZ, 0.045);
-          this.controls.target.x = THREE.MathUtils.lerp(this.controls.target.x, this.mouseGuideX * 0.14, 0.045);
-          this.controls.target.y = THREE.MathUtils.lerp(this.controls.target.y, 1.6 + this.mouseGuideY * 0.09, 0.045);
+          const isIntroSpread = (this.bookViewMode === 'intro' && this.stackSpread < 0.2);
+          const sc = this.getSpreadCam(isIntroSpread ? 'intro' : 'gallery');
+          const baseCamX = this.stackSpread > 0.4
+            ? 0.4
+            : (isIntroSpread ? sc.x : (sc.x + this.mouseGuideX * 0.24));
+          const baseCamY = this.stackSpread > 0.4
+            ? 2.7
+            : (isIntroSpread ? sc.y : (sc.y + this.mouseGuideY * 0.16));
+          const baseCamZ = this.stackSpread > 0.4 ? 9.6 : sc.z;
+          const tgtX = isIntroSpread ? sc.tx : (sc.tx + this.mouseGuideX * 0.10);
+          const tgtY = isIntroSpread ? sc.ty : (sc.ty + this.mouseGuideY * 0.08);
+          this.camera.position.x = THREE.MathUtils.lerp(this.camera.position.x, baseCamX, 0.08);
+          this.camera.position.y = THREE.MathUtils.lerp(this.camera.position.y, baseCamY, 0.08);
+          this.camera.position.z = THREE.MathUtils.lerp(this.camera.position.z, baseCamZ, 0.08);
+          this.controls.target.x = THREE.MathUtils.lerp(this.controls.target.x, tgtX, 0.08);
+          this.controls.target.y = THREE.MathUtils.lerp(this.controls.target.y, tgtY, 0.08);
         }
         this.controls.update();
 
@@ -9492,9 +10840,10 @@
       onResize: function() {
         const container = document.getElementById('threeCanvasContainer');
         if (!container || !this.renderer) return;
-        this.camera.aspect = container.clientWidth / container.clientHeight;
+        this.camera.aspect = container.clientWidth / Math.max(1, container.clientHeight);
         this.camera.updateProjectionMatrix();
         this.renderer.setSize(container.clientWidth, container.clientHeight);
+        if (this.syncArtbookSpreadLayout) this.syncArtbookSpreadLayout();
       }
     };
 
@@ -9529,6 +10878,7 @@
         if (window.MongmongAudio) window.MongmongAudio.setTrack('museum3d');
         threeEngine.init();
         threeEngine.rebuildGallery();
+        threeEngine.startArtbookEntry();
         setTimeout(() => threeEngine.onResize(), 80);
       } else {
         tabStudio.classList.add('active');
