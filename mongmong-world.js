@@ -10,7 +10,7 @@
 
   const WORLD_STORAGE_KEY = 'mongmong_world_state_v4';
   const PALETTE_5 = ['#8F1346', '#E7BEAC', '#1FAB95', '#322942', '#117EAD'];
-  const imageAssetPath = (name) => (global.location && global.location.protocol === 'file:' ? './public/images/' : './images/') + name;
+  const imageAssetPath = (name) => './public/images/' + name;
 
   // ── 폴백 상대/소개팅 몽몽이 (7규칙 원본 생성기로 생성) ──
   const FALLBACK_CHALLENGERS = [
