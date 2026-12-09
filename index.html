@@ -12138,7 +12138,7 @@
         <span id="exhVisitorStatePill" class="exh-visitor-state-pill">관람 중</span>
         <div class="exh-visitor-paper">
           <div class="exh-visitor-clip">
-            <img id="exhVisitorImg" class="exh-visitor-img" src="./public/images/me-thinking.png" alt="전시 관람 중인 나 종이 콜라주" draggable="false" onload="var av=document.getElementById('exhibitionVisitorAvatar');if(av)av.style.display=(this.naturalWidth>0?'':'none');" onerror="var av=document.getElementById('exhibitionVisitorAvatar');if(av)av.style.display='none';" />
+            <img id="exhVisitorImg" class="exh-visitor-img" src="./images/me-thinking.png" alt="전시 관람 중인 나 종이 콜라주" draggable="false" onload="var av=document.getElementById('exhibitionVisitorAvatar');if(av)av.style.display=(this.naturalWidth>0?'':'none');" onerror="if(location.protocol==='file:'&&!this.dataset.localFallback){this.dataset.localFallback='1';this.src='./public/images/me-thinking.png';}else{var av=document.getElementById('exhibitionVisitorAvatar');if(av)av.style.display='none';}" />
             <div class="exh-visitor-halftone"></div>
           </div>
         </div>
@@ -16702,8 +16702,8 @@
     const BOOK_PALETTE = ['#8F1346', '#E7BEAC', '#1FAB95', '#322942', '#117EAD'];
     // 추후 내 실제 사진(/public/images/me-walking.png, me-thinking.png)으로 바로 교체 가능한 경로 상수
     const EXHIBITION_VISITOR_PHOTOS = {
-      walking: './public/images/me-walking.png',
-      thinking: './public/images/me-thinking.png'
+      walking: (window.location.protocol === 'file:' ? './public/images/me-walking.png' : './images/me-walking.png'),
+      thinking: (window.location.protocol === 'file:' ? './public/images/me-thinking.png' : './images/me-thinking.png')
     };
 
     const threeEngine = {
