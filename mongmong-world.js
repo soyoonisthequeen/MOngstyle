@@ -230,29 +230,168 @@
     }
   };
 
-  const DRESS_THEME_PRESETS = {
-    casual: {
-      label: '캐주얼',
-      outfit: { top: { id: 'knit', color: '#1FAB95' }, bottom: { id: 'pants', color: '#322942' }, onepiece: null, outer: { id: 'cardigan', color: '#E7BEAC' }, accessory: { id: 'bag', color: '#8F1346' }, etc: null }
+  // ── 5가지 매거진 콜라주 코디 세트 (60~70s 세로 3:4 펄프 매거진 표지 + 의상/메이크업 통합) ──
+  const MAGAZINE_LOOKS = [
+    {
+      id: 'disco_glam',
+      index: 'LOOK 01',
+      masthead: 'POP FASHION',
+      issueNo: 'ISSUE 01',
+      cents: '25¢',
+      coverBg: '#E88AB0',
+      coverAccent: '#EFC438',
+      shortTags: '#별선글라스 #메탈릭베스트',
+      title: '70s 디스코 글램',
+      brand: 'STUDIO 54 COUTURE',
+      price: '$48.00',
+      summary: '별 모양 오버사이즈 선글라스 · 메탈릭 베스트 & 나팔바지',
+      poseId: 'disco_star',
+      spotlightBonus: 1.24,
+      accent: '#C82838',
+      paperTint: '#FFF4C8',
+      scrapSvg: `<svg viewBox="0 0 80 86" width="54" height="58" aria-hidden="true">
+        <polygon points="18,16 22,23 30,23 24,28 26,35 18,31 10,35 12,28 6,23 14,23" fill="#EFC438" stroke="#18141C" stroke-width="2.4"/>
+        <polygon points="62,16 66,23 74,23 68,28 70,35 62,31 54,35 56,28 50,23 58,23" fill="#EFC438" stroke="#18141C" stroke-width="2.4"/>
+        <line x1="28" y1="24" x2="52" y2="24" stroke="#18141C" stroke-width="2.6"/>
+        <polygon points="22,38 58,38 54,58 40,51 26,58" fill="#C4C9D4" stroke="#18141C" stroke-width="2.4"/>
+        <polygon points="25,58 55,58 68,82 44,82 40,68 36,82 12,82" fill="#1B5E9E" stroke="#18141C" stroke-width="2.4"/>
+      </svg>`
     },
-    street: {
-      label: '스트리트',
-      outfit: { top: { id: 'jacket_top', color: '#322942' }, bottom: { id: 'shorts', color: '#117EAD' }, onepiece: null, outer: { id: 'jumper', color: '#8F1346' }, accessory: { id: 'shades', color: '#1FAB95' }, etc: null }
+    {
+      id: 'pop_avant',
+      index: 'LOOK 02',
+      masthead: 'VARIETY LOOK',
+      issueNo: 'ISSUE 02',
+      cents: '25¢',
+      coverBg: '#8CD1DF',
+      coverAccent: '#C82838',
+      shortTags: '#컬러블록 #베레모',
+      title: '아방가르드 팝아트',
+      brand: 'MONDRIAN ATELIER',
+      price: '$62.50',
+      summary: '원색 컬러블록 박시 코트 · 기하학 베레모',
+      poseId: 'avant_tilt',
+      spotlightBonus: 1.26,
+      accent: '#1B5E9E',
+      paperTint: '#E6F1FF',
+      scrapSvg: `<svg viewBox="0 0 80 86" width="54" height="58" aria-hidden="true">
+        <ellipse cx="38" cy="18" rx="22" ry="10" transform="rotate(-10 38 18)" fill="#1B5E9E" stroke="#18141C" stroke-width="2.5"/>
+        <circle cx="34" cy="9" r="3" fill="#C82838" stroke="#18141C" stroke-width="2"/>
+        <rect x="16" y="34" width="48" height="44" fill="#FFFDF7" stroke="#18141C" stroke-width="2.8"/>
+        <rect x="16" y="34" width="22" height="24" fill="#C82838" stroke="#18141C" stroke-width="2.4"/>
+        <rect x="38" y="34" width="26" height="16" fill="#EFC438" stroke="#18141C" stroke-width="2.4"/>
+        <rect x="38" y="50" width="26" height="28" fill="#1B5E9E" stroke="#18141C" stroke-width="2.4"/>
+      </svg>`
     },
-    classic: {
-      label: '클래식',
-      outfit: { top: { id: 'shirt', color: '#FAF7F2' }, bottom: { id: 'pants', color: '#322942' }, onepiece: null, outer: { id: 'coat', color: '#E7BEAC' }, accessory: { id: 'hat', color: '#8F1346' }, etc: null }
+    {
+      id: 'retro_punk',
+      index: 'LOOK 03',
+      masthead: 'DISCO PULP',
+      issueNo: 'ISSUE 03',
+      cents: '30¢',
+      coverBg: '#EFC438',
+      coverAccent: '#18141C',
+      shortTags: '#라이더재킷 #체크머플러',
+      title: '레트로 스트리트 펑크',
+      brand: 'ANARCHY PRESS',
+      price: '$39.90',
+      summary: '가죽 라이더 재킷 · 옷핀 & 체크 머플러',
+      poseId: 'punk_strut',
+      spotlightBonus: 1.25,
+      accent: '#18141C',
+      paperTint: '#FFE7EC',
+      scrapSvg: `<svg viewBox="0 0 80 86" width="54" height="58" aria-hidden="true">
+        <polygon points="18,22 28,6 38,18 48,4 58,18 66,10 60,26 22,26" fill="#C82838" stroke="#18141C" stroke-width="2.4"/>
+        <path d="M16,36 L64,36 L68,78 L12,78 Z" fill="#231D2B" stroke="#18141C" stroke-width="2.6"/>
+        <polygon points="28,36 40,56 52,36" fill="#FFFDF7" stroke="#18141C" stroke-width="2"/>
+        <rect x="20" y="32" width="40" height="11" fill="#C82838" stroke="#18141C" stroke-width="2.2"/>
+        <line x1="20" y1="37" x2="60" y2="37" stroke="#EFC438" stroke-width="2"/>
+        <ellipse cx="52" cy="54" rx="7" ry="3" transform="rotate(-28 52 54)" fill="none" stroke="#E5E9F0" stroke-width="2.2"/>
+      </svg>`
     },
-    fantasy: {
-      label: '판타지',
-      outfit: { top: null, bottom: null, onepiece: { id: 'frill_dress', color: '#FF99C8' }, outer: null, accessory: { id: 'necklace', color: '#FAF7F2' }, etc: { id: 'wings', color: '#E7BEAC' } }
+    {
+      id: 'vintage_preppy',
+      index: 'LOOK 04',
+      masthead: 'MOD ARCHIVE',
+      issueNo: 'ISSUE 04',
+      cents: '25¢',
+      coverBg: '#F6E8BD',
+      coverAccent: '#1A789E',
+      shortTags: '#아가일조끼 #뿔테안경',
+      title: '빈티지 프레피 스쿨',
+      brand: 'IVY ARCHIVE',
+      price: '$44.00',
+      summary: '아가일 니트 조끼 · 왕리본 · 뿔테안경',
+      poseId: 'preppy_cross',
+      spotlightBonus: 1.22,
+      accent: '#1A789E',
+      paperTint: '#E6F9F3',
+      scrapSvg: `<svg viewBox="0 0 80 86" width="54" height="58" aria-hidden="true">
+        <rect x="14" y="14" width="21" height="14" rx="3" fill="rgba(255,255,255,0.4)" stroke="#18141C" stroke-width="3.2"/>
+        <rect x="45" y="14" width="21" height="14" rx="3" fill="rgba(255,255,255,0.4)" stroke="#18141C" stroke-width="3.2"/>
+        <line x1="35" y1="20" x2="45" y2="20" stroke="#18141C" stroke-width="3.2"/>
+        <polygon points="20,38 60,38 56,78 24,78" fill="#1A789E" stroke="#18141C" stroke-width="2.6"/>
+        <polygon points="40,46 50,58 40,70 30,58" fill="#E7BEAC" stroke="#18141C" stroke-width="2"/>
+        <polygon points="25,38 40,44 25,50" fill="#C82838" stroke="#18141C" stroke-width="2"/>
+        <polygon points="55,38 40,44 55,50" fill="#C82838" stroke="#18141C" stroke-width="2"/>
+      </svg>`
+    },
+    {
+      id: 'psychedelic_boho',
+      index: 'LOOK 05',
+      masthead: "BOHO '66",
+      issueNo: 'ISSUE 05',
+      cents: '35¢',
+      coverBg: '#F4A982',
+      coverAccent: '#C82838',
+      shortTags: '#프린지판초 #플로피햇',
+      title: '사이키델릭 보헤미안',
+      brand: 'SUNSET GROOVE',
+      price: '$51.00',
+      summary: '플라워 프린지 판초 · 챙 넓은 플로피 햇',
+      poseId: 'boho_sway',
+      spotlightBonus: 1.25,
+      accent: '#C82838',
+      paperTint: '#FFF0DC',
+      scrapSvg: `<svg viewBox="0 0 80 86" width="54" height="58" aria-hidden="true">
+        <ellipse cx="40" cy="20" rx="32" ry="9" fill="#E7BEAC" stroke="#18141C" stroke-width="2.4"/>
+        <path d="M24,18 Q40,2 56,18 Z" fill="#C82838" stroke="#18141C" stroke-width="2.4"/>
+        <polygon points="18,36 62,36 72,68 40,78 8,68" fill="#EFC438" stroke="#18141C" stroke-width="2.6"/>
+        <circle cx="40" cy="54" r="7" fill="#FFFDF7" stroke="#18141C" stroke-width="2"/>
+        <circle cx="40" cy="54" r="3" fill="#C82838"/>
+        <line x1="16" y1="68" x2="14" y2="79" stroke="#18141C" stroke-width="2.2"/>
+        <line x1="28" y1="72" x2="27" y2="83" stroke="#18141C" stroke-width="2.2"/>
+        <line x1="52" y1="72" x2="53" y2="83" stroke="#18141C" stroke-width="2.2"/>
+        <line x1="64" y1="68" x2="66" y2="79" stroke="#18141C" stroke-width="2.2"/>
+      </svg>`
     }
+  ];
+
+  // 하이패션 런웨이/화보 에디토리얼 포즈 (관절 트위스트 + 허리 손 + 교차 포즈)
+  const FASHION_POSES = {
+    runway_hip:   { id: 'runway_hip',   label: 'POSE 01 · HAND ON HIP',    rootY: 0.30,  rootZ: -0.06, torsoZ: -0.07, headZ: 0.11,  armL1Z: 0.68,  armL2Z: -0.78, armR1Z: -0.44, armR2Z: 0.36,  tailZ: -0.22 },
+    disco_star:   { id: 'disco_star',   label: 'POSE 02 · DISCO FEVER',    rootY: -0.25, rootZ: 0.08,  torsoZ: 0.07,  headZ: -0.10, armL1Z: -0.82, armL2Z: 0.45,  armR1Z: 0.62,  armR2Z: -0.32, tailZ: 0.28 },
+    avant_tilt:   { id: 'avant_tilt',   label: 'POSE 03 · AVANT DIAGONAL', rootY: 0.36,  rootZ: -0.12, torsoZ: 0.11,  headZ: 0.15,  armL1Z: 0.88,  armL2Z: -0.26, armR1Z: -0.88, armR2Z: 0.46,  tailZ: -0.20 },
+    punk_strut:   { id: 'punk_strut',   label: 'POSE 04 · PUNK STRUT',     rootY: -0.34, rootZ: 0.06,  torsoZ: -0.09, headZ: 0.13,  armL1Z: 0.52,  armL2Z: 0.64,  armR1Z: -0.66, armR2Z: -0.50, tailZ: 0.24 },
+    preppy_cross: { id: 'preppy_cross', label: 'POSE 05 · CROSSED IVY',    rootY: 0.22,  rootZ: -0.04, torsoZ: -0.05, headZ: -0.09, armL1Z: -0.42, armL2Z: 0.58,  armR1Z: 0.46,  armR2Z: -0.56, tailZ: 0.15 },
+    boho_sway:    { id: 'boho_sway',    label: 'POSE 06 · BOHO SWAY',      rootY: -0.20, rootZ: 0.09,  torsoZ: 0.08,  headZ: -0.12, armL1Z: 0.74,  armL2Z: 0.34,  armR1Z: -0.74, armR2Z: -0.34, tailZ: 0.30 }
   };
 
-  const BATTLE_ITEMS = [
-    { id: 'candy', name: '피치 에너지 캔디', desc: 'HP +55 회복', effect: 'heal', value: 55, icon: '🍬', color: '#8F1346' },
-    { id: 'battery', name: '민트 에너지 스파크', desc: 'EN +60 충전', effect: 'en', value: 60, icon: '🔋', color: '#1FAB95' },
-    { id: 'prism', name: '프리즘 공격 부스터', desc: '이번 배틀 ATK +8', effect: 'atk', value: 8, icon: '💎', color: '#117EAD' }
+  function getMagazineLook(lookId) {
+    return MAGAZINE_LOOKS.find(l => l.id === lookId) || null;
+  }
+
+  const CROWD_PHOTO_SOURCES = [
+    { id: 'crowd1', src: './public/images/crowd1.png', label: '옆모습 갤러리 관람객', polyClass: 'crowd-poly-1' },
+    { id: 'crowd2', src: './public/images/crowd2.png', label: '카메라/폰 촬영 관람객', polyClass: 'crowd-poly-2' },
+    { id: 'crowd3', src: './public/images/crowd3.png', label: '팔짱 낀 미대 관람객', polyClass: 'crowd-poly-3' },
+    { id: 'crowd4', src: './public/images/crowd4.png', label: '리플렛 든 환호 관람객', polyClass: 'crowd-poly-4' }
+  ];
+
+  const PHOTOZONE_RIVAL_LINES = [
+    '플래시는 내 쪽을 비출 거야!',
+    '찰칵! 완벽한 각도 승부다!',
+    '스포트라이트를 뺏기지 않겠어!'
   ];
 
   // ── 소개팅 질문 & 성격/취향 ──
@@ -300,10 +439,22 @@
       bond: 0,
       battleCount: 0,
       battleWins: 0,
+      photoCount: 0,
+      photoWins: 0,
+      photoBestAccuracy: 0,
+      photoBestIllusionPct: 0,
+      photoLastIllusionPct: 0,
+      photoLastWon: null,
+      photoBestSpotlightPct: 0,
+      photoLastSpotlightPct: 0,
+      photoTotalFlashes: 0,
+      photoBestCrowdScore: 0,
       lastFashionDressSig: '',
       lastFashionMakeupSig: '',
       seenDressSigs: [],
       seenMakeupSigs: [],
+      seenMagazineLooks: [],
+      lastFashionLookId: '',
       talkStepsCompleted: 0,
       talkSessionsCompleted: 0,
       awardHistory: []
@@ -345,21 +496,92 @@
       STATE_STORE.customizations[artId] = {
         makeup: defaultMakeupState(),
         dress: defaultDressState(),
+        magazineLookId: null,
+        fashionPose: 'runway_hip',
         hiddenGrowth: defaultHiddenGrowthState()
       };
     }
     const c = STATE_STORE.customizations[artId];
     if (!c.makeup) c.makeup = defaultMakeupState();
     if (!c.dress) c.dress = defaultDressState();
+    if (c.magazineLookId === undefined) c.magazineLookId = null;
+    if (!c.fashionPose) c.fashionPose = 'runway_hip';
     if (!c.hiddenGrowth) c.hiddenGrowth = defaultHiddenGrowthState();
     if (!Array.isArray(c.hiddenGrowth.seenDressSigs)) c.hiddenGrowth.seenDressSigs = [];
     if (!Array.isArray(c.hiddenGrowth.seenMakeupSigs)) c.hiddenGrowth.seenMakeupSigs = [];
+    if (!Array.isArray(c.hiddenGrowth.seenMagazineLooks)) c.hiddenGrowth.seenMagazineLooks = [];
     if (!Array.isArray(c.hiddenGrowth.awardHistory)) c.hiddenGrowth.awardHistory = [];
     return c;
   }
 
   function getHiddenGrowth(artId) {
     return getCustomization(artId).hiddenGrowth;
+  }
+
+  // ── 제작소 2D-to-3D 모듈러 입체화 파라미터 분석기 (수치 비노출 조형 안정도 & 겹침률 계산) ──
+  function getSculptSystemProfile(artData) {
+    const cd = (artData && artData.characterData) || artData || {};
+    const shapeType = (cd.shapeType === 'square' || cd.shapeType === 'triangle') ? cd.shapeType : 'circle';
+    const shapeLabel = shapeType === 'square' ? '□ 사각 모듈' : (shapeType === 'triangle' ? '△ 삼각 모듈' : '○ 원형 모듈');
+    const baseSizeMult = Math.max(0.45, Math.min(1.75, parseFloat(cd.baseSizeMultiplier) || 1.0));
+    const sizeVariance = Math.max(0.30, Math.min(1.15, cd.sizeVariance !== undefined ? parseFloat(cd.sizeVariance) : 0.85));
+    const densityMult = Math.max(0.60, Math.min(1.80, parseFloat(cd.densityMultiplier) || 1.0));
+    const lightAngleDeg = cd.lightAngleDeg !== undefined ? parseFloat(cd.lightAngleDeg) : 135;
+
+    const segs = (typeof generateCharacterSegments === 'function')
+      ? generateCharacterSegments(cd, false)
+      : (cd.segments || []);
+    let overlapSum = 0;
+    let overlapCount = 0;
+    for (let i = 1; i < segs.length; i++) {
+      const a = segs[i - 1];
+      const b = segs[i];
+      if (!a || !b || a.part !== b.part) continue;
+      const dist = Math.hypot((b.x || 0) - (a.x || 0), (b.y || 0) - (a.y || 0));
+      const avgDia = Math.max(10, ((a.size || 40) + (b.size || 40)) * 0.5);
+      const ov = Math.max(0.40, Math.min(0.85, 1.0 - (dist / avgDia)));
+      overlapSum += ov;
+      overlapCount += 1;
+    }
+    const overlapRatio = overlapCount > 0 ? (overlapSum / overlapCount) : 0.66;
+    const overlapPct = Math.round(overlapRatio * 100);
+    const sizeVariancePct = Math.round(sizeVariance * 100);
+
+    // 조형 안정도 (0.28 ~ 1.0): 40~85% 모듈 겹침 + 편차 + 기본 크기 조화 기반
+    const overlapHarmony = 1.0 - Math.min(1.0, Math.abs(overlapRatio - 0.68) / 0.30);
+    const varianceHarmony = 1.0 - Math.min(1.0, Math.abs(sizeVariance - 0.82) / 0.55);
+    const sizeHarmony = 1.0 - Math.min(1.0, Math.abs(baseSizeMult - 1.02) / 0.72);
+    const densityHarmony = Math.min(1.0, (segs.length >= 60 ? 0.92 : 0.68) * Math.min(1.15, densityMult));
+    const angleHarmony = 1.0 - Math.min(1.0, Math.abs((((lightAngleDeg - 135) + 540) % 360) - 180) / 140);
+
+    const stability = Math.max(0.30, Math.min(1.0,
+      overlapHarmony * 0.34 +
+      varianceHarmony * 0.24 +
+      sizeHarmony * 0.18 +
+      densityHarmony * 0.14 +
+      angleHarmony * 0.10
+    ));
+
+    let stabilityTierLabel = '실험적 비례';
+    if (stability >= 0.78) stabilityTierLabel = '조형 안정 최상';
+    else if (stability >= 0.58) stabilityTierLabel = '조형 균형 양호';
+
+    return {
+      shapeType,
+      shapeLabel,
+      overlapRatio,
+      overlapPct,
+      sizeVariance,
+      sizeVariancePct,
+      baseSizeMult,
+      densityMult,
+      lightAngleDeg,
+      unitCount: segs.length,
+      stability,
+      stabilityTierLabel,
+      // 조형 안정도가 높을수록 135° 황금 조명 셔터 판정 구간이 넓어짐
+      goldenWindowHalfWidth: 0.105 + stability * 0.068
+    };
   }
 
   // ═══════════════════════════════════════════════════════════════════════════
@@ -442,34 +664,96 @@
       };
     },
 
-    recordBattleOutcome: function ({ artId, won, actionsUsed, usedUlt, usedGuard, usedAffinityAdv }) {
+    // 비공개 포토존 대결 지표 기록 -> localStorage 저장 & 교수님 심사 반영
+    // (1) 3D 착시 유지율 -> 김조형(조형), (2) 스포트라이트 점유율 × 매거진 시너지 -> 박스타일(스타일), (3) 플래시/관중 호응 -> 이교감(교감)
+    recordPhotozoneOutcome: function ({ artId, won, accuracyScore, illusionRetentionPct, spotlightHoldPct, spotlightSynergyPct, flashesCount, crowdReactionScore }) {
       const g = getHiddenGrowth(artId);
-      const actionCount = Array.isArray(actionsUsed) ? new Set(actionsUsed).size : 1;
-      const base = won ? 14 : 5;
-      const diversityBonus = actionCount >= 4 ? 12 : (actionCount === 3 ? 8 : (actionCount === 2 ? 4 : 0));
-      const tacticBonus = ((usedAffinityAdv ? 3 : 0) + (usedGuard ? 2 : 0) + (usedUlt ? 3 : 0));
-      const gain = Math.min(34, base + diversityBonus + Math.min(6, tacticBonus));
+      const illusionPct = Math.max(0, Math.min(100, Math.round(
+        illusionRetentionPct !== undefined ? illusionRetentionPct : (accuracyScore || 0)
+      )));
+      const synPct = Math.max(0, Math.min(100, Math.round(
+        spotlightSynergyPct !== undefined ? spotlightSynergyPct : (spotlightHoldPct || 0)
+      )));
+      const flashes = Math.max(0, Math.round(flashesCount || 0));
+      const crowdVal = Math.max(0, Math.min(100, Math.round(
+        crowdReactionScore !== undefined ? crowdReactionScore : (flashes * 12 + (won ? 20 : 6))
+      )));
 
-      g.combat = Math.min(100, Math.round(g.combat + gain));
+      const sculptGain = Math.min(30, (won ? 10 : 3) + Math.round(illusionPct * 0.20));
+      const styleGain = Math.min(26, (won ? 6 : 2) + Math.round(synPct * 0.18));
+      const charmGain = Math.min(24, (won ? 5 : 2) + Math.round(crowdVal * 0.14) + Math.min(8, flashes));
+
+      g.combat = Math.min(100, Math.round((g.combat || 0) + sculptGain));
+      g.fashion = Math.min(100, Math.round((g.fashion || 0) + styleGain));
+      g.bond = Math.min(100, Math.round((g.bond || 0) + charmGain));
+
       g.battleCount = (g.battleCount || 0) + 1;
-      if (won) g.battleWins = (g.battleWins || 0) + 1;
+      g.photoCount = (g.photoCount || 0) + 1;
+      if (won) {
+        g.battleWins = (g.battleWins || 0) + 1;
+        g.photoWins = (g.photoWins || 0) + 1;
+      }
+      g.photoLastWon = !!won;
+      g.photoLastIllusionPct = illusionPct;
+      g.photoBestIllusionPct = Math.max(g.photoBestIllusionPct || 0, illusionPct);
+      g.photoBestAccuracy = Math.max(g.photoBestAccuracy || 0, Math.round(accuracyScore || illusionPct));
+      g.photoLastSpotlightPct = synPct;
+      g.photoBestSpotlightPct = Math.max(g.photoBestSpotlightPct || 0, synPct);
+      g.photoTotalFlashes = (g.photoTotalFlashes || 0) + flashes;
+      g.photoBestCrowdScore = Math.max(g.photoBestCrowdScore || 0, crowdVal);
+
       persistState();
       this.refreshDebugPanel();
-
-      let hint = '조형 타격 감각이 조금씩 깨어나고 있어요!';
-      if (won && actionCount >= 3) {
-        hint = '방어·기술·상성 전략이 어우러져 전투 기세가 눈부시게 자랐어요!';
-      } else if (won) {
-        hint = '멋진 승리! 다음엔 방어나 필살기, 상성 전략도 섞어 싸워보면 한층 성장해요!';
-      } else if (actionCount >= 3) {
-        hint = '아쉽게 패배했지만 다채로운 전술 시도가 소중한 실전 경험이 되었어요!';
-      }
-      return { won, actionCount, hint };
+      return { won, illusionPct, synPct, flashes, crowdVal };
     },
 
-    recordFashionActivity: function ({ artId, kind, trigger }) {
+    recordBattleOutcome: function ({ artId, won }) {
+      return this.recordPhotozoneOutcome({
+        artId,
+        won,
+        accuracyScore: won ? 75 : 40,
+        spotlightHoldPct: won ? 65 : 35,
+        flashesCount: won ? 5 : 2
+      });
+    },
+
+    recordFashionActivity: function ({ artId, kind, lookId, trigger }) {
       const custom = getCustomization(artId);
       const g = custom.hiddenGrowth;
+
+      if (kind === 'magazine') {
+        if (!Array.isArray(g.seenMagazineLooks)) g.seenMagazineLooks = [];
+        const look = getMagazineLook(lookId || custom.magazineLookId);
+        if (!look) {
+          this.refreshDebugPanel();
+          return { balanced: false, novel: false, hint: '잡지 화보에서 코디 조각을 찢어 입혀보세요!' };
+        }
+        const isSameAsLast = g.lastFashionLookId === look.id;
+        const isNovel = !g.seenMagazineLooks.includes(look.id);
+        let gain = 0;
+        if (trigger === 'pose') {
+          gain = 2;
+        } else if (isNovel) {
+          gain = 26;
+          g.seenMagazineLooks.push(look.id);
+        } else if (!isSameAsLast) {
+          gain = 8;
+        } else {
+          gain = 2;
+        }
+        g.lastFashionLookId = look.id;
+        g.fashion = Math.min(100, Math.round((g.fashion || 0) + gain));
+        persistState();
+        this.refreshDebugPanel();
+        return {
+          balanced: true,
+          novel: isNovel,
+          hint: isNovel
+            ? `'${look.title}' 매거진 풀 코디 착용! 패션 아우라가 폭발적으로 올라갔어요!`
+            : `'${look.title}' 포즈와 룩이 화보처럼 완벽하게 어우러졌어요!`
+        };
+      }
+
       const isMakeup = kind === 'makeup';
       const q = isMakeup ? this.evaluateMakeupQuality(custom.makeup) : this.evaluateDressQuality(custom.dress);
 
@@ -587,23 +871,43 @@
       const cLv = tierLevel(s.combat);
       const fLv = tierLevel(s.fashion);
       const bLv = tierLevel(s.bond);
+      const g = getHiddenGrowth(art.id);
+      const sculptProf = getSculptSystemProfile(art);
+      const hasPhotoWin = (g.photoWins || 0) > 0;
+      const bestIllusion = g.photoBestIllusionPct || g.photoBestAccuracy || 0;
+      const lastIllusion = g.photoLastIllusionPct || bestIllusion;
+      const hasPlayedPhoto = (g.photoCount || 0) > 0;
+      const collapsedTo2D = hasPlayedPhoto && lastIllusion < 45;
+      const highIllusion = bestIllusion >= 62;
+      const highSpot = (g.photoBestSpotlightPct || 0) >= 56;
+      const highFlash = (g.photoTotalFlashes || 0) >= 6 || (g.photoBestCrowdScore || 0) >= 60;
 
+      const equippedLook = getMagazineLook(getCustomization(art.id).magazineLookId);
+      const lookTag = equippedLook ? `'${equippedLook.index} [${equippedLook.title}]'` : '매거진 콜라주 룩';
       const critiques = {
-        prof_kim: cLv === 'high'
-          ? `움직임과 기백이 단단합니다! ${strongest.key === 'combat' ? '특히 실전 감각에서 단연 압도적인 존재감을 보였어요.' : '전시 무대를 지탱하는 조형 에너지가 아주 탄탄해요.'}`
-          : (cLv === 'mid'
-            ? '기본적인 조형 에너지가 느껴지지만, 배틀 스테이지에서 다채로운 전술을 조금 더 연마하면 훨씬 빛날 겁니다.'
-            : '실전 무대 경험이 거의 보이지 않아 조형미에 긴장감과 활력이 다소 아쉽습니다. 배틀을 통해 단련해보길 추천해요.'),
+        prof_kim: (cLv === 'high' && !collapsedTo2D)
+          ? (highIllusion || hasPhotoWin
+            ? `플래시 세례 속에서도 ${sculptProf.overlapPct}% 겹침 비율과 135° 그림자 착시가 흐트러지지 않고 완벽한 3D 입체감을 유지했다! ${hasPhotoWin ? '라이벌을 평면 종이로 압도한 무대 장악력이 실로 탁월하군요.' : ''}`
+            : `${sculptProf.shapeLabel} 반복과 ${sculptProf.overlapPct}% 모듈 겹침의 조형 밀도가 탄탄합니다! 135° 조명 아래서도 흔들림 없는 입체 비례를 보여주었어요.`)
+          : (collapsedTo2D
+            ? `시선강탈 무대에서 조명 각도가 바뀌자 겹침 레이어가 평면 도형으로 납작하게 무너져 조형적 밀도가 아쉬웠다. ${sculptProf.overlapPct}% 겹침 구조와 135° 황금 조명 타이밍을 더 방어해 보세요.`
+            : (cLv === 'mid'
+              ? `기본적인 ${sculptProf.overlapPct}% 겹침 골격은 살아 있으나, 시선강탈 무대에서 135° 황금 조명 각도를 맞춰 3D 그림자 깊이를 끝까지 지켜내는 지구력을 보완하면 좋겠습니다.`
+              : '시선강탈(Scene Stealer) 무대 경험이 적어 조명 변화에 대응하는 3D 깊이감이 아쉽습니다. 135° 셔터 타이밍으로 입체 착시를 단련해보세요.')),
         prof_park: fLv === 'high'
-          ? '메이크업과 의상의 레이어드 균형이 미술관 작품처럼 정교합니다! 색감 조합과 독창적인 디테일이 심사위원단의 시선을 단숨에 사로잡았어요.'
+          ? (highSpot
+            ? `135° 스포트라이트 점유율과 ${lookTag}의 시너지가 폭발했어요! 종이 콜라주 의상과 기하 모듈의 레이어드 균형이 미술관 걸작처럼 시선을 사로잡았습니다.`
+            : `${lookTag}의 에디토리얼 레이어드 균형이 미술관 작품처럼 정교합니다! 색감 조합과 종이 콜라주 디테일이 심사위원단의 시선을 사로잡았어요.`)
           : (fLv === 'mid'
-            ? '개성 있는 포인트는 좋았으나 여러 부위의 아이템을 조화롭게 맞추거나 새로운 시도를 더해보면 완성도가 배가될 겁니다.'
-            : '스타일링 흔적이 거의 보이지 않아 조금 허전한 인상이에요. 뷰티 살롱과 드레스룸에서 매력을 꾸며주고 와주세요!'),
+            ? `개성 있는 ${lookTag} 연출은 좋았으나 다양한 화보 스크랩 코디를 착용하고 포토존 스포트라이트 시너지를 더 끌어올리면 완성도가 배가될 겁니다.`
+            : '스타일링 흔적이 거의 보이지 않아 조금 허전한 인상이에요. 매거진 스타일링에서 잡지 코디 조각을 찢어 입히고 포토존 스포트라이트도 받아보세요!'),
         prof_lee: bLv === 'high'
-          ? `눈빛과 표정에 주인님과의 깊은 신뢰가 고스란히 배어 있네요. '${name}'이(가) 무대 위에서도 생생하게 호흡하는 느낌이 감동적입니다!`
+          ? (highFlash
+            ? `파파라치 플래시 세례와 관중들의 뜨거운 환호 속에서도 주인님과 교감하며 뿜어낸 압도적 카리스마가 인상적이었어요!`
+            : `눈빛과 표정에 주인님과의 깊은 신뢰가 고스란히 배어 있네요. '${name}'이(가) 무대 위에서도 생생하게 호흡하는 느낌이 감동적입니다!`)
           : (bLv === 'mid'
-            ? '따뜻한 온기는 전해지지만, 대화하기 공간에서 마음을 조금 더 깊이 나누면 한층 풍부한 표정이 살아날 거예요.'
-            : '표정에서 주인님과의 교감이 아직 낯설어 보입니다. 대화하기로 먼저 친해지면 작품의 영혼이 살아날 거예요!')
+            ? '따뜻한 온기는 전해지지만, 대화하기 공간과 파파라치 플래시 무대에서 조금 더 당당히 관중과 호응하면 풍부한 표정이 살아날 거예요.'
+            : '표정에서 주인님과의 교감이 아직 낯설어 보입니다. 대화하기로 먼저 친해지면 파파라치 플래시 앞에서도 스타성이 살아날 거예요!')
       };
 
       const rankConfig = {
@@ -617,7 +921,7 @@
           sfx: 'ceremonyWin',
           mood: 'maxjoy',
           isEyeSmile: true,
-          summary: `세 교수님 만장일치! 전투 퍼포먼스·패션 스타일·깊은 유대감이 완벽한 삼위일체를 이룬 최고 완성작입니다.`,
+          summary: `세 교수님 만장일치! 포토존 무대 장악력·패션 스타일·깊은 유대감이 완벽한 삼위일체를 이룬 최고 완성작입니다.`,
           charQuote: `주인님!! 우리 둘이 힘을 모아서 드디어 1등 대상을 받았어요!! 세상에서 제일 멋진 주인님 최고!! 🏆💖`
         },
         second: {
@@ -656,7 +960,7 @@
           sfx: 'ceremonyLow',
           mood: 'gloomy',
           isEyeSmile: false,
-          summary: `아직 본격적인 육성 없이 무대에 올라와 잠재력이 잠들어 있어요! 놀이터의 배틀·스타일링·대화하기를 두루 경험하고 다시 도전해 주세요.`,
+          summary: `아직 본격적인 육성 없이 무대에 올라와 잠재력이 잠들어 있어요! 놀이터의 시선강탈·스타일링·대화하기를 두루 경험하고 다시 도전해 주세요.`,
           charQuote: `으앙… 주인님, 아직 준비 운동도 못 하고 시상식에 서서 꼴찌를 해버렸어요 ㅠㅠ 광장에서 저 좀 더 쑥쑥 키워주세요…!`
         }
       };
@@ -678,8 +982,8 @@
       const s = this.getEvaluationNumbers(artId);
       let badgeLabel = 'MY MONGMONG · 새싹 조형';
       let auraTier = 0;
-      let hubGreet = '안녕! 난 아직 낯선 게 많아서 배틀도 꾸미기도 대화도 다 해보고 싶어!';
-      let exhibitionSub = '놀이터의 배틀·스타일링·대화로 성장한 몽몽이를 교수님들께 선보이세요!';
+      let hubGreet = '안녕! 난 아직 낯선 게 많아서 포토존도 꾸미기도 대화도 다 해보고 싶어!';
+      let exhibitionSub = '놀이터의 시선강탈·스타일링·대화로 성장한 몽몽이를 교수님들께 선보이세요!';
       let isReady = false;
 
       if ((s.combat >= 52 && s.fashion >= 52 && s.bond >= 52 && s.avg >= 60 && s.spread <= 36) || s.min >= 66) {
@@ -692,17 +996,17 @@
         badgeLabel = 'MY MONGMONG · 눈부신 상승세 🌟';
         auraTier = 2;
         hubGreet = s.min < 35
-          ? `많이 자랐지만 왠지 ${s.combat === s.min ? '배틀 승부 감각' : (s.fashion === s.min ? '거울 앞 스타일 변신' : '마주 앉은 깊은 수다')}이(가) 조금 더 그리워요!`
+          ? `많이 자랐지만 왠지 ${s.combat === s.min ? '포토존 스포트라이트 감각' : (s.fashion === s.min ? '거울 앞 스타일 변신' : '마주 앉은 깊은 수다')}이(가) 조금 더 그리워요!`
           : '전반적으로 근사하게 성장 중이에요! 세 가지를 고루 조금씩 더 다듬으면 완벽해질 거예요!';
         exhibitionSub = '꽤 멋지게 자랐어요! 부족한 부분을 더 채우거나 전시회 심사를 받아볼까요?';
       } else if (s.total >= 42) {
         badgeLabel = 'MY MONGMONG · 성장의 싹 🌱';
         auraTier = 1;
         hubGreet = s.combat === s.max
-          ? '전투 열기가 오르고 있어요! 예쁘게 옷 입히고 화장하거나 대화도 나눠볼까요?'
+          ? '포토존 무대 열기가 오르고 있어요! 예쁘게 옷 입히고 화장하거나 대화도 나눠볼까요?'
           : (s.fashion === s.max
-            ? '스타일 감각이 살아나고 있어요! 배틀이나 대화로도 더 폭넓게 키워주세요!'
-            : '주인님이랑 대화해서 마음이 따뜻해요! 배틀과 코디도 함께 도전해 봐요!');
+            ? '스타일 감각이 살아나고 있어요! 포토존 대결이나 대화로도 더 폭넓게 키워주세요!'
+            : '주인님이랑 대화해서 마음이 따뜻해요! 포토존 대결과 코디도 함께 도전해 봐요!');
       }
 
       return { badgeLabel, auraTier, isReady, hubGreet, exhibitionSub };
@@ -917,6 +1221,7 @@
       Object.values(partsMap).forEach(g => root.add(g));
 
       const castShadows = [];
+      const illusionUnits = [];
       const partBoxes3D = {
         all: { minX: Infinity, maxX: -Infinity, minY: Infinity, maxY: -Infinity, minZ: Infinity, maxZ: -Infinity },
         head: { minX: Infinity, maxX: -Infinity, minY: Infinity, maxY: -Infinity, minZ: Infinity, maxZ: -Infinity },
@@ -945,17 +1250,29 @@
         const unit = threeEngine.createGeometricUnit(seg.shape || 'circle', s3d, hex, thickness, hlRatio, lightDir, shadowDir, false, false);
         unit.position.set(x3d, y3d, zPop);
 
-        // 뒤통수/백뷰에서도 고유 컬러 + 측면 음영이 선명히 보이도록 백 캡 명도 보정 & 그림자 레이어 태깅
+        // 뒤통수/백뷰에서도 고유 컬러 + 측면 음영이 선명히 보이도록 백 캡 명도 보정 & 그림자/하이라이트/본체 레이어 태깅
         const backMat = new THREE.MeshBasicMaterial({ color: threeEngine.shadeHexColor(hex, 0.84) });
+        let shMesh = null;
+        let bodyMesh = null;
+        let hlMesh = null;
+        let baseThickness = thickness;
         unit.children.forEach((ch, ci) => {
           if (ci === 0 && ch.material && ch.material.opacity === 0.8) {
+            shMesh = ch;
             ch.userData.baseShadowZ = ch.position.z;
             castShadows.push(ch);
-          } else if (ch.userData && ch.userData.isExtrudedBody && Array.isArray(ch.material)) {
-            if (ch.material.length === 3) ch.material[2] = backMat;
-            else if (ch.material.length === 6) ch.material[5] = backMat;
+          } else if (ch.userData && ch.userData.isExtrudedBody) {
+            bodyMesh = ch;
+            baseThickness = ch.userData.baseThickness || thickness;
+            if (Array.isArray(ch.material)) {
+              if (ch.material.length === 3) ch.material[2] = backMat;
+              else if (ch.material.length === 6) ch.material[5] = backMat;
+            }
+          } else if (ch.userData && ch.userData.isHighlight) {
+            hlMesh = ch;
           }
         });
+        illusionUnits.push({ unit, shMesh, bodyMesh, hlMesh, baseThickness, unitSize: s3d, baseX: 0, baseY: 0, baseZ: zPop });
 
         const partName = seg.part || 'torso';
         if (partName.startsWith('arm_l1')) partsMap.arm_l1.add(unit);
@@ -973,11 +1290,54 @@
       if (partBoxes3D.torso.minX === Infinity) partBoxes3D.torso = { ...partBoxes3D.all };
       if (partBoxes3D.head.minX === Infinity) partBoxes3D.head = { ...partBoxes3D.all };
 
+      // 관절(팔·다리·꼬리·머리) 피벗을 몸통과 맞닿은 근위점으로 재정렬 -> 런웨이 포즈 회전 시 몸에서 떨어지지 않음
+      const tcxPivot = (partBoxes3D.torso.minX + partBoxes3D.torso.maxX) * 0.5;
+      const tcyPivot = (partBoxes3D.torso.minY + partBoxes3D.torso.maxY) * 0.5;
+      const partPivots = {};
+      ['head', 'torso', 'arm_l1', 'arm_r1', 'arm_l2', 'arm_r2', 'tail'].forEach(pk => {
+        const g = partsMap[pk];
+        if (!g || g.children.length === 0) {
+          partPivots[pk] = { x: 0, y: 0, z: 0 };
+          return;
+        }
+        let bestX = g.children[0].position.x;
+        let bestY = g.children[0].position.y;
+        if (pk !== 'torso') {
+          let bestDist = Infinity;
+          g.children.forEach(ch => {
+            const dx = ch.position.x - tcxPivot;
+            const dy = ch.position.y - tcyPivot;
+            const d = dx * dx + dy * dy;
+            if (d < bestDist) {
+              bestDist = d;
+              bestX = ch.position.x;
+              bestY = ch.position.y;
+            }
+          });
+        } else {
+          bestX = tcxPivot;
+          bestY = tcyPivot;
+        }
+        g.children.forEach(ch => {
+          ch.position.x -= bestX;
+          ch.position.y -= bestY;
+        });
+        g.position.set(bestX, bestY, 0);
+        partPivots[pk] = { x: bestX, y: bestY, z: 0 };
+      });
+      illusionUnits.forEach(u => {
+        u.baseX = u.unit.position.x;
+        u.baseY = u.unit.position.y;
+        u.baseZ = u.unit.position.z;
+      });
+
       // 규칙 7: 12% 어두운 명암 강조 도형 10개
       threeEngine.appendDarkShadingUnits(segments, layout, lightDir, shadowDir, partsMap.torso, [], false);
       partsMap.torso.children.forEach(ch => {
         if (ch.userData && ch.userData.originalZ !== undefined && ch.position.z === ch.userData.originalZ) {
           ch.position.z = ch.userData.originalZ * 2.45;
+          ch.position.x -= partPivots.torso.x;
+          ch.position.y -= partPivots.torso.y;
         }
       });
 
@@ -990,8 +1350,8 @@
       faceTex.minFilter = THREE.LinearFilter;
       faceTex.magFilter = THREE.LinearFilter;
 
-      const fx3d = ((layout.headCenterPos.x + (layout.ft ? layout.ft.offsetX : 0)) - layout.boxMidX) * layout.worldScale;
-      const fy3d = -((layout.headCenterPos.y + (layout.ft ? layout.ft.offsetY : 0)) - layout.boxMidY) * layout.worldScale;
+      const fx3d = ((layout.headCenterPos.x + (layout.ft ? layout.ft.offsetX : 0)) - layout.boxMidX) * layout.worldScale - partPivots.head.x;
+      const fy3d = -((layout.headCenterPos.y + (layout.ft ? layout.ft.offsetY : 0)) - layout.boxMidY) * layout.worldScale - partPivots.head.y;
       let maxHeadZPop = 0.35;
       partsMap.head.children.forEach(ch => {
         if (ch.position.z > maxHeadZPop) maxHeadZPop = ch.position.z;
@@ -1015,7 +1375,9 @@
         sig: this.makeSegSignature(artData, segments, charData),
         root,
         partsMap,
+        partPivots,
         castShadows,
+        illusionUnits,
         layout,
         lightDir,
         shadowDir,
@@ -1036,7 +1398,8 @@
       const mouthQ = Math.round((opts.mouthOpenRatio || 0) * 10);
       const isSmile = !!opts.isEyeSmile;
       const mood = opts.dateMood || '';
-      const faceKey = `${isSmile}_${mouthQ}_${mood}_${charData.faceMode || ''}_${JSON.stringify(makeup || {})}_${JSON.stringify(charData.face || {})}`;
+      const magLookId = opts.magazineLookId || '';
+      const faceKey = `${isSmile}_${mouthQ}_${mood}_${magLookId}_${charData.faceMode || ''}_${JSON.stringify(makeup || {})}_${JSON.stringify(charData.face || {})}`;
       if (rig.lastFaceKey === faceKey) return;
       rig.lastFaceKey = faceKey;
 
@@ -1071,7 +1434,8 @@
 
       fctx.save();
       fctx.scale(padScale, padScale);
-      if (makeup) drawMakeupPreFace(fctx, anchorsLocal, makeup);
+      if (magLookId) drawMagazineFacePre(fctx, anchorsLocal, magLookId);
+      else if (makeup) drawMakeupPreFace(fctx, anchorsLocal, makeup);
 
       if (charData.faceMode === 'doodle' && charData.doodleDataUrl && !mood) {
         if (!renderMongmongOnCanvas._doodleCache) renderMongmongOnCanvas._doodleCache = {};
@@ -1087,7 +1451,8 @@
         threeEngine.drawPresetFaceOnCtx(fctx, faceDrawData, cxLog, cyLog, 1.0, effectiveSmile, opts.mouthOpenRatio || 0);
       }
 
-      if (makeup) drawMakeupPostFace(fctx, anchorsLocal, makeup);
+      if (magLookId) drawMagazineFacePost(fctx, anchorsLocal, magLookId);
+      else if (makeup) drawMakeupPostFace(fctx, anchorsLocal, makeup);
       fctx.restore();
       rig.faceTex.needsUpdate = true;
     },
@@ -1141,15 +1506,33 @@
       const bobY = ((opts.offsetY || 0) / h) * -visH + (opts.bobAmp === 0 ? 0 : Math.sin(t * 2.2) * (opts.bobAmp || 0.032));
       const shiftX = ((opts.offsetX || 0) / w) * visW;
 
-      // 백뷰/프론트뷰 3D 회전 & 관절 모션 (3D 미술관과 동일한 생동감 있는 입체 움직임)
-      rig.partsMap.head.position.set(0, 0, 0);
-      rig.partsMap.arm_l1.rotation.z = 0;
-      rig.partsMap.arm_r1.rotation.z = 0;
-      rig.partsMap.arm_l2.rotation.z = 0;
-      rig.partsMap.arm_r2.rotation.z = 0;
-      rig.partsMap.tail.rotation.z = 0;
+      // 백뷰/프론트뷰 3D 회전 & 관절 모션 (하이패션 에디토리얼 포즈 지원 + 3D 미술관 입체 움직임)
+      const pv = rig.partPivots || {};
+      ['head', 'torso', 'arm_l1', 'arm_r1', 'arm_l2', 'arm_r2', 'tail'].forEach(pk => {
+        const g = rig.partsMap[pk];
+        if (!g) return;
+        const bp = pv[pk] || { x: 0, y: 0, z: 0 };
+        g.position.set(bp.x, bp.y, bp.z);
+        g.rotation.set(0, 0, 0);
+      });
+      rig.root.rotation.set(0, 0, 0);
 
-      if (opts.disableMotion) {
+      const fashionPose = opts.fashionPose ? (FASHION_POSES[opts.fashionPose] || FASHION_POSES.runway_hip) : null;
+
+      if (fashionPose && !isBackView) {
+        const sway = Math.sin(t * 2.1) * 0.04;
+        const armBreath = Math.sin(t * 2.6) * 0.05;
+        rig.root.rotation.y = fashionPose.rootY + sway;
+        rig.root.rotation.z = fashionPose.rootZ;
+        rig.root.rotation.x = 0.04 + Math.cos(t * 1.4) * 0.02;
+        rig.partsMap.torso.rotation.z = fashionPose.torsoZ;
+        rig.partsMap.head.rotation.z = fashionPose.headZ + Math.sin(t * 1.7) * 0.03;
+        rig.partsMap.arm_l1.rotation.z = fashionPose.armL1Z + armBreath;
+        rig.partsMap.arm_l2.rotation.z = fashionPose.armL2Z - armBreath * 0.7;
+        rig.partsMap.arm_r1.rotation.z = fashionPose.armR1Z - armBreath;
+        rig.partsMap.arm_r2.rotation.z = fashionPose.armR2Z + armBreath * 0.7;
+        rig.partsMap.tail.rotation.z = fashionPose.tailZ + Math.sin(t * 2.3) * 0.08;
+      } else if (opts.disableMotion) {
         rig.root.rotation.set(isBackView ? 0.08 : 0.04, isBackView ? Math.PI - 0.36 : 0.22, 0);
       } else {
         const amp = 0.95;
@@ -1161,7 +1544,8 @@
           rig.partsMap.arm_r2.rotation.z = -flap * 0.65;
           rig.partsMap.tail.rotation.z = Math.cos(t * 2.3) * 0.08 * amp;
         } else if (act === 'eating') {
-          rig.partsMap.head.position.y = Math.sin(t * 5.0) * 0.024 * amp;
+          const headBase = pv.head ? pv.head.y : 0;
+          rig.partsMap.head.position.y = headBase + Math.sin(t * 5.0) * 0.024 * amp;
           const bArm = Math.sin(t * 4.2) * 0.12 * amp;
           rig.partsMap.arm_l1.rotation.z = bArm;
           rig.partsMap.arm_r1.rotation.z = -bArm;
@@ -1180,6 +1564,54 @@
         }
       }
       rig.root.position.set(shiftX, bobY, 0);
+
+      // 2D-to-3D 입체 착시 물리 연출 (조명 각도, 그림자 불투명도 80~95% <-> <10%, 레이어 Z 팽창 <-> 평면 2D 납작 위축)
+      const ill = opts.illusionState || null;
+      if (rig.illusionUnits && rig.illusionUnits.length > 0) {
+        if (ill) {
+          const depthPop = Math.max(0.04, Math.min(2.2, ill.depthPopScale !== undefined ? ill.depthPopScale : 1.0));
+          const spread = Math.max(0.92, Math.min(1.18, ill.layerSpread !== undefined ? ill.layerSpread : 1.0));
+          const shOp = Math.max(0.05, Math.min(0.96, ill.shadowOpacity !== undefined ? ill.shadowOpacity : 0.80));
+          const shDist = Math.max(0.28, Math.min(1.90, ill.shadowDistMult !== undefined ? ill.shadowDistMult : 1.0));
+          const lDeg = ill.lightAngleDeg !== undefined ? ill.lightAngleDeg : (charData.lightAngleDeg || 135);
+          const lRad = (lDeg * Math.PI) / 180;
+          const dlx = Math.cos(lRad), dly = Math.sin(lRad);
+          const dsx = -dlx, dsy = -dly;
+          rig.illusionUnits.forEach(u => {
+            u.unit.position.set(u.baseX * spread, u.baseY * spread, u.baseZ * depthPop);
+            const curThick = Math.max(0.002, u.baseThickness * depthPop);
+            if (u.bodyMesh) u.bodyMesh.scale.z = curThick;
+            if (u.shMesh) {
+              u.shMesh.material.opacity = shOp;
+              u.shMesh.position.set(dsx * u.unitSize * 0.12 * shDist, dsy * u.unitSize * 0.12 * shDist, -curThick * 0.5 - 0.008);
+            }
+            if (u.hlMesh) {
+              u.hlMesh.position.set(dlx * u.unitSize * 0.30, dly * u.unitSize * 0.30, curThick * 0.5 + 0.004);
+            }
+          });
+          if (depthPop < 0.28) {
+            rig.root.rotation.y *= 0.14;
+            rig.root.scale.set(0.96, 0.90, 0.16);
+          } else if (depthPop > 1.18) {
+            rig.root.scale.set(1.03, 1.03, 1.06 + Math.min(0.32, (depthPop - 1.18) * 0.36));
+          } else {
+            rig.root.scale.set(1, 1, 1);
+          }
+        } else {
+          rig.illusionUnits.forEach(u => {
+            u.unit.position.set(u.baseX, u.baseY, u.baseZ);
+            if (u.bodyMesh) u.bodyMesh.scale.z = u.baseThickness;
+            if (u.shMesh) {
+              u.shMesh.material.opacity = 0.80;
+              u.shMesh.position.set(rig.shadowDir.x * u.unitSize * 0.12, rig.shadowDir.y * u.unitSize * 0.12, -u.baseThickness * 0.5 - 0.008);
+            }
+            if (u.hlMesh) {
+              u.hlMesh.position.set(rig.lightDir.x * u.unitSize * 0.30, rig.lightDir.y * u.unitSize * 0.30, u.baseThickness * 0.5 + 0.004);
+            }
+          });
+          rig.root.scale.set(1, 1, 1);
+        }
+      }
       rig.root.updateMatrixWorld(true);
 
       // 백뷰 시 그림자 레이어가 등을 가리지 않도록 반대 Z축으로 배치
@@ -1206,17 +1638,20 @@
       const hb = rig.partBoxes3D.head;
       const tb = rig.partBoxes3D.torso;
       const ab = rig.partBoxes3D.all;
+      const hpv = pv.head || { x: 0, y: 0, z: 0 };
+      const tpv = pv.torso || { x: 0, y: 0, z: 0 };
+      const apv2 = pv.arm_r2 || { x: 0, y: 0, z: 0 };
       const headCenterPt = proj(rig.fx3d, rig.fy3d, rig.faceZ, rig.partsMap.head);
-      const headTopPt = proj((hb.minX + hb.maxX) * 0.5, hb.maxY, 0.2, rig.partsMap.head);
-      const torsoLPt = proj(tb.minX, (tb.minY + tb.maxY) * 0.5, 0.2, rig.partsMap.torso);
-      const torsoRPt = proj(tb.maxX, (tb.minY + tb.maxY) * 0.5, 0.2, rig.partsMap.torso);
-      const torsoTPt = proj((tb.minX + tb.maxX) * 0.5, tb.maxY, 0.2, rig.partsMap.torso);
-      const torsoBPt = proj((tb.minX + tb.maxX) * 0.5, tb.minY, 0.2, rig.partsMap.torso);
+      const headTopPt = proj((hb.minX + hb.maxX) * 0.5 - hpv.x, hb.maxY - hpv.y, 0.2, rig.partsMap.head);
+      const torsoLPt = proj(tb.minX - tpv.x, (tb.minY + tb.maxY) * 0.5 - tpv.y, 0.2, rig.partsMap.torso);
+      const torsoRPt = proj(tb.maxX - tpv.x, (tb.minY + tb.maxY) * 0.5 - tpv.y, 0.2, rig.partsMap.torso);
+      const torsoTPt = proj((tb.minX + tb.maxX) * 0.5 - tpv.x, tb.maxY - tpv.y, 0.2, rig.partsMap.torso);
+      const torsoBPt = proj((tb.minX + tb.maxX) * 0.5 - tpv.x, tb.minY - tpv.y, 0.2, rig.partsMap.torso);
       const allBPt = proj((ab.minX + ab.maxX) * 0.5, ab.minY, 0.2, rig.root);
       const ab2 = rig.partBoxes3D.arm_r2;
       const armR2Pt = isFinite(ab2.minX)
-        ? proj((ab2.minX + ab2.maxX) * 0.5, (ab2.minY + ab2.maxY) * 0.5, 0.2, rig.partsMap.arm_r2)
-        : proj(tb.maxX, (tb.minY + tb.maxY) * 0.5, 0.2, rig.partsMap.torso);
+        ? proj((ab2.minX + ab2.maxX) * 0.5 - apv2.x, (ab2.minY + ab2.maxY) * 0.5 - apv2.y, 0.2, rig.partsMap.arm_r2)
+        : proj(tb.maxX - tpv.x, (tb.minY + tb.maxY) * 0.5 - tpv.y, 0.2, rig.partsMap.torso);
 
       const torsoCX = (torsoLPt.x + torsoRPt.x) * 0.5;
       const torsoCY = (torsoTPt.y + torsoBPt.y) * 0.5;
@@ -1295,8 +1730,10 @@
       this.renderer.render(this.scene, this.camera);
       ctx.drawImage(this.renderer.domElement, 0, 0, w, h);
 
-      // 3. 의상 + 액세서리 + (백뷰 시 등 위) 날개 + 소개팅 감정 이펙트
-      if (dress) {
+      // 3. 매거진 종이 콜라주 의상/모자/소품 OR 기존 의상 + 액세서리
+      if (opts.magazineLookId) {
+        drawMagazineLookCollageOverlay(ctx, anchors, opts.magazineLookId);
+      } else if (dress) {
         drawDimensionalGarmentsOverlay(ctx, anchors, dress);
         if (isBackView && dress.etc && dress.etc.id === 'wings') {
           drawDimensionalWings(ctx, torsoCX, torsoCY - torsoH * 0.08, torsoW, dress.etc.color || '#E7BEAC', rig.shadowDir);
@@ -1358,9 +1795,14 @@
     const custom = opts.custom || (artData.id ? getCustomization(artData.id) : null);
     const dress = opts.dress !== undefined ? opts.dress : (custom ? custom.dress : null);
     const makeup = opts.makeup !== undefined ? opts.makeup : (custom ? custom.makeup : null);
+    const magLookId = opts.magazineLookId !== undefined ? opts.magazineLookId : (custom ? custom.magazineLookId : null);
+    const effectiveOpts = { ...opts, magazineLookId: magLookId };
+    if (!effectiveOpts.fashionPose && STATE_STORE.mode === 'styling' && custom && custom.magazineLookId && custom.fashionPose) {
+      effectiveOpts.fashionPose = custom.fashionPose;
+    }
 
-    if (!opts.force2D) {
-      const res3D = World3DRenderer.render(canvas, artData, opts, charData, segments, dress, makeup);
+    if (!effectiveOpts.force2D) {
+      const res3D = World3DRenderer.render(canvas, artData, effectiveOpts, charData, segments, dress, makeup);
       if (res3D) return res3D;
     }
 
@@ -1380,9 +1822,14 @@
     const toPxY = (sy) => cy + (sy - layout.boxMidY) * layout.worldScale * unitPx;
     const toPxS = (ss) => Math.max(0.08, (ss || 40) * layout.worldScale) * unitPx;
 
-    const rad = ((charData.lightAngleDeg || 135) * Math.PI) / 180;
+    const ill = opts.illusionState || null;
+    const rad = (((ill && ill.lightAngleDeg !== undefined) ? ill.lightAngleDeg : (charData.lightAngleDeg || 135)) * Math.PI) / 180;
     const lightDir = { x: Math.cos(rad), y: Math.sin(rad) };
     const shadowDir = { x: -lightDir.x, y: -lightDir.y };
+    const illDepthPop = ill ? Math.max(0.05, Math.min(2.0, ill.depthPopScale !== undefined ? ill.depthPopScale : 1.0)) : 1.0;
+    const illSpread = ill ? Math.max(0.92, Math.min(1.18, ill.layerSpread !== undefined ? ill.layerSpread : 1.0)) : 1.0;
+    const illShadowOp = ill ? Math.max(0.05, Math.min(0.96, ill.shadowOpacity !== undefined ? ill.shadowOpacity : 0.80)) : 0.80;
+    const illShadowDist = ill ? Math.max(0.28, Math.min(1.90, ill.shadowDistMult !== undefined ? ill.shadowDistMult : 1.0)) : 1.0;
 
     const partBounds = {
       all: { minX: Infinity, maxX: -Infinity, minY: Infinity, maxY: -Infinity },
@@ -1398,13 +1845,16 @@
       if (py + r > b.maxY) b.maxY = py + r;
     };
 
+    const spreadX = (x) => cx + (x - cx) * illSpread;
+    const spreadY = (y) => cy + (y - cy) * illSpread * (illDepthPop < 0.25 ? 0.92 : 1.0);
+
     // 백뷰(뒷모습)에서는 깊이 순서를 반전하여 등·뒤통수 조형 레이어가 앞쪽으로 오도록 구성
     const sortedSegs = [...segments].sort((a, b) =>
       isBackView ? ((b.depth || 1) - (a.depth || 1)) : ((a.depth || 1) - (b.depth || 1))
     );
     sortedSegs.forEach(seg => {
-      const px = toPxX(seg.x);
-      const py = toPxY(seg.y);
+      const px = spreadX(toPxX(seg.x));
+      const py = spreadY(toPxY(seg.y));
       const ps = toPxS(seg.size);
       expandBox(partBounds.all, px, py, ps);
       if (seg.part === 'head') expandBox(partBounds.head, px, py, ps);
@@ -1423,7 +1873,7 @@
     // 전신 구도 발밑 은은한 그림자
     if (opts.showGroundShadow) {
       ctx.save();
-      ctx.fillStyle = 'rgba(50, 41, 66, 0.18)';
+      ctx.fillStyle = `rgba(50, 41, 66, ${(0.18 * Math.min(1.5, Math.max(0.25, illShadowOp))).toFixed(2)})`;
       ctx.beginPath();
       ctx.ellipse(cx, Math.min(h - 18, partBounds.all.maxY + 14), torsoW * 0.72, 16, 0, 0, Math.PI * 2);
       ctx.fill();
@@ -1435,19 +1885,18 @@
       drawDimensionalWings(ctx, torsoCX, torsoCY - torsoH * 0.08, torsoW, dress.etc.color || '#E7BEAC', shadowDir, dress.etc.id);
     }
 
-    // 1. 7단계 기하학 원본 캐릭터 레이어 (형태/색상/겹침/80% 그림자/3-15% 하이라이트 100% 보존)
+    // 1. 7단계 기하학 원본 캐릭터 레이어 (형태/색상/겹침/실시간 그림자 불투명도/3-15% 하이라이트)
     sortedSegs.forEach((seg, sIdx) => {
-      const px = toPxX(seg.x);
-      const py = toPxY(seg.y);
+      const px = spreadX(toPxX(seg.x));
+      const py = spreadY(toPxY(seg.y));
       const ps = toPxS(seg.size);
       const shape = seg.shape || 'circle';
       const hlRatio = 0.03 + ((sIdx * 7) % 13) * 0.01;
-      // 뒷모습에서는 뒤통수·등 쪽 입체감을 위해 원색 명암 대비를 미세 보정
       const segColor = isBackView ? shadeHex(seg.hex || '#8F1346', 0.90) : (seg.hex || '#8F1346');
 
       ctx.save();
-      ctx.fillStyle = 'rgba(26, 21, 38, 0.80)';
-      drawShape2D(ctx, shape, px + shadowDir.x * ps * 0.12, py - shadowDir.y * ps * 0.12, ps);
+      ctx.fillStyle = `rgba(26, 21, 38, ${illShadowOp.toFixed(2)})`;
+      drawShape2D(ctx, shape, px + shadowDir.x * ps * 0.12 * illShadowDist, py - shadowDir.y * ps * 0.12 * illShadowDist, ps);
       ctx.fill();
       ctx.restore();
 
@@ -1568,7 +2017,8 @@
         faceDrawData = { ...charData, face: moodFace };
       }
 
-      if (makeup) drawMakeupPreFace(ctx, anchors, makeup);
+      if (magLookId) drawMagazineFacePre(ctx, anchors, magLookId);
+      else if (makeup) drawMakeupPreFace(ctx, anchors, makeup);
 
       if (charData.faceMode === 'doodle' && charData.doodleDataUrl && !opts.dateMood) {
         if (!renderMongmongOnCanvas._doodleCache) renderMongmongOnCanvas._doodleCache = {};
@@ -1583,7 +2033,8 @@
         threeEngine.drawPresetFaceOnCtx(ctx, faceDrawData, fx, fy, fScale, effectiveSmile, opts.mouthOpenRatio || 0);
       }
 
-      if (makeup) drawMakeupPostFace(ctx, anchors, makeup);
+      if (magLookId) drawMagazineFacePost(ctx, anchors, magLookId);
+      else if (makeup) drawMakeupPostFace(ctx, anchors, makeup);
 
       // 비주얼 노벨 표정 보조 연출 (볼터치·당황 땀방울·시무룩 빗금)
       if (opts.dateMood === 'shy' || opts.dateMood === 'excited') {
@@ -1621,7 +2072,8 @@
       }
     }
 
-    if (dress) drawDimensionalAccOverlay(ctx, anchors, dress);
+    if (magLookId) drawMagazineLookCollageOverlay(ctx, anchors, magLookId);
+    else if (dress) drawDimensionalAccOverlay(ctx, anchors, dress);
 
     return anchors;
   }
@@ -2224,6 +2676,496 @@
     }
   }
 
+  // ═══════════════════════════════════════════════════════════════════════════
+  // 2D 종이 콜라주(PAPER CUTOUT) 5종 매거진 코디 & 메이크업 렌더러
+  // - 가위로 오린 듯한 흰 종이 여백(4~5px) + 진한 잉크 테두리 + 드롭 섀도우 적용
+  // ═══════════════════════════════════════════════════════════════════════════
+  function withPaperCutout(ctx, shadowDir, drawPathFn, paintInnerFn) {
+    ctx.save();
+    ctx.translate((shadowDir ? shadowDir.x : -0.7) * 6, -(shadowDir ? shadowDir.y : 0.7) * 6 + 5);
+    ctx.fillStyle = 'rgba(22, 18, 26, 0.76)';
+    drawPathFn();
+    ctx.fill();
+    ctx.restore();
+
+    ctx.save();
+    ctx.lineJoin = 'miter';
+    ctx.lineCap = 'butt';
+    ctx.strokeStyle = '#FFFDF7';
+    ctx.lineWidth = 10;
+    drawPathFn();
+    ctx.stroke();
+    ctx.restore();
+
+    ctx.save();
+    drawPathFn();
+    ctx.save();
+    ctx.clip();
+    paintInnerFn();
+    ctx.restore();
+    ctx.strokeStyle = '#16121A';
+    ctx.lineWidth = 2.6;
+    ctx.lineJoin = 'miter';
+    drawPathFn();
+    ctx.stroke();
+    ctx.restore();
+  }
+
+  function drawMagazineFacePre(ctx, a, lookId) {
+    const { fx, eyeY, cheekY, eyeSpacing, fScale } = a;
+    if (lookId === 'disco_glam') {
+      [-1, 1].forEach(side => {
+        const ex = fx + side * eyeSpacing;
+        ctx.save();
+        ctx.fillStyle = 'rgba(255, 194, 42, 0.68)';
+        ctx.beginPath();
+        ctx.ellipse(ex, eyeY - 12 * fScale, 28 * fScale, 17 * fScale, side * 0.14, 0, Math.PI * 2);
+        ctx.fill();
+        ctx.fillStyle = '#FFFFFF';
+        drawSparkleStar(ctx, ex - 9 * fScale, eyeY - 16 * fScale, 5.5 * fScale);
+        drawSparkleStar(ctx, ex + 10 * fScale, eyeY - 14 * fScale, 4.2 * fScale);
+        ctx.restore();
+      });
+    } else if (lookId === 'pop_avant') {
+      [-1, 1].forEach(side => {
+        const bx = fx + side * (eyeSpacing * 1.1);
+        const by = cheekY + 8 * fScale;
+        ctx.save();
+        ctx.fillStyle = 'rgba(225, 37, 27, 0.24)';
+        ctx.beginPath();
+        ctx.ellipse(bx, by, 21 * fScale, 13 * fScale, 0, 0, Math.PI * 2);
+        ctx.fill();
+        ctx.fillStyle = '#E1251B';
+        [[-8, -4], [0, -6], [8, -4], [-5, 3], [5, 3], [0, 8]].forEach(([dx, dy]) => {
+          ctx.beginPath();
+          ctx.arc(bx + dx * fScale, by + dy * fScale, 2.3 * fScale, 0, Math.PI * 2);
+          ctx.fill();
+        });
+        ctx.restore();
+      });
+    } else if (lookId === 'retro_punk') {
+      [-1, 1].forEach(side => {
+        const ex = fx + side * eyeSpacing;
+        ctx.save();
+        ctx.fillStyle = 'rgba(30, 22, 42, 0.78)';
+        ctx.beginPath();
+        ctx.ellipse(ex, eyeY - 6 * fScale, 29 * fScale, 20 * fScale, side * 0.15, 0, Math.PI * 2);
+        ctx.fill();
+        ctx.restore();
+      });
+    } else if (lookId === 'vintage_preppy') {
+      [-1, 1].forEach(side => {
+        const bx = fx + side * (eyeSpacing * 1.06);
+        const by = cheekY + 7 * fScale;
+        ctx.save();
+        ctx.fillStyle = 'rgba(255, 118, 146, 0.56)';
+        ctx.beginPath();
+        ctx.ellipse(bx, by, 22 * fScale, 13 * fScale, 0, 0, Math.PI * 2);
+        ctx.fill();
+        ctx.restore();
+      });
+    } else if (lookId === 'psychedelic_boho') {
+      [-1, 1].forEach(side => {
+        const ex = fx + side * eyeSpacing;
+        ctx.save();
+        const grad = ctx.createLinearGradient(ex, eyeY - 26 * fScale, ex, eyeY + 8 * fScale);
+        grad.addColorStop(0, 'rgba(255, 95, 65, 0.75)');
+        grad.addColorStop(1, 'rgba(255, 209, 0, 0.58)');
+        ctx.fillStyle = grad;
+        ctx.beginPath();
+        ctx.ellipse(ex, eyeY - 11 * fScale, 28 * fScale, 18 * fScale, 0, Math.PI, Math.PI * 2);
+        ctx.fill();
+        ctx.restore();
+      });
+    }
+  }
+
+  function drawMagazineFacePost(ctx, a, lookId) {
+    const { fx, eyeY, cheekY, mouthY, eyeSpacing, fScale } = a;
+    if (lookId === 'disco_glam') {
+      ctx.save();
+      ctx.fillStyle = '#E11D48';
+      ctx.strokeStyle = '#16121A';
+      ctx.lineWidth = 2.2 * fScale;
+      ctx.beginPath();
+      ctx.ellipse(fx, mouthY + 6 * fScale, 20 * fScale, 10 * fScale, 0, 0, Math.PI * 2);
+      ctx.fill();
+      ctx.stroke();
+      ctx.fillStyle = 'rgba(255, 255, 255, 0.88)';
+      ctx.beginPath();
+      ctx.ellipse(fx - 5 * fScale, mouthY + 3 * fScale, 6 * fScale, 2.5 * fScale, -0.2, 0, Math.PI * 2);
+      ctx.fill();
+      ctx.restore();
+    } else if (lookId === 'pop_avant') {
+      [-1, 1].forEach(side => {
+        const ex = fx + side * eyeSpacing;
+        ctx.save();
+        ctx.strokeStyle = '#16121A';
+        ctx.lineWidth = 4.6 * fScale;
+        ctx.lineCap = 'square';
+        ctx.beginPath();
+        ctx.moveTo(ex - side * 14 * fScale, eyeY - 12 * fScale);
+        ctx.lineTo(ex + side * 22 * fScale, eyeY - 18 * fScale);
+        ctx.lineTo(ex + side * 34 * fScale, eyeY - 30 * fScale);
+        ctx.stroke();
+        ctx.restore();
+      });
+    } else if (lookId === 'retro_punk') {
+      ctx.save();
+      ctx.fillStyle = '#8F1346';
+      ctx.strokeStyle = '#16121A';
+      ctx.lineWidth = 2.4 * fScale;
+      ctx.beginPath();
+      ctx.ellipse(fx, mouthY + 6 * fScale, 19 * fScale, 9 * fScale, 0, 0, Math.PI * 2);
+      ctx.fill();
+      ctx.stroke();
+      ctx.restore();
+    } else if (lookId === 'psychedelic_boho') {
+      [-1, 1].forEach(side => {
+        const sx = fx + side * (eyeSpacing + 18 * fScale);
+        const sy = cheekY + 9 * fScale;
+        ctx.save();
+        ctx.translate(sx, sy);
+        for (let k = 0; k < 6; k++) {
+          const ang = (k * Math.PI) / 3;
+          ctx.fillStyle = '#FFFDF8';
+          ctx.strokeStyle = '#16121A';
+          ctx.lineWidth = 1.5 * fScale;
+          ctx.beginPath();
+          ctx.arc(Math.cos(ang) * 7.5 * fScale, Math.sin(ang) * 7.5 * fScale, 4.4 * fScale, 0, Math.PI * 2);
+          ctx.fill();
+          ctx.stroke();
+        }
+        ctx.fillStyle = '#FFD100';
+        ctx.beginPath();
+        ctx.arc(0, 0, 4.2 * fScale, 0, Math.PI * 2);
+        ctx.fill();
+        ctx.stroke();
+        ctx.restore();
+      });
+    }
+  }
+
+  function drawMagazineLookCollageOverlay(ctx, a, lookId) {
+    const { torsoCX: cx, torsoW: w, neckY, waistY, fx, eyeY, eyeSpacing, fScale, headTop, shadowDir, backView } = a;
+    const bodyTop = neckY - 2;
+    const bodyH = Math.max(46, waistY - neckY + 14);
+
+    if (lookId === 'disco_glam') {
+      withPaperCutout(ctx, shadowDir, () => {
+        ctx.beginPath();
+        ctx.moveTo(cx - w * 0.28, waistY - 4);
+        ctx.lineTo(cx + w * 0.28, waistY - 4);
+        ctx.lineTo(cx + w * 0.56, waistY + 54);
+        ctx.lineTo(cx + w * 0.08, waistY + 54);
+        ctx.lineTo(cx, waistY + 18);
+        ctx.lineTo(cx - w * 0.08, waistY + 54);
+        ctx.lineTo(cx - w * 0.56, waistY + 54);
+        ctx.closePath();
+      }, () => {
+        const g = ctx.createLinearGradient(cx - w * 0.5, waistY, cx + w * 0.5, waistY + 54);
+        g.addColorStop(0, '#0093D5');
+        g.addColorStop(0.5, '#117EAD');
+        g.addColorStop(1, '#0A4B78');
+        ctx.fillStyle = g;
+        ctx.fillRect(cx - w * 0.6, waistY - 8, w * 1.2, 68);
+        ctx.strokeStyle = '#FFD100';
+        ctx.lineWidth = 3.2;
+        ctx.beginPath();
+        ctx.moveTo(cx - w * 0.26, waistY); ctx.lineTo(cx - w * 0.48, waistY + 54);
+        ctx.moveTo(cx + w * 0.26, waistY); ctx.lineTo(cx + w * 0.48, waistY + 54);
+        ctx.stroke();
+      });
+
+      withPaperCutout(ctx, shadowDir, () => {
+        ctx.beginPath();
+        ctx.moveTo(cx - w * 0.34, bodyTop);
+        ctx.lineTo(cx - w * 0.09, bodyTop);
+        ctx.lineTo(cx, bodyTop + bodyH * 0.44);
+        ctx.lineTo(cx + w * 0.09, bodyTop);
+        ctx.lineTo(cx + w * 0.34, bodyTop);
+        ctx.lineTo(cx + w * 0.38, bodyTop + bodyH);
+        ctx.lineTo(cx - w * 0.38, bodyTop + bodyH);
+        ctx.closePath();
+      }, () => {
+        const g = ctx.createLinearGradient(cx - w * 0.38, bodyTop, cx + w * 0.38, bodyTop + bodyH);
+        g.addColorStop(0, '#F5F7FA');
+        g.addColorStop(0.45, '#CBD2DF');
+        g.addColorStop(1, '#8D99AE');
+        ctx.fillStyle = g;
+        ctx.fillRect(cx - w * 0.45, bodyTop - 6, w * 0.9, bodyH + 12);
+        ctx.fillStyle = '#FFD100';
+        for (let i = 0; i < 4; i++) {
+          drawSparkleStar(ctx, cx + (i % 2 === 0 ? -w * 0.19 : w * 0.19), bodyTop + 14 + i * 10, 5.5);
+        }
+      });
+
+      if (!backView) {
+        withPaperCutout(ctx, shadowDir, () => {
+          ctx.beginPath();
+          [-1, 1].forEach(side => {
+            const sx = fx + side * eyeSpacing;
+            const rOuter = 30 * fScale;
+            const rInner = 14 * fScale;
+            for (let i = 0; i < 10; i++) {
+              const ang = (i * Math.PI) / 5 - Math.PI / 2;
+              const rr = i % 2 === 0 ? rOuter : rInner;
+              const px = sx + Math.cos(ang) * rr;
+              const py = eyeY + Math.sin(ang) * rr;
+              if (i === 0) ctx.moveTo(px, py); else ctx.lineTo(px, py);
+            }
+            ctx.closePath();
+          });
+        }, () => {
+          ctx.fillStyle = '#FFD100';
+          ctx.fillRect(fx - 120 * fScale, eyeY - 44 * fScale, 240 * fScale, 88 * fScale);
+          ctx.fillStyle = 'rgba(225, 37, 27, 0.32)';
+          ctx.fillRect(fx - 120 * fScale, eyeY - 44 * fScale, 240 * fScale, 44 * fScale);
+          ctx.strokeStyle = '#16121A';
+          ctx.lineWidth = 3.2 * fScale;
+          ctx.beginPath();
+          ctx.moveTo(fx - eyeSpacing * 0.45, eyeY);
+          ctx.lineTo(fx + eyeSpacing * 0.45, eyeY);
+          ctx.stroke();
+        });
+      }
+    } else if (lookId === 'pop_avant') {
+      const coatH = bodyH + 34;
+      withPaperCutout(ctx, shadowDir, () => {
+        ctx.beginPath();
+        ctx.moveTo(cx - w * 0.42, bodyTop);
+        ctx.lineTo(cx + w * 0.42, bodyTop);
+        ctx.lineTo(cx + w * 0.48, bodyTop + coatH);
+        ctx.lineTo(cx - w * 0.48, bodyTop + coatH);
+        ctx.closePath();
+      }, () => {
+        ctx.fillStyle = '#FAF7F2';
+        ctx.fillRect(cx - w * 0.52, bodyTop - 4, w * 1.04, coatH + 10);
+        ctx.fillStyle = '#E1251B';
+        ctx.fillRect(cx - w * 0.48, bodyTop, w * 0.44, coatH * 0.48);
+        ctx.fillStyle = '#FFD100';
+        ctx.fillRect(cx - w * 0.04, bodyTop, w * 0.52, coatH * 0.34);
+        ctx.fillStyle = '#0047BB';
+        ctx.fillRect(cx - w * 0.04, bodyTop + coatH * 0.34, w * 0.52, coatH * 0.66);
+        ctx.fillStyle = '#FFD100';
+        ctx.fillRect(cx - w * 0.48, bodyTop + coatH * 0.48, w * 0.22, coatH * 0.52);
+        ctx.strokeStyle = '#16121A';
+        ctx.lineWidth = 3.6;
+        ctx.beginPath();
+        ctx.moveTo(cx - w * 0.04, bodyTop); ctx.lineTo(cx - w * 0.04, bodyTop + coatH);
+        ctx.moveTo(cx - w * 0.48, bodyTop + coatH * 0.48); ctx.lineTo(cx - w * 0.04, bodyTop + coatH * 0.48);
+        ctx.moveTo(cx - w * 0.04, bodyTop + coatH * 0.34); ctx.lineTo(cx + w * 0.48, bodyTop + coatH * 0.34);
+        ctx.moveTo(cx - w * 0.26, bodyTop + coatH * 0.48); ctx.lineTo(cx - w * 0.26, bodyTop + coatH);
+        ctx.stroke();
+      });
+
+      withPaperCutout(ctx, shadowDir, () => {
+        ctx.beginPath();
+        ctx.moveTo(fx - 44 * fScale, headTop + 10 * fScale);
+        ctx.lineTo(fx - 26 * fScale, headTop - 18 * fScale);
+        ctx.lineTo(fx + 28 * fScale, headTop - 16 * fScale);
+        ctx.lineTo(fx + 44 * fScale, headTop + 6 * fScale);
+        ctx.closePath();
+      }, () => {
+        ctx.fillStyle = '#0047BB';
+        ctx.fillRect(fx - 56 * fScale, headTop - 26 * fScale, 112 * fScale, 42 * fScale);
+        ctx.fillStyle = '#E1251B';
+        ctx.beginPath();
+        ctx.arc(fx + 6 * fScale, headTop - 16 * fScale, 5.5 * fScale, 0, Math.PI * 2);
+        ctx.fill();
+      });
+    } else if (lookId === 'retro_punk') {
+      const jH = bodyH + 14;
+      withPaperCutout(ctx, shadowDir, () => {
+        ctx.beginPath();
+        ctx.moveTo(cx - w * 0.40, bodyTop);
+        ctx.lineTo(cx + w * 0.40, bodyTop);
+        ctx.lineTo(cx + w * 0.45, bodyTop + jH);
+        ctx.lineTo(cx - w * 0.45, bodyTop + jH);
+        ctx.closePath();
+      }, () => {
+        ctx.fillStyle = '#231D2B';
+        ctx.fillRect(cx - w * 0.48, bodyTop - 4, w * 0.96, jH + 8);
+        ctx.fillStyle = '#383044';
+        ctx.beginPath();
+        ctx.moveTo(cx - w * 0.28, bodyTop);
+        ctx.lineTo(cx, bodyTop + 26);
+        ctx.lineTo(cx - w * 0.34, bodyTop + 28);
+        ctx.closePath();
+        ctx.fill();
+        ctx.strokeStyle = '#E5E9F0';
+        ctx.lineWidth = 3;
+        ctx.beginPath();
+        ctx.moveTo(cx - w * 0.08, bodyTop + 6);
+        ctx.lineTo(cx + w * 0.18, bodyTop + jH - 6);
+        ctx.stroke();
+        [-1, 1].forEach(s => {
+          ctx.strokeStyle = '#FFD100';
+          ctx.lineWidth = 2.2;
+          ctx.strokeRect(cx + s * w * 0.24 - 7, bodyTop + 28, 14, 5);
+        });
+      });
+
+      withPaperCutout(ctx, shadowDir, () => {
+        ctx.beginPath();
+        ctx.roundRect(cx - w * 0.34, neckY - 8, w * 0.68, 22, 3);
+        ctx.roundRect(cx + w * 0.08, neckY + 8, w * 0.18, 36, 3);
+      }, () => {
+        ctx.fillStyle = '#E1251B';
+        ctx.fillRect(cx - w * 0.4, neckY - 10, w * 0.8, 60);
+        ctx.strokeStyle = '#16121A';
+        ctx.lineWidth = 3;
+        for (let k = -3; k <= 3; k++) {
+          ctx.beginPath();
+          ctx.moveTo(cx + k * 14, neckY - 10);
+          ctx.lineTo(cx + k * 14, neckY + 50);
+          ctx.stroke();
+        }
+        ctx.strokeStyle = '#FFD100';
+        ctx.lineWidth = 2.4;
+        ctx.beginPath();
+        ctx.moveTo(cx - w * 0.38, neckY + 2);
+        ctx.lineTo(cx + w * 0.38, neckY + 2);
+        ctx.stroke();
+      });
+
+      withPaperCutout(ctx, shadowDir, () => {
+        ctx.beginPath();
+        ctx.moveTo(fx - 38 * fScale, headTop + 12 * fScale);
+        ctx.lineTo(fx - 32 * fScale, headTop - 16 * fScale);
+        ctx.lineTo(fx - 12 * fScale, headTop - 2 * fScale);
+        ctx.lineTo(fx, headTop - 28 * fScale);
+        ctx.lineTo(fx + 14 * fScale, headTop - 4 * fScale);
+        ctx.lineTo(fx + 32 * fScale, headTop - 18 * fScale);
+        ctx.lineTo(fx + 38 * fScale, headTop + 12 * fScale);
+        ctx.closePath();
+      }, () => {
+        ctx.fillStyle = '#8F1346';
+        ctx.fillRect(fx - 46 * fScale, headTop - 34 * fScale, 92 * fScale, 52 * fScale);
+      });
+    } else if (lookId === 'vintage_preppy') {
+      const vestH = bodyH + 16;
+      withPaperCutout(ctx, shadowDir, () => {
+        ctx.beginPath();
+        ctx.moveTo(cx - w * 0.36, bodyTop);
+        ctx.lineTo(cx + w * 0.36, bodyTop);
+        ctx.lineTo(cx + w * 0.39, bodyTop + vestH);
+        ctx.lineTo(cx - w * 0.39, bodyTop + vestH);
+        ctx.closePath();
+      }, () => {
+        ctx.fillStyle = '#1FAB95';
+        ctx.fillRect(cx - w * 0.45, bodyTop - 4, w * 0.9, vestH + 8);
+        for (let row = 0; row < 2; row++) {
+          for (let colI = -1; colI <= 1; colI++) {
+            const dx = cx + colI * 22;
+            const dy = bodyTop + 18 + row * 22;
+            ctx.fillStyle = (row + colI) % 2 === 0 ? '#E7BEAC' : '#FFFDF8';
+            ctx.beginPath();
+            ctx.moveTo(dx, dy - 9); ctx.lineTo(dx + 9, dy); ctx.lineTo(dx, dy + 9); ctx.lineTo(dx - 9, dy);
+            ctx.closePath();
+            ctx.fill();
+          }
+        }
+        ctx.fillStyle = '#FFFDF8';
+        ctx.strokeStyle = '#16121A';
+        ctx.lineWidth = 2;
+        ctx.beginPath();
+        ctx.moveTo(cx - 18, bodyTop); ctx.lineTo(cx, bodyTop + 14); ctx.lineTo(cx + 18, bodyTop);
+        ctx.closePath();
+        ctx.fill(); ctx.stroke();
+      });
+
+      if (!backView) {
+        withPaperCutout(ctx, shadowDir, () => {
+          ctx.beginPath();
+          ctx.moveTo(cx, neckY + 10);
+          ctx.lineTo(cx - 24, neckY - 2);
+          ctx.lineTo(cx - 22, neckY + 22);
+          ctx.lineTo(cx, neckY + 13);
+          ctx.lineTo(cx + 22, neckY + 22);
+          ctx.lineTo(cx + 24, neckY - 2);
+          ctx.closePath();
+        }, () => {
+          ctx.fillStyle = '#E1251B';
+          ctx.fillRect(cx - 30, neckY - 6, 60, 34);
+          ctx.fillStyle = '#FFD100';
+          ctx.beginPath();
+          ctx.arc(cx, neckY + 10, 5, 0, Math.PI * 2);
+          ctx.fill();
+        });
+
+        withPaperCutout(ctx, shadowDir, () => {
+          ctx.beginPath();
+          [-1, 1].forEach(side => {
+            const gx = fx + side * eyeSpacing;
+            ctx.roundRect(gx - 26 * fScale, eyeY - 21 * fScale, 52 * fScale, 40 * fScale, 7 * fScale);
+          });
+        }, () => {
+          ctx.fillStyle = 'rgba(255, 253, 248, 0.35)';
+          ctx.fillRect(fx - 95 * fScale, eyeY - 26 * fScale, 190 * fScale, 52 * fScale);
+          ctx.strokeStyle = '#16121A';
+          ctx.lineWidth = 6 * fScale;
+          [-1, 1].forEach(side => {
+            const gx = fx + side * eyeSpacing;
+            ctx.strokeRect(gx - 24 * fScale, eyeY - 19 * fScale, 48 * fScale, 36 * fScale);
+          });
+          ctx.beginPath();
+          ctx.moveTo(fx - eyeSpacing + 24 * fScale, eyeY - 6 * fScale);
+          ctx.lineTo(fx + eyeSpacing - 24 * fScale, eyeY - 6 * fScale);
+          ctx.stroke();
+        });
+      }
+    } else if (lookId === 'psychedelic_boho') {
+      const ponchoH = bodyH + 26;
+      withPaperCutout(ctx, shadowDir, () => {
+        ctx.beginPath();
+        ctx.moveTo(cx - w * 0.32, bodyTop);
+        ctx.lineTo(cx + w * 0.32, bodyTop);
+        ctx.lineTo(cx + w * 0.62, bodyTop + ponchoH - 12);
+        ctx.lineTo(cx, bodyTop + ponchoH + 10);
+        ctx.lineTo(cx - w * 0.62, bodyTop + ponchoH - 12);
+        ctx.closePath();
+      }, () => {
+        ctx.fillStyle = '#FF7B54';
+        ctx.fillRect(cx - w * 0.66, bodyTop - 6, w * 1.32, ponchoH + 22);
+        [[0, 26], [-22, 42], [22, 42]].forEach(([dx, dy]) => {
+          const px = cx + dx, py = bodyTop + dy;
+          ctx.fillStyle = '#FFFDF8';
+          ctx.beginPath(); ctx.arc(px, py, 7, 0, Math.PI * 2); ctx.fill();
+          ctx.fillStyle = '#FFD100';
+          ctx.beginPath(); ctx.arc(px, py, 3.2, 0, Math.PI * 2); ctx.fill();
+        });
+        ctx.strokeStyle = '#322942';
+        ctx.lineWidth = 2.4;
+        for (let tX = -w * 0.50; tX <= w * 0.50; tX += 11) {
+          ctx.beginPath();
+          ctx.moveTo(cx + tX, bodyTop + ponchoH - 6);
+          ctx.lineTo(cx + tX, bodyTop + ponchoH + 9);
+          ctx.stroke();
+        }
+      });
+
+      withPaperCutout(ctx, shadowDir, () => {
+        ctx.beginPath();
+        ctx.ellipse(fx, headTop + 6 * fScale, 60 * fScale, 15 * fScale, -0.06, 0, Math.PI * 2);
+      }, () => {
+        ctx.fillStyle = '#E7BEAC';
+        ctx.fillRect(fx - 70 * fScale, headTop - 16 * fScale, 140 * fScale, 44 * fScale);
+      });
+      withPaperCutout(ctx, shadowDir, () => {
+        ctx.beginPath();
+        ctx.moveTo(fx - 26 * fScale, headTop + 3 * fScale);
+        ctx.quadraticCurveTo(fx, headTop - 26 * fScale, fx + 26 * fScale, headTop + 3 * fScale);
+        ctx.closePath();
+      }, () => {
+        ctx.fillStyle = '#D97706';
+        ctx.fillRect(fx - 32 * fScale, headTop - 30 * fScale, 64 * fScale, 38 * fScale);
+        ctx.fillStyle = '#8F1346';
+        ctx.fillRect(fx - 28 * fScale, headTop - 3 * fScale, 56 * fScale, 6 * fScale);
+      });
+    }
+  }
+
   // ── 메이크업 레이어 (원본 얼굴 좌표 위에 정렬 + 부위별 크기·회전 변환 적용) ──
   function drawMakeupPreFace(ctx, a, mk) {
     if (mk.blush) {
@@ -2502,11 +3444,12 @@
   // ═══════════════════════════════════════════════════════════════════════════
   const HUB_GREETINGS = [
     '안녕! 내 3D 조형 모습을 그대로 데려왔어!',
-    '16:9 배틀 스테이지에서 한판 승부 어때?',
-    '화장하는 곳과 옷 입히는 곳도 깔끔하게 새로 단장했대!'
+    '포토존 대결에서 스포트라이트를 독점해 볼까?',
+    '잡지에서 코디 스크랩을 찢어 나에게 입혀줘! ✂️✨'
   ];
 
   const MongmongWorld = {
+    CROWD_PHOTO_SOURCES,
     isTransitioning: false,
     lastClickOrigin: { x: window.innerWidth * 0.5, y: window.innerHeight * 0.5 },
     hubTalkUntil: 0,
@@ -2515,6 +3458,8 @@
     init: function () {
       loadPersistedState();
       this.bindCursorLight();
+      this.renderExhibitionCrowd();
+      this.bindCrowdCheerEvents();
       if (!this._debugShortcutBound) {
         this._debugShortcutBound = true;
         global.addEventListener('keydown', (e) => {
@@ -2524,6 +3469,124 @@
           }
         });
       }
+    },
+
+    buildGutterCutoutHTML: function (slotCfg, side) {
+      const photo = CROWD_PHOTO_SOURCES[slotCfg.photoIdx % CROWD_PHOTO_SOURCES.length] || CROWD_PHOTO_SOURCES[0];
+      const flipCls = side === 'right' ? 'crowd-flip-left' : '';
+      const depthCls = slotCfg.depth === 'fore' ? 'depth-fore' : 'depth-mid';
+      return `
+        <div class="world-crowd-cutout ${depthCls} ${photo.polyClass}"
+             style="width:${slotCfg.w}px;height:${slotCfg.h}px;top:${slotCfg.top};left:${slotCfg.left || 'auto'};right:${slotCfg.right || 'auto'};--base-tilt:${slotCfg.tilt}deg;animation-delay:${slotCfg.delay}s;">
+          <div class="world-crowd-cutout-orient ${flipCls}">
+            <div class="world-crowd-cutout-paper">
+              <div class="world-crowd-cutout-clip">
+                <img class="world-crowd-cutout-img" src="${photo.src}" alt="${photo.label} 실사 종이 콜라주" draggable="false" />
+                <div class="world-crowd-cutout-halftone" aria-hidden="true"></div>
+              </div>
+            </div>
+          </div>
+        </div>
+      `;
+    },
+
+    renderExhibitionCrowd: function () {
+      const leftSlots = [
+        // 중경: 서서 구경/팔짱 낀 관객 (15~20% 확대 및 중앙 쪽으로 더 겹치게 배치)
+        { photoIdx: 2, depth: 'mid', w: 186, h: 240, top: '3%', left: '6px', tilt: -3.5, delay: 0.1 },
+        { photoIdx: 3, depth: 'mid', w: 200, h: 256, top: '28%', left: '24px', tilt: 2.5, delay: 0.6 },
+        // 전경: 크게 클로즈업된 옆모습/카메라 어깨너머 실루엣
+        { photoIdx: 0, depth: 'fore', w: 262, h: 326, top: '47%', left: '-12px', tilt: 2, delay: 0.3 },
+        { photoIdx: 1, depth: 'fore', w: 230, h: 288, top: '65%', left: '34px', tilt: -2.5, delay: 0.9 }
+      ];
+      const rightSlots = [
+        // 우측 여백: 왼쪽(중앙 몽몽이 방향)을 바라보도록 scaleX(-1) 좌우 반전 적용
+        { photoIdx: 3, depth: 'mid', w: 190, h: 246, top: '4%', right: '8px', tilt: 3.5, delay: 0.25 },
+        { photoIdx: 0, depth: 'mid', w: 204, h: 260, top: '27%', right: '26px', tilt: -2.5, delay: 0.75 },
+        { photoIdx: 1, depth: 'fore', w: 262, h: 326, top: '48%', right: '-10px', tilt: -2, delay: 0.45 },
+        { photoIdx: 2, depth: 'fore', w: 238, h: 300, top: '64%', right: '30px', tilt: 2.5, delay: 1.05 }
+      ];
+
+      const leftGutter = document.getElementById('worldGutterCrowdLeft');
+      if (leftGutter) {
+        leftGutter.innerHTML = leftSlots.map(s => this.buildGutterCutoutHTML(s, 'left')).join('');
+      }
+      const rightGutter = document.getElementById('worldGutterCrowdRight');
+      if (rightGutter) {
+        rightGutter.innerHTML = rightSlots.map(s => this.buildGutterCutoutHTML(s, 'right')).join('');
+      }
+    },
+
+    triggerCrowdCheer: function (clientX, clientY) {
+      if (global.MongmongAudio) {
+        global.MongmongAudio.unlock();
+        global.MongmongAudio.playSfx('crowdCheer');
+      }
+
+      const worldEl = document.getElementById('viewMongmongWorld');
+      if (!worldEl || !worldEl.classList.contains('active')) return;
+
+      const cutouts = worldEl.querySelectorAll('.world-crowd-cutout');
+      cutouts.forEach((el, idx) => {
+        el.classList.remove('is-cutout-nodding');
+        el.style.animationDelay = '';
+        if (idx % 2 === 0 || Math.random() > 0.22) {
+          void el.offsetWidth;
+          el.classList.add('is-cutout-nodding');
+        }
+      });
+      clearTimeout(this._cheerResetTimer);
+      this._cheerResetTimer = setTimeout(() => {
+        worldEl.querySelectorAll('.world-crowd-cutout.is-cutout-nodding').forEach(el => {
+          el.classList.remove('is-cutout-nodding');
+        });
+      }, 1150);
+
+      const fxLayer = document.getElementById('worldCheerFxLayer');
+      if (!fxLayer) return;
+      const icons = ['👏', '🎉', '와아!', '✨', '💖', '찰칵!', '📸'];
+      const w = worldEl.clientWidth || window.innerWidth;
+      const h = worldEl.clientHeight || window.innerHeight;
+
+      for (let i = 0; i < 4; i++) {
+        const pop = document.createElement('div');
+        pop.className = 'world-cheer-pop';
+        pop.textContent = icons[(Math.floor(Math.random() * icons.length))];
+        let px;
+        let py;
+        if (i === 0 && typeof clientX === 'number' && typeof clientY === 'number' && (clientX > 0 || clientY > 0)) {
+          const rect = worldEl.getBoundingClientRect();
+          px = clientX - rect.left;
+          py = clientY - rect.top - 10;
+        } else {
+          px = (i % 2 === 0) ? (36 + Math.random() * 140) : (w - 36 - Math.random() * 140);
+          py = h * (0.22 + Math.random() * 0.56);
+        }
+        pop.style.left = Math.max(24, Math.min(w - 24, px)) + 'px';
+        pop.style.top = Math.max(50, Math.min(h - 24, py)) + 'px';
+        pop.style.animationDelay = (i * 0.06) + 's';
+        fxLayer.appendChild(pop);
+        setTimeout(() => pop.remove(), 950);
+      }
+    },
+
+    bindCrowdCheerEvents: function () {
+      if (this._crowdCheerBound) return;
+      this._crowdCheerBound = true;
+      const worldEl = document.getElementById('viewMongmongWorld');
+      if (!worldEl) return;
+
+      worldEl.addEventListener('click', (e) => {
+        if (!worldEl.classList.contains('active')) return;
+        const target = e.target;
+        if (!target || !target.closest) return;
+        if (target.closest('#btnAudioWorld')) return;
+        const interactive = target.closest(
+          'button, [role="button"], canvas, .world-room-bubble, .vn-dialogue-shell, .world-dialogue-box, input[type="range"], input[type="text"], .world-mode-card, .world-char-chip'
+        );
+        if (!interactive) return;
+        this.triggerCrowdCheer(e.clientX, e.clientY);
+      }, true);
     },
     Growth: GrowthEngine,
 
@@ -2669,14 +3732,36 @@
         worldEl.style.clipPath = 'none';
         worldEl.style.pointerEvents = 'auto';
         this.isTransitioning = false;
+        if (global.GlobalChannelDial) global.GlobalChannelDial.syncFromCurrentState();
       };
       anim.onfinish = finish;
       setTimeout(() => { if (this.isTransitioning) finish(); }, 760);
     },
 
+    openDirectMode: function (modeName) {
+      const worldEl = document.getElementById('viewMongmongWorld');
+      if (!worldEl) return;
+      this.isTransitioning = false;
+      worldEl.classList.add('active');
+      worldEl.style.clipPath = 'none';
+      worldEl.style.pointerEvents = 'auto';
+      this.setMode(modeName || 'hub');
+      this.startLoop();
+      if (global.GlobalChannelDial) global.GlobalChannelDial.syncFromCurrentState();
+    },
+
     returnToMuseum: function () {
       if (this.isTransitioning) return;
       this.isTransitioning = true;
+      if (this.Battle && typeof this.Battle.cleanup === 'function') {
+        this.Battle.cleanup();
+      }
+      if (STATE_STORE.mode === 'styling' && typeof this.resetStylingPose === 'function') {
+        this.resetStylingPose(false);
+      }
+      if (typeof switchView === 'function') {
+        switchView('3d');
+      }
       if (global.MongmongAudio) {
         global.MongmongAudio.playSfx('reveal');
         global.MongmongAudio.setTrack('museum3d');
@@ -2703,28 +3788,59 @@
         this.stopLoop();
         this.isTransitioning = false;
         if (typeof threeEngine !== 'undefined') threeEngine.onResize();
+        if (global.GlobalChannelDial) global.GlobalChannelDial.syncFromCurrentState();
       };
       anim.onfinish = finish;
       setTimeout(() => { if (this.isTransitioning) finish(); }, 540);
     },
 
+    resetStylingPose: function (reRenderNow) {
+      const art = getSelectedArtwork();
+      if (!art) return;
+      const custom = getCustomization(art.id);
+      if (custom && (custom.fashionPose || custom.poseIndex)) {
+        custom.fashionPose = null;
+        custom.poseIndex = 0;
+        persistState();
+      }
+      if (reRenderNow) {
+        if (STATE_STORE.mode === 'hub') {
+          const c = document.getElementById('worldHubCanvas');
+          const gp = GrowthEngine.getGrowthProfile(art.id);
+          if (c) renderMongmongOnCanvas(c, art, { zoom: 1.18, growthAuraTier: gp.auraTier, isEyeSmile: gp.isReady, fashionPose: null });
+        } else if (STATE_STORE.mode === 'exhibition') {
+          const ec = document.getElementById('exhibitionCharCanvas');
+          if (ec) renderMongmongOnCanvas(ec, art, { zoom: 1.0, showGroundShadow: true, fashionPose: null });
+        }
+      }
+    },
+
     setMode: function (modeName) {
-      if (this.Battle && typeof this.Battle.clearPromptTyping === 'function' && modeName !== 'battle') {
-        this.Battle.clearPromptTyping();
+      const prevMode = STATE_STORE.mode;
+      if (modeName === 'dressup' || modeName === 'makeup') {
+        modeName = 'styling';
+      }
+      if (prevMode === 'styling' && modeName !== 'styling') {
+        this.resetStylingPose(false);
+      }
+      if (this.Battle && typeof this.Battle.cleanup === 'function' && modeName !== 'battle') {
+        this.Battle.cleanup();
       }
       if (this.Date && typeof this.Date.clearTyping === 'function' && modeName !== 'date') {
         this.Date.clearTyping();
         if (typeof this.Date.clearChoiceTimers === 'function') this.Date.clearChoiceTimers();
       }
+      if (this.Exhibition && typeof this.Exhibition.clearJudgingTimers === 'function' && modeName !== 'exhibition') {
+        this.Exhibition.clearJudgingTimers();
+      }
       STATE_STORE.mode = modeName;
+      const worldShellEl = document.getElementById('viewMongmongWorld');
+      if (worldShellEl) worldShellEl.dataset.worldMode = modeName;
       if (global.MongmongAudio) {
-        const trackMap = { hub: 'hub', battle: 'battle', makeup: 'styling', date: 'styling', dressup: 'styling', exhibition: 'exhibition' };
+        const trackMap = { hub: 'hub', battle: 'battle', styling: 'styling', date: 'styling', exhibition: 'exhibition' };
         global.MongmongAudio.setTrack(trackMap[modeName] || 'hub');
         global.MongmongAudio.syncUI();
       }
-      document.querySelectorAll('.world-nav-pill[data-world-nav]').forEach(btn => {
-        btn.classList.toggle('active', btn.dataset.worldNav === modeName);
-      });
       document.querySelectorAll('.world-screen').forEach(scr => scr.classList.remove('active'));
       const target = document.getElementById(`worldScreen-${modeName}`);
       if (target) target.classList.add('active');
@@ -2734,10 +3850,9 @@
       if (titleEl) {
         const modeMap = {
           hub: '나만의 몽몽이 놀이터',
-          battle: '⚔️ MONGMONG BATTLE',
-          makeup: '💄 MONGMONG MAKEUP',
+          styling: '✂️ POP FASHION · 매거진 스타일링',
+          battle: '⚡ NO. 03 · SCENE STEALER (시선강탈)',
           date: '💬 MONGMONG TALK · 대화하기',
-          dressup: '👗 MONGMONG DRESS UP',
           exhibition: '🏆 MONGMONG EXHIBITION · 교수님 시상식'
         };
         titleEl.textContent = `${art.title || '몽몽이'} · ${modeMap[modeName] || ''}`;
@@ -2745,12 +3860,12 @@
 
       if (modeName === 'hub') this.renderHub();
       else if (modeName === 'battle') this.Battle.mount();
-      else if (modeName === 'makeup') this.Makeup.mount();
+      else if (modeName === 'styling') this.MagazineStyling.mount();
       else if (modeName === 'date') this.Date.mount();
-      else if (modeName === 'dressup') this.DressUp.mount();
       else if (modeName === 'exhibition') this.Exhibition.mount();
       this.syncGrowthAtmosphere(art.id);
       GrowthEngine.refreshDebugPanel();
+      if (global.GlobalChannelDial) global.GlobalChannelDial.syncFromCurrentState();
     },
 
     selectCharacter: function (artId) {
@@ -2762,6 +3877,37 @@
     },
 
     lastHubGreetingIdx: -1,
+    formatMagazineBubbleHTML: function (rawText) {
+      const esc = String(rawText || '')
+        .replace(/&/g, '&amp;')
+        .replace(/</g, '&lt;')
+        .replace(/>/g, '&gt;')
+        .replace(/"/g, '&quot;');
+      const highlights = [
+        { term: '포토존 스포트라이트 감각', cls: 'mag-bubble-hl-r' },
+        { term: '거울 앞 스타일 변신', cls: 'mag-bubble-hl-y' },
+        { term: '마주 앉은 깊은 수다', cls: 'mag-bubble-hl-y' },
+        { term: '스포트라이트', cls: 'mag-bubble-hl-r' },
+        { term: '전시회', cls: 'mag-bubble-hl-r' },
+        { term: '3D 조형', cls: 'mag-bubble-hl-y' },
+        { term: '반짝반짝', cls: 'mag-bubble-hl-y' },
+        { term: '포토존 대결', cls: 'mag-bubble-hl-r' },
+        { term: '코디 스크랩', cls: 'mag-bubble-hl-y' },
+        { term: '대상', cls: 'mag-bubble-hl-y' },
+        { term: '포토존', cls: 'mag-bubble-hl-r' },
+        { term: '스타일', cls: 'mag-bubble-hl-y' }
+      ];
+      let out = esc;
+      for (let i = 0; i < highlights.length; i++) {
+        const h = highlights[i];
+        if (out.indexOf(h.term) !== -1 && out.indexOf('mag-bubble-hl-') === -1) {
+          out = out.replace(h.term, '<span class="' + h.cls + '">' + h.term + '</span>');
+          break;
+        }
+      }
+      return out;
+    },
+
     pokeHubCharacter: function () {
       const art = getSelectedArtwork();
       const gp = GrowthEngine.getGrowthProfile(art.id);
@@ -2773,7 +3919,7 @@
       this.lastHubGreetingIdx = idx;
       const phrase = pool[idx];
       const b = document.getElementById('worldHubBubble');
-      if (b) b.textContent = phrase;
+      if (b) b.innerHTML = this.formatMagazineBubbleHTML(phrase);
       this.hubTalkUntil = performance.now() + 1800;
       if (global.MongmongAudio) {
         global.MongmongAudio.playVoiceBurst({
@@ -2787,44 +3933,154 @@
 
     renderHub: function () {
       const art = getSelectedArtwork();
-      const list = getAllAvailableMongmongs();
-      const meta = document.getElementById('worldHubCharMeta');
+      const arcText = document.getElementById('worldHubArcTextPath');
       const custom = getCustomization(art.id);
       const gp = GrowthEngine.getGrowthProfile(art.id);
 
-      const mkCount = (custom.makeup.eyeshadow ? 1 : 0) + (custom.makeup.blush ? 1 : 0) + (custom.makeup.lip ? 1 : 0) +
-        (custom.makeup.lashes ? 1 : 0) + custom.makeup.stickers.length + custom.makeup.accessories.length;
-      const drCount = Object.values(custom.dress).filter(Boolean).length;
-      if (meta) meta.textContent = `${art.title || '몽몽이'} · 메이크업 ${mkCount}개 · 코디 ${drCount}개`;
+      const equippedLook = getMagazineLook(custom.magazineLookId);
+      const metaStr = equippedLook
+        ? `${art.title || '몽몽이'} · ✂️ ${equippedLook.index} (${equippedLook.title})`
+        : `${art.title || '몽몽이'} · 매거진 스타일링 미착용`;
+      if (arcText) arcText.textContent = metaStr;
 
       const pill = document.getElementById('worldHubStagePill');
       if (pill) {
-        pill.innerHTML = `<span class="tag-dot" style="background:${gp.isReady ? '#FFCA3A' : '#8F1346'};"></span>${gp.badgeLabel}`;
+        pill.innerHTML = `<span class="tag-dot" style="background:${gp.isReady ? '#D91E2A' : '#141414'};"></span>${gp.badgeLabel}`;
       }
       const b = document.getElementById('worldHubBubble');
-      if (b) b.textContent = gp.hubGreet;
+      if (b) b.innerHTML = this.formatMagazineBubbleHTML(gp.hubGreet);
 
-      const exhBtn = document.getElementById('worldHubExhibitionBtn');
-      const exhSub = document.getElementById('worldHubExhibitionSub');
-      if (exhBtn) exhBtn.classList.toggle('is-ready', !!gp.isReady);
-      if (exhSub) exhSub.textContent = gp.exhibitionSub;
-
-      const sw = document.getElementById('worldCharSwitcher');
-      if (sw) {
-        sw.innerHTML = '';
-        list.forEach(item => {
-          const btn = document.createElement('button');
-          btn.type = 'button';
-          btn.className = `world-char-chip ${item.id === art.id ? 'active' : ''}`;
-          btn.textContent = item.title || '몽몽이';
-          btn.onclick = () => this.selectCharacter(item.id);
-          sw.appendChild(btn);
-        });
-      }
+      this.renderHubBook(gp);
 
       const c = document.getElementById('worldHubCanvas');
-      if (c) renderMongmongOnCanvas(c, art, { zoom: 1.18, growthAuraTier: gp.auraTier, isEyeSmile: gp.isReady });
+      if (c) renderMongmongOnCanvas(c, art, { zoom: 1.18, growthAuraTier: gp.auraTier, isEyeSmile: gp.isReady, fashionPose: null });
       this.syncGrowthAtmosphere(art.id);
+    },
+
+    HUB_PAGES: [
+      {
+        idx: 0,
+        no: '01',
+        bmLabel: '스타일링',
+        mode: 'styling',
+        masthead: 'POP FASHION',
+        sub: 'NO. 01 · MAGAZINE STYLING',
+        ktitle: '01 · 매거진 스타일링',
+        catchphrase: '세로 매거진 표지를 찢어 모델 몽몽이에게 직접 붙여 입혀라!',
+        issueTag: 'VOL. 78 · 25¢',
+        accent: '#C82838'
+      },
+      {
+        idx: 1,
+        no: '02',
+        bmLabel: '대화하기',
+        mode: 'date',
+        masthead: 'YOUNG TALK',
+        sub: 'NO. 02 · HEART TO HEART',
+        ktitle: '02 · 대화하기',
+        catchphrase: '내 몽몽이와 마주 앉아 5단계 밀착 토크로 교감을 쌓는 시간!',
+        issueTag: 'VOL. 79 · 25¢',
+        accent: '#1B5E9E'
+      },
+      {
+        idx: 2,
+        no: '03',
+        bmLabel: '시선강탈',
+        mode: 'battle',
+        masthead: 'SCENE STEALER',
+        sub: 'NO. 03 · SCENE STEALER',
+        ktitle: '03 · 시선강탈',
+        catchphrase: '135° 황금 조명 각도로 파파라치 스포트라이트를 독점하라!',
+        issueTag: 'VOL. 80 · 30¢',
+        accent: '#C82838'
+      },
+      {
+        idx: 3,
+        no: '04',
+        bmLabel: '전시회',
+        mode: 'exhibition',
+        masthead: 'GRAND JURY',
+        sub: 'NO. 04 · FINAL CRITIQUE',
+        ktitle: '04 · 전시회 심사',
+        catchphrase: '교수진 3인의 스톱모션 크리틱 & 전시회 대상 시상식!',
+        issueTag: 'FINAL · PASS',
+        accent: '#1A789E'
+      }
+    ],
+    activeHubPageIdx: 0,
+    _isHubFlipping: false,
+
+    buildHubPageInnerHTML: function (page) {
+      return `
+        <div class="hub-pulp-head">
+          <span class="hub-pulp-issue">${page.issueTag}</span>
+          <span class="hub-pulp-price">PAGE ${page.no} / 04</span>
+        </div>
+        <div class="hub-pulp-body">
+          <span class="hub-pulp-sub" style="background:${page.accent};">${page.sub}</span>
+          <div class="hub-pulp-title">${page.masthead}</div>
+          <div class="hub-pulp-ktitle">${page.ktitle}</div>
+          <p class="hub-pulp-catch">${page.catchphrase}</p>
+        </div>
+        <div class="hub-pulp-footer">
+          <button type="button" class="hub-pulp-enter-btn" onclick="MongmongWorld.setMode('${page.mode}')">입장하기 ↗</button>
+          <button type="button" class="hub-pulp-flip-btn" onclick="MongmongWorld.turnHubPage(${(page.idx + 1) % 4})">다음 페이지 넘기기 ↗</button>
+        </div>
+      `;
+    },
+
+    renderHubBook: function (gp, flipPrevIdx) {
+      const mount = document.getElementById('worldHubBookMount');
+      if (!mount) return;
+      const pages = this.HUB_PAGES;
+      const curIdx = Math.max(0, Math.min(pages.length - 1, this.activeHubPageIdx || 0));
+      const curPage = pages[curIdx];
+      const flipLeafHtml = (typeof flipPrevIdx === 'number' && pages[flipPrevIdx])
+        ? `<div class="world-pulp-flip-leaf">${this.buildHubPageInnerHTML(pages[flipPrevIdx])}</div>`
+        : '';
+
+      mount.innerHTML = `
+        <div class="world-pulp-book-stage">
+          <article class="world-pulp-page-card">
+            ${this.buildHubPageInnerHTML(curPage)}
+          </article>
+          ${flipLeafHtml}
+        </div>
+        <nav class="hub-bookmark-rail" aria-label="잡지 책갈피 메뉴">
+          ${pages.map((p, idx) => `
+            <button type="button"
+              class="hub-bookmark-tab ${idx === curIdx ? 'active' : ''}"
+              onclick="MongmongWorld.turnHubPage(${idx})">
+              <span class="bm-no">${p.no}</span>
+              <span>${p.bmLabel}</span>
+            </button>
+          `).join('')}
+        </nav>
+      `;
+    },
+
+    turnHubPage: function (targetIdx) {
+      const len = this.HUB_PAGES.length;
+      const nextIdx = ((targetIdx % len) + len) % len;
+      if (nextIdx === this.activeHubPageIdx || this._isHubFlipping) return;
+
+      const prevIdx = this.activeHubPageIdx;
+      this.activeHubPageIdx = nextIdx;
+      this._isHubFlipping = true;
+
+      if (global.MongmongAudio) {
+        global.MongmongAudio.unlock();
+        global.MongmongAudio.playSfx('pageFlip');
+      }
+
+      const gp = GrowthEngine.getGrowthProfile(getSelectedArtwork().id);
+      this.renderHubBook(gp, prevIdx);
+
+      setTimeout(() => {
+        const leaf = document.querySelector('#worldHubBookMount .world-pulp-flip-leaf');
+        if (leaf) leaf.remove();
+        this._isHubFlipping = false;
+      }, 540);
     },
 
     startLoop: function () {
@@ -2845,36 +4101,47 @@
           const mouthOpen = isTalking ? ((Math.sin(t * 18) + 1) * 0.48) : 0;
           if (c) renderMongmongOnCanvas(c, art, { zoom: 1.18, animTime: t, growthAuraTier: gp.auraTier, isEyeSmile: isTalking || gp.isReady, mouthOpenRatio: mouthOpen });
         } else if (STATE_STORE.mode === 'battle') {
-          this.Battle.tickFx();
+          this.Battle.tickLoop(now);
           const st = this.Battle.state;
           if (st) {
-            const pc = document.getElementById('battlePlayerCanvas');
-            const rc = document.getElementById('battleRivalCanvas');
-            if (pc && st.player) {
-              renderMongmongOnCanvas(pc, st.player.art, {
-                zoom: 1.62, offsetY: 64, backView: true, animTime: t, isEyeSmile: st.winner === 'player'
+            const pc = document.getElementById('photoPlayerCanvas');
+            const rc = document.getElementById('photoRivalCanvas');
+            const pIllusion = this.Battle.getFighterIllusionState(true, now);
+            const rIllusion = this.Battle.getFighterIllusionState(false, now);
+            if (pc && st.playerArt) {
+              renderMongmongOnCanvas(pc, st.playerArt, {
+                zoom: pIllusion.depthPopScale > 1.25 ? 1.15 : (pIllusion.depthPopScale < 0.28 ? 1.05 : 1.12),
+                showGroundShadow: true,
+                animTime: t,
+                isEyeSmile: now < (st.playerSmileUntil || 0) || st.winner === 'player',
+                dateMood: pIllusion.depthPopScale < 0.25 ? 'flustered' : (now < (st.playerSmileUntil || 0) ? 'maxjoy' : 'happy'),
+                illusionState: pIllusion
               });
             }
-            if (rc && st.rival) {
-              renderMongmongOnCanvas(rc, st.rival.art, {
-                zoom: 1.12, animTime: t + 1.1, isEyeSmile: st.winner === 'rival'
+            if (rc && st.rivalArt) {
+              renderMongmongOnCanvas(rc, st.rivalArt, {
+                zoom: rIllusion.depthPopScale > 1.25 ? 1.10 : (rIllusion.depthPopScale < 0.28 ? 1.0 : 1.06),
+                showGroundShadow: true,
+                animTime: t + 1.2,
+                isEyeSmile: now < (st.rivalFlexUntil || 0) || st.winner === 'rival',
+                dateMood: rIllusion.depthPopScale < 0.25 ? 'gloomy' : (now < (st.rivalFlexUntil || 0) ? 'excited' : 'happy'),
+                illusionState: rIllusion
               });
             }
           }
-        } else if (STATE_STORE.mode === 'makeup') {
-          const c = document.getElementById('worldMakeupCanvas');
+        } else if (STATE_STORE.mode === 'styling') {
+          const c = document.getElementById('worldStylingCanvas');
           const art = getSelectedArtwork();
-          const isSmiling = this.Makeup.mirrorSmileUntil && now < this.Makeup.mirrorSmileUntil;
+          const custom = getCustomization(art.id);
+          const isSmiling = this.MagazineStyling.flashSmileUntil && now < this.MagazineStyling.flashSmileUntil;
           if (c) {
             renderMongmongOnCanvas(c, art, {
-              zoom: 2.35, focusFace: true, faceTargetYFrac: 0.52, rotAmp: 0.16, bobAmp: 0.015, animTime: t, isEyeSmile: !!isSmiling
+              zoom: 0.96,
+              showGroundShadow: true,
+              animTime: t,
+              fashionPose: custom.fashionPose || 'runway_hip',
+              isEyeSmile: !!isSmiling
             });
-          }
-        } else if (STATE_STORE.mode === 'dressup') {
-          const c = document.getElementById('worldDressupCanvas');
-          const art = getSelectedArtwork();
-          if (c) {
-            renderMongmongOnCanvas(c, art, { zoom: 0.94, showGroundShadow: true, animTime: t });
           }
         } else if (STATE_STORE.mode === 'date' && this.Date.state && this.Date.state.subPhase !== 'result') {
           const c = document.getElementById('dateVnCanvas');
@@ -2925,83 +4192,45 @@
     // ═════════════════════════════════════════════════════════════════════════
     // 2. MONGMONG BATTLE — 16:9 70/30 대각선 구도 + 7규칙 입체 조형 UI 박스
     // ═════════════════════════════════════════════════════════════════════════
+    // 2. PHOTOZONE DUEL — 파파라치 & 스포트라이트 대결 (15초 셔터 리듬 · 수치 미표시)
+    // ═════════════════════════════════════════════════════════════════════════
+    // 2. 3D ILLUSION SPOTLIGHT CLASH (입체 착시 포토존 대결 — 2D-to-3D 모듈러 입체화 + 135° 조명 타이밍)
+    // ═════════════════════════════════════════════════════════════════════════
     Battle: {
       state: null,
-      fxParticles: [],
-      promptTimer: null,
+      _keyBound: false,
 
-      clearPromptTyping: function () {
-        if (this.promptTimer) {
-          clearInterval(this.promptTimer);
-          this.promptTimer = null;
+      cleanup: function () {
+        if (this.state && this.state.running) {
+          this.state.running = false;
         }
       },
 
-      typePrompt: function (text, speakerArt, mood) {
-        this.clearPromptTyping();
-        const prEl = document.getElementById('battlePromptText');
-        const full = String(text || '');
-        if (!prEl || !full) return;
-        let idx = 0;
-        prEl.textContent = '';
-        this.promptTimer = setInterval(() => {
-          if (STATE_STORE.mode !== 'battle') {
-            this.clearPromptTyping();
-            return;
+      bindKeys: function () {
+        if (this._keyBound) return;
+        this._keyBound = true;
+        global.addEventListener('keydown', (e) => {
+          const worldEl = document.getElementById('viewMongmongWorld');
+          if (!worldEl || !worldEl.classList.contains('active')) return;
+          if (STATE_STORE.mode !== 'battle') return;
+          const st = this.state;
+          if (!st || !st.running || st.winner) return;
+          if (e.code === 'Space' || e.key === ' ') {
+            const activeTag = document.activeElement && document.activeElement.tagName;
+            if (activeTag === 'INPUT' || activeTag === 'TEXTAREA') return;
+            e.preventDefault();
+            this.strikePose();
           }
-          const el = document.getElementById('battlePromptText');
-          if (!el) {
-            this.clearPromptTyping();
-            return;
-          }
-          idx += 1;
-          el.textContent = full.slice(0, idx);
-          const ch = full.charAt(idx - 1);
-          if (global.MongmongAudio) {
-            global.MongmongAudio.playVoiceBlip({
-              char: ch,
-              art: speakerArt || (this.state && this.state.player && this.state.player.art),
-              mood: mood || '',
-              minGapSec: 0.038
-            });
-          }
-          if (idx >= full.length) {
-            this.clearPromptTyping();
-          }
-        }, 20);
+        });
       },
 
       mount: function () {
-        this.clearPromptTyping();
+        this.bindKeys();
         const playerArt = getSelectedArtwork();
         const rivals = getPartnerCandidates(playerArt.id);
-        const rivalArt = (this.state && rivals.find(r => r.id === this.state.rival.art.id)) || rivals[0];
+        const prevRivalId = this.state && this.state.rivalArt && this.state.rivalArt.id;
+        const rivalArt = rivals.find(r => r.id === prevRivalId) || rivals[0];
         this.initMatch(playerArt, rivalArt);
-      },
-
-      initMatch: function (playerArt, rivalArt) {
-        this.clearPromptTyping();
-        const pProf = deriveBattleProfile(playerArt);
-        const rProf = deriveBattleProfile(rivalArt);
-        const pMaxHp = Math.round(pProf.maxHp * 1.25);
-        const pAtk = Math.round(pProf.atk * 1.15);
-        const rMaxHp = Math.max(70, Math.round(rProf.maxHp * 0.85));
-        const rAtk = Math.max(15, Math.round(rProf.atk * 0.78));
-        this.fxParticles = [];
-        this.state = {
-          player: { ...pProf, maxHp: pMaxHp, hp: pMaxHp, atk: pAtk, en: 60, guarding: false },
-          rival: { ...rProf, maxHp: rMaxHp, hp: rMaxHp, atk: rAtk, en: 25, guarding: false },
-          subMenu: null, // null | 'ATTACK' | 'SKILL' | 'ITEM' | 'SWITCH'
-          selectedMainCmd: 'ATTACK',
-          busy: false,
-          winner: null,
-          promptText: `What will ${pProf.name} do?`,
-          itemsUsed: { candy: 2, battery: 2, prism: 1 },
-          matchStats: { actionsUsed: [], usedUlt: false, usedGuard: false, usedAffinityAdv: false },
-          growthFeedback: null
-        };
-        this.renderUI();
-        this.typePrompt(this.state.promptText, this.state.player.art);
       },
 
       pickOpponent: function (rivalId) {
@@ -3010,417 +4239,425 @@
         if (rivalArt) this.initMatch(pArt, rivalArt);
       },
 
-      openCmdMenu: function (cmd) {
-        const st = this.state;
-        if (!st || st.busy || st.winner) return;
-        st.selectedMainCmd = cmd;
-        st.subMenu = cmd;
-        if (cmd === 'ATTACK') st.promptText = `${st.player.name}의 공격 방식을 선택하세요!`;
-        else if (cmd === 'SKILL') st.promptText = `${st.player.name}의 특수/방어/필살 기술을 선택하세요!`;
-        else if (cmd === 'ITEM') st.promptText = `사용할 배틀 아이템을 선택하세요!`;
-        else if (cmd === 'SWITCH') st.promptText = `교체 출전할 내 몽몽이를 선택하세요!`;
+      initMatch: function (playerArt, rivalArt) {
+        const now = performance.now();
+        const activeLook = getMagazineLook(getCustomization(playerArt.id).magazineLookId);
+        const sculptProfile = getSculptSystemProfile(playerArt);
+        const rivalProfile = getSculptSystemProfile(rivalArt);
+        // 조형 안정도와 매거진 스타일에 따라 초기 스포트라이트 끌어당김 보정
+        const stabilityBoost = (sculptProfile.stability - 0.52) * 10;
+        const startDom = Math.max(44, Math.min(62, Math.round(50 + stabilityBoost + (activeLook ? 4 : 0))));
+        this.state = {
+          playerArt,
+          rivalArt,
+          activeLook,
+          sculptProfile,
+          rivalProfile,
+          running: true,
+          winner: null,
+          durationMs: 15000,
+          startMs: now,
+          lastTickMs: now,
+          remainingSec: 15,
+          ringPhase: 0.4,
+          ringScale: 0.92,
+          goldenAngleDeg: 135,
+          illusionPopPulse: 0,
+          // 우세 비율 (0 = 완전 라이벌 3D / 플레이어 2D 평면, 50 = 균형, 100 = 플레이어 3D Pop-Out / 라이벌 2D 평면)
+          dominance: startDom,
+          illusionAccum: 0,
+          synergyAccum: 0,
+          domSamples: 0,
+          flashesCount: 0,
+          crowdCheerPulses: 0,
+          poseAttempts: 0,
+          poseAccuracySum: 0,
+          nextRivalActMs: now + 1120,
+          playerSmileUntil: 0,
+          rivalFlexUntil: 0
+        };
         this.renderUI();
-        this.typePrompt(st.promptText, st.player.art);
+        this.updateVisualStage();
       },
 
-      closeSubMenu: function () {
+      getFighterIllusionState: function (isPlayer, now) {
         const st = this.state;
-        if (!st || st.busy || st.winner) return;
-        st.subMenu = null;
-        st.promptText = `What will ${st.player.name} do?`;
-        this.renderUI();
-        this.typePrompt(st.promptText, st.player.art);
-      },
-
-      switchPlayerFighter: function (artId) {
-        const st = this.state;
-        if (!st || st.busy || st.winner) return;
-        const nextArt = getAllAvailableMongmongs().find(a => a.id === artId);
-        if (!nextArt || nextArt.id === st.player.art.id) return;
-        const prof = deriveBattleProfile(nextArt);
-        const pMaxHp = Math.round(prof.maxHp * 1.25);
-        const pAtk = Math.round(prof.atk * 1.15);
-        STATE_STORE.selectedArtId = nextArt.id;
-        st.player = { ...prof, maxHp: pMaxHp, hp: pMaxHp, atk: pAtk, en: 60, guarding: false };
-        if (st.matchStats && !st.matchStats.actionsUsed.includes('switch')) st.matchStats.actionsUsed.push('switch');
-        st.subMenu = null;
-        st.busy = true;
-        st.promptText = `🔄 ${prof.name}(으)로 교체 출전했습니다!`;
-        this.renderUI();
-        this.typePrompt(st.promptText, st.player.art, 'excited');
-        setTimeout(() => this.runRivalTurn(), 560);
-      },
-
-      useBattleItem: function (itemId) {
-        const st = this.state;
-        if (!st || st.busy || st.winner) return;
-        if ((st.itemsUsed[itemId] || 0) <= 0) return;
-        const it = BATTLE_ITEMS.find(x => x.id === itemId);
-        if (!it) return;
-
-        st.itemsUsed[itemId] -= 1;
-        st.busy = true;
-        st.subMenu = null;
-        if (st.matchStats && !st.matchStats.actionsUsed.includes('item')) st.matchStats.actionsUsed.push('item');
-
-        if (it.effect === 'heal') {
-          st.player.hp = Math.min(st.player.maxHp, st.player.hp + it.value);
-          this.spawnBattleFx('shield', 'left', '#1FAB95');
-          if (global.MongmongAudio) global.MongmongAudio.playSfx('heal');
-          st.promptText = `🍬 [${it.name}] 사용! HP +${it.value} 회복!`;
-        } else if (it.effect === 'en') {
-          st.player.en = Math.min(100, st.player.en + it.value);
-          this.spawnBattleFx('burst', 'left', '#1FAB95');
-          if (global.MongmongAudio) global.MongmongAudio.playSfx('heal');
-          st.promptText = `🔋 [${it.name}] 사용! EN +${it.value} 충전!`;
-        } else if (it.effect === 'atk') {
-          st.player.atk += it.value;
-          this.spawnBattleFx('mega', 'left', '#117EAD');
-          if (global.MongmongAudio) global.MongmongAudio.playSfx('popout');
-          st.promptText = `💎 [${it.name}] 사용! ATK +${it.value} 상승!`;
+        if (!st) {
+          return { lightAngleDeg: 135, shadowOpacity: 0.80, depthPopScale: 1.0, layerSpread: 1.0, shadowDistMult: 1.0 };
         }
-        this.updateBarsAndPrompt(st.player.art, 'excited');
-        setTimeout(() => this.runRivalTurn(), 620);
+        const dom = isPlayer ? st.dominance : (100 - st.dominance);
+        const pulse = isPlayer ? (st.illusionPopPulse || 0) : 0;
+        const baseLight = isPlayer ? st.sculptProfile.lightAngleDeg : st.rivalProfile.lightAngleDeg;
+
+        // 우세할수록 80~95% 그림자 + 레이어 Z 팽창 + 135° 조명 고정 / 열세할수록 10% 이하 그림자 + 평면 2D 종이 위축
+        if (dom >= 54) {
+          const t = Math.min(1, (dom - 54) / 42);
+          return {
+            mode: 'popout',
+            lightAngleDeg: baseLight + (135 - baseLight) * (0.65 + t * 0.35),
+            shadowOpacity: Math.min(0.95, 0.80 + t * 0.15 + pulse * 0.04),
+            depthPopScale: 1.14 + t * 0.64 + pulse * 0.48,
+            layerSpread: 1.03 + t * 0.11 + pulse * 0.07,
+            shadowDistMult: 1.16 + t * 0.56 + pulse * 0.25
+          };
+        }
+        if (dom >= 40) {
+          const t = (dom - 40) / 14;
+          return {
+            mode: 'balanced',
+            lightAngleDeg: 95 + t * 40,
+            shadowOpacity: 0.46 + t * 0.32,
+            depthPopScale: 0.56 + t * 0.52 + pulse * 0.35,
+            layerSpread: 0.98 + t * 0.05,
+            shadowDistMult: 0.72 + t * 0.42
+          };
+        }
+        const flatT = Math.max(0, Math.min(1, (40 - dom) / 34));
+        return {
+          mode: 'flat2d',
+          lightAngleDeg: isPlayer ? (42 - flatT * 22) : (218 + flatT * 22),
+          shadowOpacity: Math.max(0.05, 0.10 - flatT * 0.04),
+          depthPopScale: Math.max(0.05, 0.24 - flatT * 0.18),
+          layerSpread: Math.max(0.93, 0.97 - flatT * 0.04),
+          shadowDistMult: Math.max(0.28, 0.48 - flatT * 0.20)
+        };
       },
 
-      useSkill: function (skillId) {
-        const st = this.state;
-        if (!st || st.busy || st.winner) return;
-        const skill = st.player.skills.find(s => s.id === skillId);
-        if (!skill || st.player.en < skill.cost) return;
-
-        st.busy = true;
-        st.subMenu = null;
-        st.player.guarding = false;
-        st.player.en = Math.min(100, Math.max(0, st.player.en - skill.cost + (skill.gain || 0)));
-        const ms = st.matchStats || (st.matchStats = { actionsUsed: [], usedUlt: false, usedGuard: false, usedAffinityAdv: false });
-        if (!ms.actionsUsed.includes(skill.id)) ms.actionsUsed.push(skill.id);
-
-        const pCanvas = document.getElementById('battlePlayerCanvas');
-        const rCanvas = document.getElementById('battleRivalCanvas');
-        const arena = document.getElementById('battleArena');
-
-        if (skill.kind === 'guard') {
-          st.player.guarding = true;
-          ms.usedGuard = true;
-          const heal = 18;
-          st.player.hp = Math.min(st.player.maxHp, st.player.hp + heal);
-          st.player.en = Math.min(100, st.player.en + 10);
-          this.spawnBattleFx('shield', 'left', '#1FAB95');
-          if (global.MongmongAudio) global.MongmongAudio.playSfx('guard');
-          st.promptText = `🛡️ ${st.player.name}의 [${skill.name}]! 피해 75% 방어 & HP +${heal}`;
-          this.updateBarsAndPrompt(st.player.art);
-        } else {
-          if (pCanvas) pCanvas.classList.add('lunge-right');
-          if (skill.id === 'ult') ms.usedUlt = true;
-          const pShape = ((st.player.art && st.player.art.characterData) || st.player.art || {}).shapeType || 'circle';
-          const rShape = ((st.rival.art && st.rival.art.characterData) || st.rival.art || {}).shapeType || 'circle';
-          const aff = GrowthEngine.getShapeAffinity(pShape, rShape);
-          if (aff.relation === 'adv') ms.usedAffinityAdv = true;
-
-          const raw = (st.player.atk * skill.power * 1.14 * aff.mult) - st.rival.def * 0.28;
-          const crit = Math.random() < (skill.id === 'ult' ? 0.42 : 0.22);
-          let dmg = Math.max(12, Math.round(raw * (crit ? 1.35 : 1.0)));
-          if (st.rival.guarding) {
-            dmg = Math.max(6, Math.round(dmg * 0.45));
-            st.rival.guarding = false;
-          }
-          st.rival.hp = Math.max(0, st.rival.hp - dmg);
-          this.spawnBattleFx(skill.fx, 'right', st.player.attrColor);
-          if (global.MongmongAudio) global.MongmongAudio.playSfx(skill.id === 'ult' ? 'ult' : 'attack');
-          if (rCanvas) rCanvas.classList.add('is-hit');
-          if (arena) {
-            arena.classList.remove('shake-hit', 'shake-heavy');
-            void arena.offsetWidth;
-            arena.classList.add(skill.id === 'ult' ? 'shake-heavy' : 'shake-hit');
-          }
-          const affPrefix = aff.label ? `${aff.label} ` : '';
-          st.promptText = `💥 ${st.player.name}의 [${skill.name}]! ${affPrefix}${crit ? '크리티컬! ' : ''}-${dmg} HP!`;
-          this.updateBarsAndPrompt(st.player.art, crit || skill.id === 'ult' ? 'excited' : '');
+      triggerCameraFlash: function (side, withCheer) {
+        const flashEl = document.getElementById('photoFlashOverlay');
+        if (flashEl) {
+          flashEl.classList.remove('is-flashing');
+          void flashEl.offsetWidth;
+          flashEl.classList.add('is-flashing');
         }
-
-        setTimeout(() => {
-          if (pCanvas) pCanvas.classList.remove('lunge-right');
-          if (rCanvas) rCanvas.classList.remove('is-hit');
-          if (st.rival.hp <= 0) {
-            st.winner = 'player';
-            st.busy = false;
-            st.growthFeedback = GrowthEngine.recordBattleOutcome({
-              artId: st.player.art.id,
-              won: true,
-              actionsUsed: ms.actionsUsed,
-              usedUlt: ms.usedUlt,
-              usedGuard: ms.usedGuard,
-              usedAffinityAdv: ms.usedAffinityAdv
-            });
-            st.promptText = `🏆 ${st.player.name}이(가) 배틀에서 승리했습니다!`;
-            if (global.MongmongAudio) global.MongmongAudio.playSfx('victory');
-            this.renderUI();
-            this.typePrompt(st.promptText, st.player.art, 'maxjoy');
-            return;
+        const pLeft = document.getElementById('photoPaparazziLeft');
+        const pRight = document.getElementById('photoPaparazziRight');
+        [pLeft, pRight].forEach((el, idx) => {
+          if (!el) return;
+          if (!side || (side === 'left' && idx === 0) || (side === 'right' && idx === 1) || side === 'both') {
+            el.classList.remove('is-shooting');
+            void el.offsetWidth;
+            el.classList.add('is-shooting');
           }
-          this.runRivalTurn();
-        }, 620);
-      },
-
-      runRivalTurn: function () {
-        const st = this.state;
-        const pCanvas = document.getElementById('battlePlayerCanvas');
-        const rCanvas = document.getElementById('battleRivalCanvas');
-        const arena = document.getElementById('battleArena');
-
-        const usable = st.rival.skills.filter(s => st.rival.en >= s.cost);
-        const basicS = usable.find(s => s.id === 'basic') || st.rival.skills[0];
-        const specS = usable.find(s => s.id === 'special');
-        const guardS = usable.find(s => s.kind === 'guard');
-        const ultS = usable.find(s => s.id === 'ult');
-        let chosen = basicS;
-        const roll = Math.random();
-        if (ultS && st.rival.hp < st.rival.maxHp * 0.55 && roll < 0.22) {
-          chosen = ultS;
-        } else if (guardS && st.rival.hp < st.rival.maxHp * 0.4 && roll < 0.42) {
-          chosen = guardS;
-        } else if (specS && roll < 0.38) {
-          chosen = specS;
-        }
-
-        st.rival.guarding = false;
-        st.rival.en = Math.min(100, Math.max(0, st.rival.en - chosen.cost + (chosen.gain || 0)));
-
-        if (chosen.kind === 'guard') {
-          st.rival.guarding = true;
-          st.rival.hp = Math.min(st.rival.maxHp, st.rival.hp + 8);
-          this.spawnBattleFx('shield', 'right', '#1FAB95');
-          if (global.MongmongAudio) global.MongmongAudio.playSfx('guard');
-          st.promptText = `🛡️ 상대 ${st.rival.name}의 [${chosen.name}]! 방어 태세!`;
-          this.updateBarsAndPrompt(st.rival.art);
-        } else {
-          if (rCanvas) rCanvas.classList.add('lunge-left');
-          let dmg = Math.max(5, Math.round(st.rival.atk * chosen.power * 0.78 - st.player.def * 0.42));
-          if (st.player.guarding) {
-            dmg = Math.max(2, Math.round(dmg * 0.25));
-            st.player.guarding = false;
-          }
-          st.player.hp = Math.max(0, st.player.hp - dmg);
-          this.spawnBattleFx(chosen.fx, 'left', st.rival.attrColor);
-          if (global.MongmongAudio) global.MongmongAudio.playSfx(chosen.id === 'ult' ? 'ult' : 'attack');
-          if (pCanvas) pCanvas.classList.add('is-hit');
-          if (arena) {
-            arena.classList.remove('shake-hit', 'shake-heavy');
-            void arena.offsetWidth;
-            arena.classList.add(chosen.id === 'ult' ? 'shake-heavy' : 'shake-hit');
-          }
-          st.promptText = `⚡ 상대 ${st.rival.name}의 [${chosen.name}]! -${dmg} HP!`;
-          this.updateBarsAndPrompt(st.rival.art, chosen.id === 'ult' ? 'excited' : '');
-        }
-
-        setTimeout(() => {
-          if (rCanvas) rCanvas.classList.remove('lunge-left');
-          if (pCanvas) pCanvas.classList.remove('is-hit');
-          let nextVoiceMood = '';
-          if (st.player.hp <= 0) {
-            st.winner = 'rival';
-            const ms = st.matchStats || { actionsUsed: [], usedUlt: false, usedGuard: false, usedAffinityAdv: false };
-            st.growthFeedback = GrowthEngine.recordBattleOutcome({
-              artId: st.player.art.id,
-              won: false,
-              actionsUsed: ms.actionsUsed,
-              usedUlt: ms.usedUlt,
-              usedGuard: ms.usedGuard,
-              usedAffinityAdv: ms.usedAffinityAdv
-            });
-            st.promptText = `💦 ${st.player.name}이(가) 쓰러졌습니다...`;
-            nextVoiceMood = 'gloomy';
-            if (global.MongmongAudio) global.MongmongAudio.playSfx('defeat');
-          } else {
-            st.promptText = `What will ${st.player.name} do?`;
-          }
-          st.busy = false;
-          this.renderUI();
-          this.typePrompt(st.promptText, st.player.art, nextVoiceMood);
-        }, 620);
-      },
-
-      spawnBattleFx: function (kind, side, color) {
-        const cx = side === 'right' ? 810 : 250;
-        const cy = side === 'right' ? 120 : 250;
-        const count = kind === 'mega' ? 28 : (kind === 'burst' ? 16 : 10);
-        for (let i = 0; i < count; i++) {
-          const ang = (Math.PI * 2 * i) / count + Math.random() * 0.4;
-          const spd = (kind === 'mega' ? 7 : 4.5) + Math.random() * 4;
-          this.fxParticles.push({
-            kind, x: cx, y: cy,
-            vx: kind === 'shield' ? Math.cos(ang) * 1.4 : Math.cos(ang) * spd,
-            vy: kind === 'shield' ? Math.sin(ang) * 1.4 : Math.sin(ang) * spd,
-            r: (kind === 'mega' ? 18 : 12) + Math.random() * 10,
-            shape: ['circle', 'square', 'triangle'][i % 3],
-            color: i % 2 === 0 ? color : '#FFCA3A',
-            life: 1.0
+        });
+        if (withCheer) {
+          document.querySelectorAll('#viewMongmongWorld .world-crowd-cutout').forEach(node => {
+            node.classList.remove('is-cutout-nodding');
+            void node.offsetWidth;
+            node.classList.add('is-cutout-nodding');
           });
         }
       },
 
-      tickFx: function () {
-        const fxCanvas = document.getElementById('battleFxCanvas');
-        if (!fxCanvas) return;
-        const ctx = fxCanvas.getContext('2d');
-        ctx.clearRect(0, 0, fxCanvas.width, fxCanvas.height);
-        if (this.fxParticles.length === 0) return;
+      spawnComicPop: function (text, side, tone) {
+        const layer = document.getElementById('photoComicLayer');
+        if (!layer) return;
+        const pop = document.createElement('div');
+        pop.className = 'photozone-comic-pop' + (tone ? ` ${tone}` : '');
+        pop.textContent = text;
+        const xPct = side === 'left'
+          ? (16 + Math.random() * 20)
+          : (side === 'right' ? (64 + Math.random() * 20) : (42 + Math.random() * 16));
+        const yPct = 20 + Math.random() * 28;
+        pop.style.left = xPct + '%';
+        pop.style.top = yPct + '%';
+        layer.appendChild(pop);
+        setTimeout(() => pop.remove(), 860);
+      },
 
-        for (let i = this.fxParticles.length - 1; i >= 0; i--) {
-          const p = this.fxParticles[i];
-          p.x += p.vx;
-          p.y += p.vy;
-          p.life -= 0.038;
-          if (p.life <= 0) { this.fxParticles.splice(i, 1); continue; }
-          ctx.save();
-          ctx.globalAlpha = Math.max(0, p.life);
-          if (p.kind === 'shield') {
-            ctx.strokeStyle = '#1FAB95';
-            ctx.lineWidth = 4;
-            ctx.beginPath();
-            ctx.arc(p.x, p.y, 44 * (1.2 - p.life * 0.4), 0, Math.PI * 2);
-            ctx.stroke();
-          } else {
-            ctx.fillStyle = p.color;
-            ctx.strokeStyle = '#322942';
-            ctx.lineWidth = 2;
-            drawShape2D(ctx, p.shape, p.x, p.y, p.r);
-            ctx.fill();
-            ctx.stroke();
+      strikePose: function () {
+        const st = this.state;
+        if (!st || !st.running || st.winner) return;
+        const now = performance.now();
+
+        // 타겟 골든 링(0.515, 135° 황금 조명 각도) 오차 측정 — 제작소 조형 안정도에 따라 판정 구간 확장
+        const diff = Math.abs(st.ringScale - 0.515);
+        const goldenHalf = (st.sculptProfile && st.sculptProfile.goldenWindowHalfWidth) || 0.125;
+        st.poseAttempts += 1;
+
+        const styleBonus = (st.activeLook && st.activeLook.spotlightBonus) ? st.activeLook.spotlightBonus : 1.0;
+        const sculptPull = 0.92 + ((st.sculptProfile && st.sculptProfile.stability) || 0.6) * 0.34;
+        const spotMult = styleBonus * sculptPull;
+
+        const pCanvas = document.getElementById('photoPlayerCanvas');
+        if (diff <= goldenHalf) {
+          // 135° GOLDEN 3D ILLUSION!
+          st.poseAccuracySum += 100;
+          st.flashesCount += 1;
+          st.crowdCheerPulses += 2;
+          st.illusionPopPulse = 0.62;
+          st.dominance = Math.min(97, st.dominance + 13.0 * spotMult);
+          st.playerSmileUntil = now + 960;
+          this.triggerCameraFlash('both', true);
+          const ovTag = `OVERLAP ${(st.sculptProfile && st.sculptProfile.overlapPct) || 85}%!`;
+          const sticker = ['LIGHT 135°!', '3D ILLUSION!', ovTag, 'DEPTH!', '찰칵! ✨'][Math.floor(Math.random() * 5)];
+          this.spawnComicPop(sticker, 'left', 'is-iconic');
+          if (global.MongmongAudio) {
+            global.MongmongAudio.playSfx('photo');
+            global.MongmongAudio.playSfx('popout');
+            global.MongmongAudio.playSfx('crowdCheer');
           }
-          ctx.restore();
+          if (pCanvas) {
+            pCanvas.classList.remove('is-posing');
+            void pCanvas.offsetWidth;
+            pCanvas.classList.add('is-posing');
+            setTimeout(() => pCanvas.classList.remove('is-posing'), 280);
+          }
+        } else if (diff <= goldenHalf + 0.12) {
+          // GOOD MODULAR POP!
+          st.poseAccuracySum += 70;
+          st.flashesCount += 1;
+          st.crowdCheerPulses += 1;
+          st.illusionPopPulse = 0.32;
+          st.dominance = Math.min(95, st.dominance + 7.2 * spotMult);
+          st.playerSmileUntil = now + 640;
+          this.triggerCameraFlash('left', true);
+          const goodStickers = ['SHADOW 80%!', '3D POP-OUT!', 'MODULAR 찰칵!'];
+          this.spawnComicPop(goodStickers[Math.floor(Math.random() * goodStickers.length)], 'left', '');
+          if (global.MongmongAudio) {
+            global.MongmongAudio.playSfx('photo');
+            global.MongmongAudio.playSfx('crowdCheer');
+          }
+          if (pCanvas) {
+            pCanvas.classList.remove('is-posing');
+            void pCanvas.offsetWidth;
+            pCanvas.classList.add('is-posing');
+            setTimeout(() => pCanvas.classList.remove('is-posing'), 220);
+          }
+        } else {
+          // FLAT 2D MISS TIMING
+          st.poseAccuracySum += 16;
+          st.illusionPopPulse = 0;
+          st.dominance = Math.max(6, st.dominance - 4.2);
+          this.spawnComicPop(['FLAT 2D...', 'NO DEPTH!'][Math.floor(Math.random() * 2)], 'left', 'is-miss');
+          if (global.MongmongAudio) global.MongmongAudio.playSfx('dialTick');
+        }
+
+        this.updateVisualStage();
+      },
+
+      tickLoop: function (now) {
+        const st = this.state;
+        if (!st || !st.running || st.winner) return;
+
+        const dt = Math.min(0.08, Math.max(0.001, (now - st.lastTickMs) * 0.001));
+        st.lastTickMs = now;
+
+        // 셔터 타이밍 링 수축·팽창 주기 (~1.25초 사이클) & 135° 조명 게이지 연동
+        st.ringPhase += dt * 4.85;
+        st.ringScale = 0.72 + 0.36 * Math.cos(st.ringPhase);
+        st.goldenAngleDeg = 135 + ((st.ringScale - 0.515) / 0.565) * 90;
+        st.illusionPopPulse = Math.max(0, (st.illusionPopPulse || 0) * Math.pow(0.05, dt));
+
+        // 라이벌 AI 주기적 스포트라이트 탈취 (조형 안정도가 높으면 라이벌 견제 방어력 증가)
+        if (now >= st.nextRivalActMs) {
+          st.nextRivalActMs = now + 980 + Math.random() * 520;
+          const defense = 1.0 - (((st.sculptProfile && st.sculptProfile.stability) || 0.5) - 0.3) * 0.28;
+          const pull = (4.8 + Math.random() * 4.2) * defense;
+          st.dominance = Math.max(6, st.dominance - pull);
+          st.rivalFlexUntil = now + 540;
+          const rCanvas = document.getElementById('photoRivalCanvas');
+          if (rCanvas) {
+            rCanvas.classList.remove('is-rival-steal');
+            void rCanvas.offsetWidth;
+            rCanvas.classList.add('is-rival-steal');
+            setTimeout(() => rCanvas.classList.remove('is-rival-steal'), 260);
+          }
+          this.spawnComicPop(['SHADOW 90%!', 'LIGHT STEAL!', '번쩍!'][Math.floor(Math.random() * 3)], 'right', '');
+          this.triggerCameraFlash('right', false);
+        }
+
+        // 비공개 3대 지표 샘플 누적
+        const isDeep3D = st.dominance >= 52 ? 100 : (st.dominance >= 40 ? 52 : 12);
+        const lookBonus = st.activeLook ? st.activeLook.spotlightBonus : 1.0;
+        st.illusionAccum += Math.min(100, (st.dominance * 0.55 + isDeep3D * 0.45));
+        st.synergyAccum += Math.min(100, st.dominance * lookBonus);
+        st.domSamples += 1;
+
+        const elapsed = now - st.startMs;
+        const leftMs = Math.max(0, st.durationMs - elapsed);
+        const nextSec = Math.ceil(leftMs / 1000);
+        if (nextSec !== st.remainingSec) {
+          st.remainingSec = nextSec;
+          const tEl = document.getElementById('photoTimerVal');
+          const pillEl = document.getElementById('photoTimerPill');
+          if (tEl) tEl.textContent = `${nextSec}s`;
+          if (pillEl) pillEl.classList.toggle('is-urgent', nextSec <= 4 && nextSec > 0);
+        }
+
+        this.updateVisualStage();
+
+        if (leftMs <= 0) {
+          this.finishMatch();
         }
       },
 
-      updateBarsAndPrompt: function (speakerArt, mood) {
+      updateVisualStage: function () {
         const st = this.state;
-        const pHpPct = Math.round((st.player.hp / st.player.maxHp) * 100);
-        const rHpPct = Math.round((st.rival.hp / st.rival.maxHp) * 100);
-        const pBar = document.getElementById('battlePlayerHpBar');
-        const rBar = document.getElementById('battleRivalHpBar');
-        if (pBar) pBar.style.width = pHpPct + '%';
-        if (rBar) rBar.style.width = rHpPct + '%';
-        const pTxt = document.getElementById('battlePlayerHpText');
-        if (pTxt) pTxt.textContent = `${st.player.hp} / ${st.player.maxHp}`;
-        this.typePrompt(st.promptText, speakerArt || (st.player && st.player.art), mood);
+        if (!st) return;
+
+        const goldenHalf = (st.sculptProfile && st.sculptProfile.goldenWindowHalfWidth) || 0.125;
+        const inGolden = Math.abs(st.ringScale - 0.515) <= goldenHalf;
+
+        const ringEl = document.getElementById('photoMovingRing');
+        if (ringEl) {
+          ringEl.style.setProperty('--ring-scale', st.ringScale.toFixed(3));
+          ringEl.classList.toggle('in-sweet', inGolden);
+        }
+
+        // 135° 황금 조명 각도 게이지 바늘 + 구간 폭 업데이트
+        const needleEl = document.getElementById('photoGaugeNeedle');
+        const lampEl = document.getElementById('photoGaugeLamp');
+        if (needleEl) {
+          const norm = Math.max(0, Math.min(100, 50 + ((st.goldenAngleDeg - 135) / 90) * 50));
+          needleEl.style.setProperty('--needle-pct', norm.toFixed(1) + '%');
+          needleEl.classList.toggle('is-hit', inGolden);
+        }
+        if (lampEl) {
+          lampEl.classList.toggle('is-hit', inGolden);
+          lampEl.textContent = inGolden ? '★ 135° GOLDEN!' : 'SWEEPING…';
+        }
+
+        // 우세도에 따라 천장 스포트라이트 빔 기울기 변경
+        const coneEl = document.getElementById('photoSpotlightCone');
+        if (coneEl) {
+          const bias = (50 - st.dominance) / 50;
+          const deg = Math.max(-26, Math.min(26, bias * 25));
+          coneEl.style.setProperty('--spot-deg', deg.toFixed(1) + 'deg');
+        }
+
+        // 실시간 3D Pop-Out ↔ 평면 2D 위축 상태 클래스 & 다이모 상태 태그 (숫자 점수 없음)
+        const pCanvas = document.getElementById('photoPlayerCanvas');
+        const rCanvas = document.getElementById('photoRivalCanvas');
+        const pTag = document.getElementById('photoPlayerStateTag');
+        const rTag = document.getElementById('photoRivalStateTag');
+
+        const pPop = st.dominance >= 54;
+        const pFlat = st.dominance < 40;
+        const rPop = (100 - st.dominance) >= 54;
+        const rFlat = (100 - st.dominance) < 40;
+
+        if (pCanvas) {
+          pCanvas.classList.toggle('is-popout-3d', pPop);
+          pCanvas.classList.toggle('is-flattened-2d', pFlat);
+        }
+        if (rCanvas) {
+          rCanvas.classList.toggle('is-popout-3d', rPop);
+          rCanvas.classList.toggle('is-flattened-2d', rFlat);
+        }
+        if (pTag) {
+          pTag.className = 'photozone-state-tag ' + (pPop ? 'is-popout' : (pFlat ? 'is-flat' : ''));
+          pTag.textContent = pPop
+            ? '3D POP-OUT · SHADOW DEEP'
+            : (pFlat ? 'FLAT 2D · LIGHT LOST' : '3D BALANCED');
+        }
+        if (rTag) {
+          rTag.className = 'photozone-state-tag ' + (rPop ? 'is-popout' : (rFlat ? 'is-flat' : ''));
+          rTag.textContent = rPop
+            ? '3D POP-OUT · SHADOW DEEP'
+            : (rFlat ? 'FLAT 2D · LIGHT LOST' : '3D BALANCED');
+        }
+
+        // 하단 두 색의 대비 우세 바 (점수 숫자 미표기)
+        const fillEl = document.getElementById('photoDomPlayerFill');
+        if (fillEl) {
+          fillEl.style.width = st.dominance.toFixed(1) + '%';
+        }
       },
 
-      renderCmdRightPanel: function () {
+      finishMatch: function () {
         const st = this.state;
-        const disAll = st.busy || !!st.winner;
+        if (!st || st.winner) return;
+        st.running = false;
+        const samples = Math.max(1, st.domSamples);
+        const avgIllusionPct = st.illusionAccum / samples;
+        const avgSynergyPct = st.synergyAccum / samples;
+        const avgAcc = st.poseAttempts > 0 ? (st.poseAccuracySum / st.poseAttempts) : 0;
+        const won = st.dominance >= 50;
+        st.winner = won ? 'player' : 'rival';
 
-        if (st.subMenu === 'ATTACK') {
-          const basic = st.player.skills[0];
-          const spec = st.player.skills[1];
-          return `
-            <div class="battle-cmd-grid">
-              <button type="button" class="battle-cmd-btn cmd-crimson" ${disAll ? 'disabled' : ''} onclick="MongmongWorld.Battle.useSkill('${basic.id}')">
-                <span class="battle-cmd-title">${basic.name}</span>
-                <span class="battle-cmd-sub">기본 타격 (+25 EN)</span>
-              </button>
-              <button type="button" class="battle-cmd-btn cmd-blue" ${disAll || st.player.en < spec.cost ? 'disabled' : ''} onclick="MongmongWorld.Battle.useSkill('${spec.id}')">
-                <span class="battle-cmd-title">${spec.name}</span>
-                <span class="battle-cmd-sub">강화 공격 (${spec.cost} EN)</span>
-              </button>
-              <button type="button" class="battle-cmd-btn cmd-mint" ${disAll ? 'disabled' : ''} onclick="MongmongWorld.Battle.useSkill('guard')">
-                <span class="battle-cmd-title">${st.player.skills[2].name}</span>
-                <span class="battle-cmd-sub">방어 + HP 10 회복</span>
-              </button>
-              <button type="button" class="battle-cmd-btn cmd-back" onclick="MongmongWorld.Battle.closeSubMenu()">
-                <span class="battle-cmd-title">← BACK</span>
-                <span class="battle-cmd-sub">메인 메뉴로</span>
-              </button>
-            </div>
-          `;
+        const illusionRetentionPct = Math.max(0, Math.min(100, Math.round(avgIllusionPct * 0.6 + avgAcc * 0.4)));
+        const spotlightSynergyPct = Math.max(0, Math.min(100, Math.round(avgSynergyPct)));
+        const crowdReactionScore = Math.max(0, Math.min(100, Math.round(st.crowdCheerPulses * 9 + st.flashesCount * 7 + (won ? 20 : 6))));
+
+        // 백그라운드(localStorage) 3대 은닉 지표 기록 -> 김조형·박스타일·이교감 교수 심사 자동 반영
+        GrowthEngine.recordPhotozoneOutcome({
+          artId: st.playerArt.id,
+          won,
+          accuracyScore: avgAcc,
+          illusionRetentionPct,
+          spotlightHoldPct: st.dominance,
+          spotlightSynergyPct,
+          flashesCount: st.flashesCount,
+          crowdReactionScore
+        });
+
+        this.triggerCameraFlash('both', true);
+        if (global.MongmongAudio) {
+          global.MongmongAudio.playSfx(won ? 'victory' : 'reveal');
+          if (won) global.MongmongAudio.playSfx('crowdCheer');
         }
+        this.renderNewspaperModal();
+      },
 
-        if (st.subMenu === 'SKILL') {
-          const s1 = st.player.skills[1], s2 = st.player.skills[2], ult = st.player.skills[3];
-          return `
-            <div class="battle-cmd-grid">
-              <button type="button" class="battle-cmd-btn cmd-blue" ${disAll || st.player.en < s1.cost ? 'disabled' : ''} onclick="MongmongWorld.Battle.useSkill('${s1.id}')">
-                <span class="battle-cmd-title">${s1.name}</span>
-                <span class="battle-cmd-sub">${s1.cost} EN 소모</span>
-              </button>
-              <button type="button" class="battle-cmd-btn cmd-mint" ${disAll ? 'disabled' : ''} onclick="MongmongWorld.Battle.useSkill('${s2.id}')">
-                <span class="battle-cmd-title">${s2.name}</span>
-                <span class="battle-cmd-sub">방어 + EN 30 회복</span>
-              </button>
-              <button type="button" class="battle-cmd-btn cmd-crimson" ${disAll || st.player.en < ult.cost ? 'disabled' : ''} onclick="MongmongWorld.Battle.useSkill('${ult.id}')">
-                <span class="battle-cmd-title">✨ ${ult.name}</span>
-                <span class="battle-cmd-sub">필살기 (${ult.cost} EN)</span>
-              </button>
-              <button type="button" class="battle-cmd-btn cmd-back" onclick="MongmongWorld.Battle.closeSubMenu()">
-                <span class="battle-cmd-title">← BACK</span>
-                <span class="battle-cmd-sub">메인 메뉴로</span>
-              </button>
+      renderNewspaperModal: function () {
+        const st = this.state;
+        const modal = document.getElementById('photoNewsModal');
+        const paper = document.getElementById('photoNewsPaper');
+        if (!modal || !paper || !st) return;
+
+        const won = st.winner === 'player';
+        const pName = (st.playerArt && st.playerArt.title) || '내 몽몽이';
+        const rName = (st.rivalArt && st.rivalArt.title) || '라이벌';
+        const sp = st.sculptProfile || getSculptSystemProfile(st.playerArt);
+        const lookNote = st.activeLook
+          ? ` [${st.activeLook.title}] 매거진 콜라주 룩과의 강렬한 시너지로 스포트라이트를 강하게 끌어당겼습니다.`
+          : '';
+        const headline = won
+          ? `135° 입체 착시 완전 장악! '${pName}', 취재진을 압도하다!`
+          : `'${rName}'과(와) 치열한 3D 착시 셔터 접전!`;
+        const leadText = (won
+          ? `${sp.shapeLabel}의 탄탄한 겹침 구조(${sp.stabilityTierLabel})로 플래시 세례 속에서도 135° 황금 조명 각도와 깊은 3D 그림자 입체감을 완벽히 지켜내며 라이벌을 평면으로 압도했습니다.`
+          : `빛의 각도가 바뀌는 치열한 파파라치 대결 끝자락에서 아쉽게 조명을 내주며 입체 착시가 흔들렸습니다. 135° 황금 조명 구간에 맞춰 포즈를 잡으면 3D 볼륨이 즉시 폭발합니다!`) + lookNote;
+
+        paper.innerHTML = `
+          <div class="photo-news-masthead">
+            <div class="photo-news-kicker">SPECIAL EXTRA EDITION // NO. 03 · SCENE STEALER 호외</div>
+            <div class="photo-news-logo">MONGMONG ART DAILY</div>
+          </div>
+          <div class="photo-news-headline">${headline}</div>
+          <div class="photo-news-photo-row">
+            <div class="photo-news-snap-box">
+              <canvas id="photoNewsSnapCanvas" width="220" height="220" style="width:100%;height:100%;"></canvas>
             </div>
-          `;
-        }
-
-        if (st.subMenu === 'ITEM') {
-          return `
-            <div class="battle-cmd-grid">
-              ${BATTLE_ITEMS.map(it => {
-                const cnt = st.itemsUsed[it.id] || 0;
-                return `
-                  <button type="button" class="battle-cmd-btn cmd-mint" ${disAll || cnt <= 0 ? 'disabled' : ''} onclick="MongmongWorld.Battle.useBattleItem('${it.id}')">
-                    <span class="battle-cmd-title">${it.icon} ${it.name} (${cnt})</span>
-                    <span class="battle-cmd-sub">${it.desc}</span>
-                  </button>
-                `;
-              }).join('')}
-              <button type="button" class="battle-cmd-btn cmd-back" onclick="MongmongWorld.Battle.closeSubMenu()">
-                <span class="battle-cmd-title">← BACK</span>
-                <span class="battle-cmd-sub">메인 메뉴로</span>
-              </button>
+            <div style="display:flex;flex-direction:column;gap:8px;">
+              <div style="font-family:'Space Mono', monospace;font-size:11px;font-weight:700;color:${won ? '#8F1346' : '#0047BB'};">
+                ${won ? '★ 135° ILLUSION WINNER' : '◆ CLOSE DEPTH DUEL'} · ${pName} VS ${rName}
+              </div>
+              <p style="font-size:13.5px;font-weight:700;line-height:1.5;color:#2C2339;">${leadText}</p>
             </div>
-          `;
-        }
-
-        if (st.subMenu === 'SWITCH') {
-          const allMine = getAllAvailableMongmongs().slice(0, 3);
-          return `
-            <div class="battle-cmd-grid">
-              ${allMine.map(m => {
-                const isCur = m.id === st.player.art.id;
-                return `
-                  <button type="button" class="battle-cmd-btn ${isCur ? 'is-selected cmd-dark' : 'cmd-blue'}" ${disAll || isCur ? 'disabled' : ''} onclick="MongmongWorld.Battle.switchPlayerFighter('${m.id}')">
-                    <span class="battle-cmd-title">${m.title || '몽몽이'}</span>
-                    <span class="battle-cmd-sub">${isCur ? '현재 출전 중' : '교체 출전 ↗'}</span>
-                  </button>
-                `;
-              }).join('')}
-              <button type="button" class="battle-cmd-btn cmd-back" onclick="MongmongWorld.Battle.closeSubMenu()">
-                <span class="battle-cmd-title">← BACK</span>
-                <span class="battle-cmd-sub">메인 메뉴로</span>
-              </button>
-            </div>
-          `;
-        }
-
-        // 기본 4대 행동 메뉴: ATTACK / SKILL / ITEM / SWITCH
-        return `
-          <div class="battle-cmd-grid">
-            <button type="button" class="battle-cmd-btn cmd-crimson ${st.selectedMainCmd === 'ATTACK' ? 'is-selected' : ''}" ${disAll ? 'disabled' : ''} onclick="MongmongWorld.Battle.openCmdMenu('ATTACK')">
-              <span class="battle-cmd-title">ATTACK</span>
-              <span class="battle-cmd-sub">직접 공격 선택</span>
-            </button>
-            <button type="button" class="battle-cmd-btn cmd-blue ${st.selectedMainCmd === 'SKILL' ? 'is-selected' : ''}" ${disAll ? 'disabled' : ''} onclick="MongmongWorld.Battle.openCmdMenu('SKILL')">
-              <span class="battle-cmd-title">SKILL</span>
-              <span class="battle-cmd-sub">고유 기술 · 방어 · 필살기</span>
-            </button>
-            <button type="button" class="battle-cmd-btn cmd-mint ${st.selectedMainCmd === 'ITEM' ? 'is-selected' : ''}" ${disAll ? 'disabled' : ''} onclick="MongmongWorld.Battle.openCmdMenu('ITEM')">
-              <span class="battle-cmd-title">ITEM</span>
-              <span class="battle-cmd-sub">회복 · 버프 아이템</span>
-            </button>
-            <button type="button" class="battle-cmd-btn cmd-peach ${st.selectedMainCmd === 'SWITCH' ? 'is-selected' : ''}" ${disAll ? 'disabled' : ''} onclick="MongmongWorld.Battle.openCmdMenu('SWITCH')">
-              <span class="battle-cmd-title">SWITCH</span>
-              <span class="battle-cmd-sub">다른 몽몽이 교체</span>
-            </button>
+          </div>
+          <div style="display:flex;gap:10px;flex-wrap:wrap;justify-content:center;padding-top:4px;">
+            <button type="button" class="world-btn primary" onclick="MongmongWorld.setMode('exhibition')">🏆 교수님 시상식 가기</button>
+            <button type="button" class="world-btn mint" onclick="MongmongWorld.Battle.initMatch(MongmongWorld.Battle.state.playerArt, MongmongWorld.Battle.state.rivalArt)">⚡ 다시 시선강탈</button>
+            <button type="button" class="world-btn" onclick="MongmongWorld.setMode('hub')">🏠 광장으로</button>
           </div>
         `;
+        modal.classList.add('visible');
+
+        const snapCanvas = document.getElementById('photoNewsSnapCanvas');
+        if (snapCanvas) {
+          renderMongmongOnCanvas(snapCanvas, st.playerArt, {
+            zoom: 1.15,
+            showGroundShadow: true,
+            isEyeSmile: won,
+            dateMood: won ? 'maxjoy' : 'happy',
+            growthAuraTier: won ? 2 : 0,
+            illusionState: won
+              ? { lightAngleDeg: 135, shadowOpacity: 0.90, depthPopScale: 1.55, layerSpread: 1.10, shadowDistMult: 1.45 }
+              : { lightAngleDeg: 52, shadowOpacity: 0.14, depthPopScale: 0.25, layerSpread: 0.96, shadowDistMult: 0.45 }
+          });
+        }
       },
 
       renderUI: function () {
@@ -3428,324 +4665,570 @@
         const st = this.state;
         if (!root || !st) return;
 
-        const rivals = getPartnerCandidates(st.player.art.id);
-        const pHpPct = Math.round((st.player.hp / st.player.maxHp) * 100);
-        const rHpPct = Math.round((st.rival.hp / st.rival.maxHp) * 100);
+        const rivals = getPartnerCandidates(st.playerArt.id);
+        const paparazziSrc = (CROWD_PHOTO_SOURCES[1] && CROWD_PHOTO_SOURCES[1].src) || './public/images/crowd2.png';
+        const sp = st.sculptProfile || getSculptSystemProfile(st.playerArt);
+        const sweetWidthPct = Math.round(18 + sp.stability * 22);
 
         root.innerHTML = `
-          <div class="battle-opponent-bar">
-            <div class="battle-opponent-scroll">
-              <span class="sculpt-tag-pill"><span class="tag-dot" style="background:#8F1346;"></span> 16:9 BATTLE · 상대 선택</span>
+          <div class="photozone-top-bar">
+            <div class="photozone-opponent-scroll">
+              <span class="sculpt-tag-pill" style="flex-shrink:0;"><span class="tag-dot" style="background:#C82838;"></span>⚡ NO. 03 · SCENE STEALER · 시선강탈 라이벌</span>
               ${rivals.map(r => `
-                <button type="button" class="world-char-chip ${r.id === st.rival.art.id ? 'active' : ''}" onclick="MongmongWorld.Battle.pickOpponent('${r.id}')">${r.title || '몽몽'}</button>
+                <button type="button" class="world-char-chip ${r.id === st.rivalArt.id ? 'active' : ''}" onclick="MongmongWorld.Battle.pickOpponent('${r.id}')">${r.title || '몽몽'}</button>
               `).join('')}
             </div>
-            <button type="button" class="world-btn" style="flex-shrink:0;" onclick="MongmongWorld.setMode('hub')">← 메인 광장</button>
+            <button type="button" class="world-btn" style="flex-shrink:0;" onclick="MongmongWorld.setMode('hub')">← 광장</button>
           </div>
 
-          <div class="world-battle-stage-shell">
-            <!-- 상단 ~70%: 대각선 배틀 무대 (포켓몬 스타일 원경 상대 + 근경 내 몽몽 백뷰) -->
-            <div class="battle-arena" id="battleArena">
-              <canvas id="battleFxCanvas" class="battle-fx-overlay" width="1200" height="500"></canvas>
+          <div class="photozone-stage-shell">
+            <div class="photozone-ceiling-lamp" aria-hidden="true"></div>
+            <div class="photozone-spotlight-cone" id="photoSpotlightCone" aria-hidden="true"></div>
+            <div class="photozone-press-wall" aria-hidden="true">MONGMONG-ISM // 2D-TO-3D MODULAR ILLUSION SPOTLIGHT STAGE</div>
 
-              <!-- 좌상단: 상대 몽몽 상태 표시창 (확대 · 7규칙 입체 조형 프레임 + 선명한 대비) -->
-              <div class="battle-status-rival sculpt-ui-box">
-                ${buildSculpturalBoxSVG('rival', 390, 112)}
-                <div class="sculpt-ui-content">
-                  <div style="display:flex;justify-content:space-between;align-items:center;gap:8px;">
-                    <strong style="font-size:18px;font-weight:900;color:#322942;">${st.rival.name}</strong>
-                    <span style="display:inline-flex;align-items:center;gap:7px;">
-                      <span style="padding:3px 10px;border-radius:999px;background:${st.rival.attrColor};color:#FFF;font-size:12px;font-weight:900;">${st.rival.attr}</span>
-                      <strong style="font-size:15px;font-weight:900;color:#8F1346;">Lv.${st.rival.level}</strong>
-                    </span>
-                  </div>
-                  <div style="display:flex;align-items:center;gap:10px;margin-top:8px;">
-                    <span style="font-size:13px;font-weight:900;color:#8F1346;">HP</span>
-                    <div class="battle-bar-track" style="margin-top:0;flex:1;">
-                      <div id="battleRivalHpBar" class="battle-hp-fill" style="width:${rHpPct}%;background:${rHpPct < 30 ? '#8F1346' : (rHpPct < 55 ? '#FFCA3A' : '#1FAB95')};"></div>
-                    </div>
-                  </div>
-                  <div style="display:flex;justify-content:space-between;font-size:12.5px;font-weight:800;color:#4A3E5C;margin-top:6px;">
-                    <span>${st.rival.guarding ? '🛡️ 방어 태세' : '⚡ 배틀 중'}</span>
-                    <span>ATK ${st.rival.atk} · DEF ${st.rival.def} · SPD ${st.rival.spd}</span>
-                  </div>
+            <div class="photozone-rig-bar">
+              <div class="photozone-sculpt-specs">
+                <span class="photozone-spec-chip">${sp.shapeLabel}</span>
+                <span class="photozone-spec-chip is-gold">${sp.stabilityTierLabel}</span>
+                ${st.activeLook ? `<span class="photozone-spec-chip is-gold">✂️ ${st.activeLook.index} 시너지</span>` : ''}
+              </div>
+              <div class="photozone-timer-pill" id="photoTimerPill">⏱️ <span id="photoTimerVal">${st.remainingSec}s</span></div>
+            </div>
+
+            <div class="photozone-comic-layer" id="photoComicLayer" aria-hidden="true"></div>
+            <div class="photozone-flash-overlay" id="photoFlashOverlay" aria-hidden="true"></div>
+
+            <!-- 좌·우 하단 파파라치 실루엣 (실사 종이 콜라주 취재진) -->
+            <div class="photozone-paparazzi left crowd-poly-2" id="photoPaparazziLeft" aria-hidden="true">
+              <div class="world-crowd-cutout-paper" style="width:100%;height:100%;">
+                <div class="world-crowd-cutout-clip">
+                  <img class="world-crowd-cutout-img" src="${paparazziSrc}" alt="좌측 파파라치 취재진" draggable="false" />
+                  <div class="world-crowd-cutout-halftone"></div>
                 </div>
               </div>
-
-              <!-- 우상단(뒤쪽 높은 위치): 상대 몽몽 + 원근 플랫폼 -->
-              <div class="battle-slot-rival">
-                <div class="battle-platform battle-platform-rival"></div>
-                <canvas id="battleRivalCanvas" class="battle-canvas battle-canvas-rival" width="440" height="440"></canvas>
-              </div>
-
-              <!-- 좌하단(카메라 근접 · 대폭 확대된 백뷰 뒷모습 · 하반신은 하단 명령창 뒤로 가려짐) -->
-              <div class="battle-slot-player">
-                <div class="battle-platform battle-platform-player"></div>
-                <canvas id="battlePlayerCanvas" class="battle-canvas battle-canvas-player" width="680" height="680"></canvas>
-              </div>
-
-              <!-- 우하단: 나의 몽몽 상태 표시창 (확대 · 7규칙 입체 조형 프레임 + 선명한 대비) -->
-              <div class="battle-status-player sculpt-ui-box">
-                ${buildSculpturalBoxSVG('player', 410, 128)}
-                <div class="sculpt-ui-content">
-                  <div style="display:flex;justify-content:space-between;align-items:center;gap:8px;">
-                    <strong style="font-size:18.5px;font-weight:900;color:#322942;">${st.player.name}</strong>
-                    <span style="display:inline-flex;align-items:center;gap:7px;">
-                      <span style="padding:3px 10px;border-radius:999px;background:${st.player.attrColor};color:#FFF;font-size:12px;font-weight:900;">${st.player.attr}</span>
-                      <strong style="font-size:15px;font-weight:900;color:#117EAD;">Lv.${st.player.level}</strong>
-                    </span>
-                  </div>
-                  <div style="display:flex;align-items:center;gap:10px;margin-top:8px;">
-                    <span style="font-size:13px;font-weight:900;color:#1FAB95;">HP</span>
-                    <div class="battle-bar-track" style="margin-top:0;flex:1;">
-                      <div id="battlePlayerHpBar" class="battle-hp-fill" style="width:${pHpPct}%;background:${pHpPct < 30 ? '#8F1346' : (pHpPct < 55 ? '#FFCA3A' : '#1FAB95')};"></div>
-                    </div>
-                  </div>
-                  <div style="display:flex;justify-content:space-between;align-items:center;font-size:14px;font-weight:900;color:#322942;margin-top:6px;">
-                    <span id="battlePlayerHpText">${st.player.hp} / ${st.player.maxHp}</span>
-                    <span style="font-size:12.5px;color:#117EAD;">EN ${st.player.en} / 100</span>
-                  </div>
-                  <div class="battle-bar-track" style="height:8px;margin-top:5px;">
-                    <div class="battle-en-fill" style="width:${st.player.en}%;"></div>
-                  </div>
+              <div class="photozone-paparazzi-flash"></div>
+            </div>
+            <div class="photozone-paparazzi right crowd-poly-2" id="photoPaparazziRight" aria-hidden="true">
+              <div class="world-crowd-cutout-paper" style="width:100%;height:100%;">
+                <div class="world-crowd-cutout-clip">
+                  <img class="world-crowd-cutout-img" src="${paparazziSrc}" alt="우측 파파라치 취재진" draggable="false" />
+                  <div class="world-crowd-cutout-halftone"></div>
                 </div>
               </div>
+              <div class="photozone-paparazzi-flash"></div>
+            </div>
 
-              <!-- 승패 결과 모달 -->
-              <div class="battle-result-modal ${st.winner ? 'visible' : ''}">
-                <div class="world-panel" style="max-width:440px;width:90%;text-align:center;display:flex;flex-direction:column;align-items:center;gap:14px;">
-                  <span class="world-mode-kicker" style="background:${st.winner === 'player' ? '#1FAB95' : '#8F1346'};color:#FFF;">${st.winner === 'player' ? '🏆 VICTORY!' : '💦 DEFEAT'}</span>
-                  <h2 style="font-size:26px;font-weight:900;">${st.winner === 'player' ? `${st.player.name} 승리!` : `${st.rival.name}에게 아쉽게 패배!`}</h2>
-                  <p style="font-size:14.5px;font-weight:700;color:#4A3E5C;">${(st.growthFeedback && st.growthFeedback.hint) || (st.winner === 'player' ? '기하학적 입체 콤보로 배틀 스테이지를 제패했습니다!' : '방어와 아이템 타이밍을 맞춰 다시 도전해 보세요!')}</p>
-                  <div style="display:flex;gap:10px;flex-wrap:wrap;justify-content:center;">
-                    <button type="button" class="world-btn primary" onclick="MongmongWorld.Battle.initMatch(MongmongWorld.Battle.state.player.art, MongmongWorld.Battle.state.rival.art)">🔄 다시 대결하기</button>
-                    <button type="button" class="world-btn mint" onclick="MongmongWorld.setMode('exhibition')">🏆 전시회 가기</button>
-                    <button type="button" class="world-btn" onclick="MongmongWorld.setMode('hub')">🏠 놀이터 홈</button>
+            <div class="photozone-stage-grid">
+              <div class="photozone-contestant">
+                <span class="photozone-name-tag player">★ ${st.playerArt.title || '내 몽몽이'}</span>
+                <canvas id="photoPlayerCanvas" class="photozone-char-canvas" width="460" height="460"></canvas>
+                <span class="photozone-state-tag" id="photoPlayerStateTag">3D BALANCED</span>
+                <div class="photozone-podium player"></div>
+              </div>
+
+              <div class="photozone-shutter-center">
+                <div class="photozone-ring-box" aria-hidden="true">
+                  <div class="photozone-ring-sweet"></div>
+                  <div class="photozone-ring-moving" id="photoMovingRing"></div>
+                </div>
+                <div class="photozone-golden-gauge" aria-label="135도 황금 조명 각도 게이지">
+                  <div class="photozone-gauge-head">
+                    <span>135° GOLDEN LIGHT</span>
+                    <span class="photozone-gauge-lamp" id="photoGaugeLamp">SWEEPING…</span>
+                  </div>
+                  <div class="photozone-gauge-track">
+                    <div class="photozone-gauge-sweet" style="--golden-width:${sweetWidthPct}%;"></div>
+                    <div class="photozone-gauge-needle" id="photoGaugeNeedle" style="--needle-pct:50%;"></div>
+                  </div>
+                  <div class="photozone-gauge-ticks">
+                    <span>45°</span>
+                    <span style="color:#8F1346;">★ 135° ★</span>
+                    <span>225°</span>
                   </div>
                 </div>
+                <button type="button" class="photozone-pose-btn" id="btnStrikePose" onclick="MongmongWorld.Battle.strikePose()">📸 STRIKE A POSE! [SPACE]</button>
+              </div>
+
+              <div class="photozone-contestant">
+                <span class="photozone-name-tag rival">${st.rivalArt.title || '라이벌'}</span>
+                <canvas id="photoRivalCanvas" class="photozone-char-canvas" width="460" height="460"></canvas>
+                <span class="photozone-state-tag" id="photoRivalStateTag">3D BALANCED</span>
+                <div class="photozone-podium rival"></div>
               </div>
             </div>
 
-            <!-- 하단 ~30%: 넓은 7규칙 입체 명령창 (캐릭터 하반신이 이 박스 뒤로 자연스럽게 가려짐) -->
-            <div class="battle-cmd-shell sculpt-ui-box">
-              ${buildSculpturalBoxSVG('cmd', 1180, 184)}
-              <div class="sculpt-ui-content battle-cmd-inner">
-                <div class="battle-dialogue-box">
-                  <div style="font-size:12px;font-weight:900;letter-spacing:0.08em;color:#8F1346;">BATTLE COMMAND</div>
-                  <div id="battlePromptText" style="font-size:20px;font-weight:900;line-height:1.35;color:#322942;">${st.promptText}</div>
-                  <div style="font-size:13px;font-weight:800;color:#4A3E5C;">
-                    ATK ${st.player.atk} · DEF ${st.player.def} · SPD ${st.player.spd} · EN ${st.player.en}/100
-                  </div>
-                </div>
-                ${this.renderCmdRightPanel()}
+            <!-- 하단 스포트라이트 우세 게이지 (점수 숫자 미표시, 색의 대비로만 연출) -->
+            <div class="photozone-dominance-footer">
+              <div class="photozone-dom-labels">
+                <span style="color:#FFD100;">★ MY 3D POP-OUT</span>
+                <span style="letter-spacing:0.08em;color:#EAE2D6;">SPOTLIGHT DEPTH DOMINANCE</span>
+                <span style="color:#A9DEF9;">RIVAL ★</span>
               </div>
+              <div class="photozone-dom-track">
+                <div class="photozone-dom-player-fill" id="photoDomPlayerFill" style="width:${st.dominance}%;"></div>
+              </div>
+            </div>
+
+            <!-- MONGMONG ART DAILY 레트로 신문 호외 모달 -->
+            <div class="photo-news-modal" id="photoNewsModal" role="dialog" aria-modal="true" aria-label="포토존 대결 신문 호외 결과">
+              <div class="photo-news-paper" id="photoNewsPaper"></div>
             </div>
           </div>
         `;
 
-        renderMongmongOnCanvas(document.getElementById('battlePlayerCanvas'), st.player.art, {
-          zoom: 1.62, offsetY: 64, backView: true, isEyeSmile: st.winner === 'player'
+        const now = performance.now();
+        renderMongmongOnCanvas(document.getElementById('photoPlayerCanvas'), st.playerArt, {
+          zoom: 1.12, showGroundShadow: true, illusionState: this.getFighterIllusionState(true, now)
         });
-        renderMongmongOnCanvas(document.getElementById('battleRivalCanvas'), st.rival.art, {
-          zoom: 1.12, isEyeSmile: st.winner === 'rival'
+        renderMongmongOnCanvas(document.getElementById('photoRivalCanvas'), st.rivalArt, {
+          zoom: 1.06, showGroundShadow: true, illusionState: this.getFighterIllusionState(false, now)
         });
       }
     },
 
     // ═════════════════════════════════════════════════════════════════════════
-    // 3. MONGMONG MAKEUP — 2단 분할 클로즈업(바스트업) 뷰티 살롱
+    // 3. MAGAZINE COLLAGE STYLING — 빈티지 잡지 스크랩 찢기 & 드래그 착용 스튜디오
     // ═════════════════════════════════════════════════════════════════════════
-    Makeup: {
-      activeCat: 'eyeshadow',
+    MagazineStyling: {
+      flashSmileUntil: 0,
+      dragState: null,
 
-      mount: function () { this.renderUI(); },
-      setCategory: function (cat) { this.activeCat = cat; this.renderUI(); },
-
-      toggleItem: function (cat, itemId) {
+      mount: function () {
         const art = getSelectedArtwork();
-        const mk = getCustomization(art.id).makeup;
-        const cfg = MAKEUP_CATALOG[cat];
-        if (cfg.multi) {
-          const arr = mk[cat], idx = arr.indexOf(itemId);
-          if (idx >= 0) arr.splice(idx, 1); else arr.push(itemId);
-        } else {
-          mk[cat] = (mk[cat] === itemId) ? null : itemId;
+        const custom = getCustomization(art.id);
+        if (!custom.fashionPose || !FASHION_POSES[custom.fashionPose]) {
+          const equipped = custom.magazineLookId ? getMagazineLook(custom.magazineLookId) : null;
+          custom.fashionPose = (equipped && equipped.poseId) ? equipped.poseId : 'runway_hip';
         }
-        persistState();
-        GrowthEngine.recordFashionActivity({ artId: art.id, kind: 'makeup', trigger: 'apply' });
+        this.stopGhostTutorial();
         this.renderUI();
+        this.playGhostTutorialOnce();
       },
 
-      setColor: function (cat, hex) {
-        const art = getSelectedArtwork();
-        const mk = getCustomization(art.id).makeup;
-        const keyMap = { eyeshadow: 'eyeshadowColor', blush: 'blushColor', lip: 'lipColor' };
-        if (keyMap[cat]) mk[keyMap[cat]] = hex;
-        if (!mk[cat]) mk[cat] = MAKEUP_CATALOG[cat].items[0].id;
-        persistState();
-        GrowthEngine.recordFashionActivity({ artId: art.id, kind: 'makeup', trigger: 'apply' });
-        this.renderUI();
-      },
-
-      setBlushIntensity: function (val) {
-        const art = getSelectedArtwork();
-        const mk = getCustomization(art.id).makeup;
-        mk.blushIntensity = parseFloat(val);
-        if (!mk.blush) mk.blush = MAKEUP_CATALOG.blush.items[0].id;
-        persistState();
-        renderMongmongOnCanvas(document.getElementById('worldMakeupCanvas'), art, { zoom: 2.35, focusFace: true, faceTargetYFrac: 0.52, animTime: performance.now() * 0.001 });
-      },
-
-      setTransform: function (prop, val) {
-        const art = getSelectedArtwork();
-        const mk = getCustomization(art.id).makeup;
-        if (!mk.transforms) mk.transforms = {};
-        if (!mk.transforms[this.activeCat]) mk.transforms[this.activeCat] = { scale: 1.0, rotDeg: 0 };
-        mk.transforms[this.activeCat][prop] = parseFloat(val);
-        const cfg = MAKEUP_CATALOG[this.activeCat];
-        if (cfg.multi) {
-          if (mk[this.activeCat].length === 0) mk[this.activeCat].push(cfg.items[0].id);
-        } else if (!mk[this.activeCat]) {
-          mk[this.activeCat] = cfg.items[0].id;
+      stopGhostTutorial: function () {
+        if (this._ghostRaf) {
+          cancelAnimationFrame(this._ghostRaf);
+          this._ghostRaf = null;
         }
-        persistState();
-        const sLbl = document.getElementById('mkScaleVal');
-        const rLbl = document.getElementById('mkRotVal');
-        const curTf = getMakeupTransform(mk, this.activeCat);
-        if (sLbl) sLbl.textContent = `${Math.round(curTf.scale * 100)}%`;
-        if (rLbl) rLbl.textContent = `${curTf.rotDeg > 0 ? '+' : ''}${Math.round(curTf.rotDeg)}°`;
-        renderMongmongOnCanvas(document.getElementById('worldMakeupCanvas'), art, { zoom: 2.35, focusFace: true, faceTargetYFrac: 0.52, animTime: performance.now() * 0.001 });
+        const layer = document.getElementById('magGhostTutorialLayer');
+        if (layer) layer.remove();
       },
 
-      resetTransform: function () {
+      playGhostTutorialOnce: function () {
+        try {
+          if (sessionStorage.getItem('mong_pulp_styling_tutorial_v1') === '1') return;
+        } catch (e) {}
+
+        requestAnimationFrame(() => {
+          requestAnimationFrame(() => {
+            const firstSlot = document.getElementById('magScrapSlot-disco_glam');
+            const modelCanvas = document.getElementById('worldStylingCanvas');
+            const stylingRoot = document.getElementById('worldStylingRoot');
+            if (!firstSlot || !modelCanvas || !stylingRoot) return;
+
+            try { sessionStorage.setItem('mong_pulp_styling_tutorial_v1', '1'); } catch (e) {}
+
+            const sRect = firstSlot.getBoundingClientRect();
+            const dRect = modelCanvas.getBoundingClientRect();
+            if (!sRect.width || !dRect.width) return;
+
+            const startX = sRect.left + sRect.width * 0.5;
+            const startY = sRect.top + sRect.height * 0.48;
+            const endX = dRect.left + dRect.width * 0.5;
+            const endY = dRect.top + dRect.height * 0.5;
+            const ctrlX = (startX + endX) * 0.5;
+            const ctrlY = Math.min(startY, endY) - 95;
+
+            const layer = document.createElement('div');
+            layer.id = 'magGhostTutorialLayer';
+            layer.className = 'mag-ghost-tutorial-layer';
+
+            const cursorSVG = '<svg viewBox="0 0 28 28" width="32" height="32"><polygon points="4,2 24,14 14,17 10,26" fill="#FFFDF7" stroke="#18141C" stroke-width="2.4" stroke-linejoin="round"/></svg>';
+
+            layer.innerHTML = `
+              <svg class="mag-ghost-arc-svg" viewBox="0 0 ${window.innerWidth} ${window.innerHeight}" aria-hidden="true">
+                <path id="magGhostArcPath" d="M ${startX} ${startY} Q ${ctrlX} ${ctrlY} ${endX} ${endY}" fill="none" stroke="#C82838" stroke-width="3.5" stroke-dasharray="8 7" opacity="0.72"/>
+              </svg>
+              <div class="mag-ghost-cover-chip" id="magGhostCoverChip">POP FASHION<br>✂ TEAR!</div>
+              <div class="mag-ghost-paste-ring" id="magGhostPasteRing"></div>
+              <div class="mag-ghost-cursor" id="magGhostC3">${cursorSVG}</div>
+              <div class="mag-ghost-cursor" id="magGhostC2">${cursorSVG}</div>
+              <div class="mag-ghost-cursor" id="magGhostC1">${cursorSVG}</div>
+              <div class="mag-ghost-cursor" id="magGhostC0">${cursorSVG}</div>
+            `;
+            document.body.appendChild(layer);
+
+            const pathEl = document.getElementById('magGhostArcPath');
+            const totalLen = pathEl && pathEl.getTotalLength ? pathEl.getTotalLength() : 400;
+            if (pathEl) {
+              pathEl.style.strokeDasharray = '8 7';
+            }
+
+            const cursors = [
+              document.getElementById('magGhostC0'),
+              document.getElementById('magGhostC1'),
+              document.getElementById('magGhostC2'),
+              document.getElementById('magGhostC3')
+            ];
+            const opacities = [0.62, 0.42, 0.25, 0.13];
+            const coverChip = document.getElementById('magGhostCoverChip');
+            const pasteRing = document.getElementById('magGhostPasteRing');
+
+            const onInterrupt = () => {
+              this.stopGhostTutorial();
+              stylingRoot.removeEventListener('pointerdown', onInterrupt);
+            };
+            stylingRoot.addEventListener('pointerdown', onInterrupt, { once: true });
+
+            const evalQuad = (tNorm) => {
+              const u = 1 - tNorm;
+              const x = u * u * startX + 2 * u * tNorm * ctrlX + tNorm * tNorm * endX;
+              const y = u * u * startY + 2 * u * tNorm * ctrlY + tNorm * tNorm * endY;
+              return { x, y };
+            };
+
+            const durationMs = 2500;
+            const startTs = performance.now();
+
+            const step = (now) => {
+              if (!document.getElementById('magGhostTutorialLayer') || STATE_STORE.mode !== 'styling') {
+                this.stopGhostTutorial();
+                return;
+              }
+              const elapsed = now - startTs;
+              const p = Math.min(1, elapsed / durationMs);
+
+              // Phase 1 (0~0.24): 표지 위에서 살짝 뜯기
+              // Phase 2 (0.24~0.82): 포물선 궤적을 따라 좌측 모델 위로 이동 + 4단 잔상
+              // Phase 3 (0.82~1.0): 모델 위에 찰칵 부착 + 서서히 소멸
+              const fadeOut = p > 0.86 ? (1 - (p - 0.86) / 0.14) : 1;
+              const moveT = p <= 0.24 ? 0 : (p >= 0.82 ? 1 : (p - 0.24) / 0.58);
+              const easeT = moveT < 0.5 ? 2 * moveT * moveT : 1 - Math.pow(-2 * moveT + 2, 2) / 2;
+
+              if (pathEl) {
+                pathEl.style.opacity = String((0.72 * fadeOut).toFixed(2));
+              }
+
+              cursors.forEach((el, idx) => {
+                if (!el) return;
+                const trailT = Math.max(0, easeT - idx * 0.065);
+                const pt = evalQuad(trailT);
+                const liftScale = (p > 0.16 && p < 0.28 && idx === 0) ? 0.88 : 1;
+                el.style.transform = `translate3d(${Math.round(pt.x)}px, ${Math.round(pt.y)}px, 0) scale(${liftScale})`;
+                el.style.opacity = String((opacities[idx] * fadeOut * (p < 0.06 ? p / 0.06 : 1)).toFixed(2));
+              });
+
+              if (coverChip) {
+                const leadPt = evalQuad(easeT);
+                const rot = -6 + easeT * 10;
+                coverChip.style.transform = `translate3d(${Math.round(leadPt.x - 36)}px, ${Math.round(leadPt.y - 26)}px, 0) rotate(${rot.toFixed(1)}deg)`;
+                coverChip.style.opacity = String((p > 0.12 ? 0.62 * fadeOut : 0).toFixed(2));
+              }
+
+              if (pasteRing) {
+                if (p >= 0.80) {
+                  const rp = (p - 0.80) / 0.20;
+                  pasteRing.style.left = Math.round(endX) + 'px';
+                  pasteRing.style.top = Math.round(endY) + 'px';
+                  pasteRing.style.transform = `scale(${(0.65 + rp * 0.75).toFixed(2)})`;
+                  pasteRing.style.opacity = String((0.88 * (1 - rp)).toFixed(2));
+                } else {
+                  pasteRing.style.opacity = '0';
+                }
+              }
+
+              if (p < 1) {
+                this._ghostRaf = requestAnimationFrame(step);
+              } else {
+                this.stopGhostTutorial();
+              }
+            };
+            this._ghostRaf = requestAnimationFrame(step);
+          });
+        });
+      },
+
+      triggerFlash: function () {
+        const flashEl = document.getElementById('magStudioFlash');
+        if (flashEl) {
+          flashEl.classList.remove('is-flashing');
+          void flashEl.offsetWidth;
+          flashEl.classList.add('is-flashing');
+        }
+        const cv = document.getElementById('worldStylingCanvas');
+        if (cv) {
+          cv.classList.remove('is-snapped');
+          void cv.offsetWidth;
+          cv.classList.add('is-snapped');
+        }
+      },
+
+      cyclePose: function () {
         const art = getSelectedArtwork();
-        const mk = getCustomization(art.id).makeup;
-        if (mk.transforms) mk.transforms[this.activeCat] = { scale: 1.0, rotDeg: 0 };
+        const custom = getCustomization(art.id);
+        const poseKeys = Object.keys(FASHION_POSES);
+        const curIdx = Math.max(0, poseKeys.indexOf(custom.fashionPose || 'runway_hip'));
+        const nextPose = poseKeys[(curIdx + 1) % poseKeys.length];
+        custom.fashionPose = nextPose;
+        this.flashSmileUntil = performance.now() + 950;
+        persistState();
+        GrowthEngine.recordFashionActivity({ artId: art.id, kind: 'magazine', trigger: 'pose' });
+        if (global.MongmongAudio) global.MongmongAudio.playSfx('photo');
+        this.renderUI();
+        this.triggerFlash();
+      },
+
+      equipLook: function (lookId) {
+        const look = getMagazineLook(lookId);
+        if (!look) return;
+        const art = getSelectedArtwork();
+        const custom = getCustomization(art.id);
+        custom.magazineLookId = look.id;
+        custom.fashionPose = look.poseId || 'runway_hip';
+        this.flashSmileUntil = performance.now() + 1400;
+        persistState();
+        const gRes = GrowthEngine.recordFashionActivity({ artId: art.id, kind: 'magazine', lookId: look.id, trigger: 'equip' });
+        if (global.MongmongAudio) {
+          global.MongmongAudio.playSfx('photo');
+          global.MongmongAudio.playSfx('popout');
+        }
+        this.renderUI();
+        this.triggerFlash();
+        showToast(`✂️ ${look.index} [${look.title}] 착용 완료! ${gRes.hint || ''}`);
+      },
+
+      clearLook: function () {
+        const art = getSelectedArtwork();
+        const custom = getCustomization(art.id);
+        custom.magazineLookId = null;
+        custom.fashionPose = 'runway_hip';
         persistState();
         this.renderUI();
+        if (global.MongmongAudio) global.MongmongAudio.playSfx('click');
+        showToast('🫧 매거진 코디를 깔끔하게 벗겼습니다!');
       },
 
-      peekMirrorSmile: function () {
-        this.mirrorSmileUntil = performance.now() + 950;
+      openPhotozone: function () {
+        const modal = document.getElementById('worldPhotozoneModal');
+        const title = document.getElementById('photozoneTitle');
+        const canvas = document.getElementById('worldPhotozoneCanvas');
         const art = getSelectedArtwork();
-        const c = document.getElementById('worldMakeupCanvas');
-        if (c) renderMongmongOnCanvas(c, art, { zoom: 2.35, focusFace: true, faceTargetYFrac: 0.52, isEyeSmile: true, animTime: performance.now() * 0.001 });
+        const custom = getCustomization(art.id);
+        const look = getMagazineLook(custom.magazineLookId);
+        if (title) title.textContent = look ? `${art.title || '몽몽이'} — ${look.index} [${look.title}]` : `${art.title || '몽몽이'} — MONG VOGUE`;
+        if (canvas) {
+          renderMongmongOnCanvas(canvas, art, {
+            zoom: 0.96,
+            showGroundShadow: true,
+            isEyeSmile: true,
+            fashionPose: custom.fashionPose || 'runway_hip'
+          });
+        }
+        if (global.MongmongAudio) global.MongmongAudio.playSfx('photo');
+        if (modal) {
+          modal.setAttribute('aria-hidden', 'false');
+          modal.classList.add('visible');
+        }
       },
 
-      resetAll: function () {
-        const art = getSelectedArtwork();
-        getCustomization(art.id).makeup = defaultMakeupState();
-        persistState();
-        this.renderUI();
-        showToast('🫧 메이크업을 깔끔하게 지웠습니다!');
-      },
+      startScrapPointer: function (ev, lookId) {
+        if (ev.button !== undefined && ev.button !== 0 && ev.pointerType === 'mouse') return;
+        const look = getMagazineLook(lookId);
+        const slotEl = document.getElementById(`magScrapSlot-${lookId}`);
+        if (!look || !slotEl) return;
 
-      finishMakeup: function () {
-        const art = getSelectedArtwork();
-        persistState();
-        const gRes = GrowthEngine.recordFashionActivity({ artId: art.id, kind: 'makeup', trigger: 'save' });
-        this.mirrorSmileUntil = performance.now() + 1800;
-        if (global.MongmongAudio) global.MongmongAudio.playSfx('save');
-        const c = document.getElementById('worldMakeupCanvas');
-        if (c) renderMongmongOnCanvas(c, art, { zoom: 2.35, focusFace: true, faceTargetYFrac: 0.52, rotAmp: 0.16, bobAmp: 0.015, isEyeSmile: true });
-        showToast(`✨ '${art.title || '몽몽이'}' 메이크업 저장! ${gRes.hint || ''}`);
+        ev.preventDefault();
+        if (global.MongmongAudio) global.MongmongAudio.unlock();
+
+        const startX = ev.clientX;
+        const startY = ev.clientY;
+        let hasTorn = false;
+        let floater = null;
+
+        const spawnFloater = () => {
+          hasTorn = true;
+          slotEl.classList.add('is-tearing');
+          if (global.MongmongAudio) global.MongmongAudio.playSfx('paperScrapRip');
+          floater = document.createElement('div');
+          floater.className = 'mag-floating-tear-scrap';
+          floater.innerHTML = `
+            <div class="mag-floating-tear-inner" style="background:${look.coverBg || '#E88AB0'};width:100%;height:100%;justify-content:space-between;">
+              <div style="font-family:var(--font-display);font-size:13px;color:#C82838;-webkit-text-stroke:2px #FFFDF7;paint-order:stroke fill;text-shadow:1.5px 1.5px 0 #18141C;">${look.masthead || look.index}</div>
+              ${look.scrapSvg}
+              <strong style="font-family:var(--font-display);font-size:12px;color:#18141C;background:#FFFDF7;padding:2px 6px;border:1.5px solid #18141C;line-height:1.15;">${look.title}</strong>
+              <span style="font-family:var(--font-mono);font-size:8.5px;color:#18141C;background:#EFC438;padding:1px 5px;border:1.5px solid #18141C;font-weight:700;">DROP ON MODEL!</span>
+            </div>
+          `;
+          document.body.appendChild(floater);
+        };
+
+        const isPointOverStage = (cx, cy) => {
+          const stage = document.getElementById('magStudioDropzone');
+          if (!stage) return false;
+          const r = stage.getBoundingClientRect();
+          return cx >= r.left - 18 && cx <= r.right + 18 && cy >= r.top - 18 && cy <= r.bottom + 18;
+        };
+
+        const onMove = (me) => {
+          const dx = me.clientX - startX;
+          const dy = me.clientY - startY;
+          if (!hasTorn && Math.hypot(dx, dy) >= 8) {
+            spawnFloater();
+          }
+          if (hasTorn && floater) {
+            const tilt = Math.max(-12, Math.min(12, -5 + dx * 0.04));
+            floater.style.left = me.clientX + 'px';
+            floater.style.top = me.clientY + 'px';
+            floater.style.transform = `translate(-50%, -50%) rotate(${tilt.toFixed(1)}deg) scale(1.06)`;
+            const stage = document.getElementById('magStudioDropzone');
+            if (stage) stage.classList.toggle('is-drop-ready', isPointOverStage(me.clientX, me.clientY));
+          }
+        };
+
+        const cleanup = () => {
+          window.removeEventListener('pointermove', onMove);
+          window.removeEventListener('pointerup', onUp);
+          window.removeEventListener('pointercancel', onUp);
+          slotEl.classList.remove('is-tearing');
+          const stage = document.getElementById('magStudioDropzone');
+          if (stage) stage.classList.remove('is-drop-ready');
+          if (floater) floater.remove();
+        };
+
+        const onUp = (ue) => {
+          const droppedOnStage = isPointOverStage(ue.clientX, ue.clientY);
+          const wasClick = !hasTorn;
+          cleanup();
+          if (droppedOnStage || wasClick) {
+            if (wasClick && global.MongmongAudio) global.MongmongAudio.playSfx('paperScrapRip');
+            this.equipLook(lookId);
+          }
+        };
+
+        window.addEventListener('pointermove', onMove, { passive: true });
+        window.addEventListener('pointerup', onUp);
+        window.addEventListener('pointercancel', onUp);
       },
 
       renderUI: function () {
-        const root = document.getElementById('worldMakeupRoot');
+        const root = document.getElementById('worldStylingRoot');
         const art = getSelectedArtwork();
         if (!root) return;
-        const mk = getCustomization(art.id).makeup;
-        const catCfg = MAKEUP_CATALOG[this.activeCat];
-        const colKey = { eyeshadow: 'eyeshadowColor', blush: 'blushColor', lip: 'lipColor' }[this.activeCat];
-        const activeCol = colKey ? mk[colKey] : null;
-        const previewPalette = catCfg.hasColor ? catCfg.colors : ['#8F1346', '#E7BEAC', '#1FAB95', '#322942', '#117EAD'];
+        const custom = getCustomization(art.id);
+        const activeLook = getMagazineLook(custom.magazineLookId);
+        const activePose = FASHION_POSES[custom.fashionPose || 'runway_hip'] || FASHION_POSES.runway_hip;
 
         root.innerHTML = `
-          <!-- 좌측 46%: 화장대 거울을 바라보는 듯한 얼굴 초근접 클로즈업 스테이지 -->
-          <div class="styling-stage-col is-makeup-mirror">
-            <div class="styling-corner-actions">
-              <div class="styling-corner-group">
-                <button type="button" class="styling-round-btn" onclick="MongmongWorld.setMode('hub')">← 뒤로가기</button>
+          <!-- 좌측 영역: 하이패션 런웨이 모델 무대 & 스튜디오 호리존 + 잡지 화보 프레임 -->
+          <div class="mag-studio-stage" id="magStudioDropzone">
+            <div class="mag-studio-crop tl" aria-hidden="true"></div>
+            <div class="mag-studio-crop tr" aria-hidden="true"></div>
+            <div class="mag-studio-crop bl" aria-hidden="true"></div>
+            <div class="mag-studio-crop br" aria-hidden="true"></div>
+            <div class="mag-studio-flash" id="magStudioFlash" aria-hidden="true"></div>
+
+            <div>
+              <div class="mag-studio-topbar">
+                <button type="button" class="mag-stage-ticket-btn" onclick="MongmongWorld.setMode('hub')">← 광장</button>
+                <div style="display:flex;gap:6px;flex-wrap:wrap;">
+                  <button type="button" class="mag-stage-ticket-btn" onclick="MongmongWorld.MagazineStyling.cyclePose()">💃 포즈 체인지</button>
+                  <button type="button" class="mag-stage-ticket-btn" onclick="MongmongWorld.MagazineStyling.clearLook()">✕ 벗기기</button>
+                  <button type="button" class="mag-stage-ticket-btn blue" onclick="MongmongWorld.MagazineStyling.openPhotozone()">📸 화보 스냅</button>
+                  <button type="button" class="mag-stage-ticket-btn primary" onclick="MongmongWorld.setMode('battle')">⚡ 시선강탈↗</button>
+                </div>
               </div>
-              <div class="styling-corner-group">
-                <button type="button" class="styling-round-btn" onclick="MongmongWorld.Makeup.resetAll()">↺ 초기화</button>
-                <button type="button" class="styling-round-btn primary" onclick="MongmongWorld.Makeup.finishMakeup()">✨ 완성</button>
+              <div class="mag-editorial-frame-head">
+                <span class="mag-editorial-masthead">MONGMONG VOGUE</span>
+                <span class="mag-editorial-meta">MODEL STAGE // ${art.title || '몽몽이'}</span>
               </div>
             </div>
-            <div class="makeup-mirror-wrap">
-              <div class="makeup-mirror-frame" onclick="MongmongWorld.Makeup.peekMirrorSmile()" title="거울을 터치하면 눈웃음 지어요!">
-                <div class="makeup-mirror-sheen"></div>
-                <canvas id="worldMakeupCanvas" class="styling-stage-canvas" width="760" height="760"></canvas>
-                <span class="makeup-mirror-badge">🪞 MIRROR VIEW · 얼굴 클로즈업</span>
+
+            <div class="mag-model-viewport">
+              <canvas id="worldStylingCanvas" class="mag-model-canvas" width="780" height="780"></canvas>
+              <div class="mag-drop-target-hint">✂️ 오른쪽 세로 매거진 표지를 뜯어 모델 위에 붙이세요!</div>
+            </div>
+
+            <div class="mag-studio-caption-bar">
+              <div style="display:flex;align-items:center;gap:8px;flex-wrap:wrap;">
+                <span class="mag-pose-pill">${activePose.label}</span>
+                <span style="font-family:var(--font-display);font-size:16px;color:#FFFDF7;paint-order:stroke fill;-webkit-text-stroke:3.5px #18141C;text-shadow:3px 3px 0 #18141C;">
+                  ${activeLook ? `${activeLook.masthead} · ${activeLook.title}` : 'ORIGINAL FORM · 스타일 미착용'}
+                </span>
               </div>
-              <div class="makeup-mirror-stand" aria-hidden="true"></div>
+              <span style="font-family:var(--font-mono);font-size:10.5px;font-weight:700;color:#C82838;">
+                ${activeLook ? `${activeLook.issueNo} (${activeLook.cents})` : 'TEAR COVER &amp; PASTE →'}
+              </span>
             </div>
           </div>
 
-          <!-- 우측 53%: 정돈된 뉴트럴 카드 + 카테고리 탭 + 확대된 3열 썸네일 그리드 + 하단 원형 컬러 팔레트 -->
-          <div class="styling-panel-col">
-            <div style="display:flex;justify-content:space-between;align-items:center;gap:10px;flex-wrap:wrap;">
-              <strong style="font-size:19px;font-weight:900;color:#322942;">💄 몽몽 메이크업 살롱</strong>
-              <span style="font-size:13px;font-weight:800;color:#4A3E5C;background:#F3ECE2;padding:5px 12px;border-radius:999px;border:1.5px solid #322942;">재클릭 시 해제</span>
-            </div>
+          <!-- 우측 영역: 1960~70년대 세로 비율(3:4) 펄프 매거진 표지 진열대 -->
+          <div class="mag-spread-book">
+            <header class="mag-spread-header">
+              <div>
+                <div class="mag-spread-sub">60s~70s PULP ISSUE ARCHIVE // TEAR &amp; PASTE</div>
+                <h2 class="mag-spread-title">POP FASHION · 3:4 COVER RACK</h2>
+              </div>
+              <span class="mag-spread-badge">✂️ TEAR COVER</span>
+            </header>
 
-            <div class="styling-cat-tabs">
-              ${Object.entries(MAKEUP_CATALOG).map(([k, v]) => `
-                <button type="button" class="styling-cat-tab ${k === this.activeCat ? 'active' : ''}" onclick="MongmongWorld.Makeup.setCategory('${k}')">${v.label}</button>
-              `).join('')}
-            </div>
-
-            <div class="styling-thumb-grid">
-              ${catCfg.items.map(it => {
-                const isSel = catCfg.multi ? mk[this.activeCat].includes(it.id) : (mk[this.activeCat] === it.id);
-                const previewTint = (isSel && activeCol) ? activeCol : '#F3ECE2';
+            <div class="mag-spread-grid">
+              ${MAGAZINE_LOOKS.map(look => {
+                const isEq = custom.magazineLookId === look.id;
                 return `
-                  <button type="button" class="styling-thumb-card ${isSel ? 'selected' : ''}" onclick="MongmongWorld.Makeup.toggleItem('${this.activeCat}', '${it.id}')">
-                    ${isSel ? '<span class="styling-thumb-check">✓</span>' : ''}
-                    <div class="styling-thumb-icon-ring" style="background:${previewTint};">${it.icon}</div>
-                    <strong class="styling-thumb-name">${it.name}</strong>
-                  </button>
+                  <div class="mag-scrap-slot ${isEq ? 'is-equipped' : ''}" id="magScrapSlot-${look.id}">
+                    <div class="mag-torn-underlay" aria-hidden="true">
+                      <span class="torn-stamp">${isEq ? 'COVER TORN · 착용 중' : 'TEARING COVER...'}</span>
+                      <span>${look.masthead || look.index}</span>
+                    </div>
+                    <article class="mag-cover-card" role="button" tabindex="0"
+                      style="background-color:${look.coverBg || '#E88AB0'};"
+                      onpointerdown="MongmongWorld.MagazineStyling.startScrapPointer(event, '${look.id}')"
+                      onkeydown="if(event.key==='Enter'||event.key===' '){event.preventDefault();MongmongWorld.MagazineStyling.equipLook('${look.id}');}"
+                      aria-label="${look.masthead} ${look.title} 표지 뜯어서 입히기">
+                      <div class="mag-cover-top">
+                        <div class="mag-cover-masthead">${look.masthead}</div>
+                        <span class="mag-cover-price">${look.cents}</span>
+                      </div>
+                      <div class="mag-cover-center">
+                        <span class="mag-cover-issue-chip">${look.issueNo}</span>
+                        <canvas id="magCoverCanvas-${look.id}" class="mag-cover-model-canvas" width="260" height="270"></canvas>
+                      </div>
+                      <div class="mag-cover-bottom">
+                        <h3 class="mag-scrap-title">${look.title}</h3>
+                        <div class="mag-cover-tags">${look.shortTags}</div>
+                      </div>
+                    </article>
+                  </div>
                 `;
               }).join('')}
             </div>
 
-            <div class="styling-palette-bar">
-              <div class="makeup-transform-box">
-                <div class="makeup-slider-item">
-                  <div class="makeup-slider-head"><span>📐 크기</span><b id="mkScaleVal">${Math.round(getMakeupTransform(mk, this.activeCat).scale * 100)}%</b></div>
-                  <input type="range" id="mkScaleSlider" min="0.5" max="1.8" step="0.05" value="${getMakeupTransform(mk, this.activeCat).scale}" style="width:100%;accent-color:#117EAD;" oninput="MongmongWorld.Makeup.setTransform('scale', this.value)">
-                </div>
-                <div class="makeup-slider-item">
-                  <div class="makeup-slider-head"><span>🔄 회전</span><b id="mkRotVal">${getMakeupTransform(mk, this.activeCat).rotDeg > 0 ? '+' : ''}${Math.round(getMakeupTransform(mk, this.activeCat).rotDeg)}°</b></div>
-                  <input type="range" id="mkRotSlider" min="-45" max="45" step="1" value="${getMakeupTransform(mk, this.activeCat).rotDeg}" style="width:100%;accent-color:#1FAB95;" oninput="MongmongWorld.Makeup.setTransform('rotDeg', this.value)">
-                </div>
-                <button type="button" class="makeup-mini-reset" onclick="MongmongWorld.Makeup.resetTransform()">↺ 비율 초기화</button>
-              </div>
-              ${catCfg.hasIntensity ? `
-                <div>
-                  <div style="display:flex;justify-content:space-between;font-size:13px;font-weight:900;color:#322942;margin-bottom:4px;">
-                    <span>볼터치 농도</span>
-                    <span>${Math.round((mk.blushIntensity || 0.72) * 100)}%</span>
-                  </div>
-                  <input type="range" min="0.2" max="1.0" step="0.05" value="${mk.blushIntensity || 0.72}" style="width:100%;accent-color:#8F1346;" oninput="MongmongWorld.Makeup.setBlushIntensity(this.value)">
-                </div>
-              ` : ''}
-              ${catCfg.hasColor ? `
-                <div style="font-size:13.5px;font-weight:900;color:#322942;">
-                  컬러 팔레트 (부위 색상 즉시 변경)
-                </div>
-                <div class="world-swatch-row">
-                  ${previewPalette.map(hex => `
-                    <button type="button" class="world-swatch-dot ${activeCol === hex ? 'selected' : ''}" style="background:${hex};" onclick="MongmongWorld.Makeup.setColor('${this.activeCat}', '${hex}')" aria-label="${hex}">${activeCol === hex ? '<span class="swatch-check">✓</span>' : ''}</button>
-                  `).join('')}
-                </div>
-              ` : ''}
-            </div>
+            <footer class="mag-spread-footer">
+              <span>60s HALFTONE EDITION · PORTRAIT 3:4</span>
+              <span>${custom.magazineLookId ? '✓ 시선강탈 · 최종 심사 반영 활성' : '세로 표지를 뜯어 왼쪽 모델에 붙이세요'}</span>
+            </footer>
           </div>
         `;
 
-        renderMongmongOnCanvas(document.getElementById('worldMakeupCanvas'), art, { zoom: 2.35, focusFace: true, faceTargetYFrac: 0.52 });
+        renderMongmongOnCanvas(document.getElementById('worldStylingCanvas'), art, {
+          zoom: 0.96,
+          showGroundShadow: true,
+          fashionPose: custom.fashionPose || 'runway_hip'
+        });
+
+        // 각 3:4 매거진 표지 중앙에 해당 의상을 입은 모델 몽몽이 전신 화보 렌더링
+        MAGAZINE_LOOKS.forEach(look => {
+          const cv = document.getElementById(`magCoverCanvas-${look.id}`);
+          if (cv) {
+            renderMongmongOnCanvas(cv, art, {
+              zoom: 0.98,
+              showGroundShadow: true,
+              magazineLookId: look.id,
+              fashionPose: look.poseId || 'runway_hip',
+              isEyeSmile: true
+            });
+          }
+        });
       }
     },
 
@@ -3782,14 +5265,8 @@
         }
       },
 
-      buildFloatingChoiceShapeSVG: function (shapeType, fillHex, idx, lightAngleDeg = 135) {
-        const rad = (lightAngleDeg * Math.PI) / 180;
-        const lx = Math.cos(rad), ly = Math.sin(rad);
-        const sx = (-lx * 4.5).toFixed(1), sy = (ly * 4.5).toFixed(1);
-        const hx = (lx * 13).toFixed(1), hy = (-ly * 13).toFixed(1);
-        const hex = String(fillHex || PALETTE_5[idx % PALETTE_5.length]);
-
-        // 밝은 색상(#FAF7F2, #E7BEAC, #FFCA3A 등) 위에서는 진한 남색 글자, 진한 색상 위에서는 흰색 글자 사용
+      getChoiceTextTone: function (fillHex) {
+        const hex = String(fillHex || '#8F1346');
         let lum = 0.3;
         if (/^#[0-9a-fA-F]{6}$/.test(hex)) {
           const r = parseInt(hex.slice(1, 3), 16) / 255;
@@ -3797,37 +5274,44 @@
           const b = parseInt(hex.slice(5, 7), 16) / 255;
           lum = 0.299 * r + 0.587 * g + 0.114 * b;
         }
-        const textCol = lum > 0.62 ? '#322942' : '#FFFFFF';
-        const num = idx + 1;
+        return lum > 0.48 ? '#241C30' : '#FFFFFF';
+      },
+
+      buildFloatingChoiceShapeSVG: function (shapeType, fillHex, idx, lightAngleDeg = 135) {
+        const rad = (lightAngleDeg * Math.PI) / 180;
+        const lx = Math.cos(rad), ly = Math.sin(rad);
+        const sx = (-lx * 9).toFixed(1), sy = (ly * 9).toFixed(1);
+        const hx = (lx * 20).toFixed(1), hy = (-ly * 20).toFixed(1);
+        const hex = String(fillHex || PALETTE_5[idx % PALETTE_5.length]);
 
         if (shapeType === 'square') {
           return `
-            <svg viewBox="0 0 88 88" width="78" height="78" aria-hidden="true">
-              <rect x="${15 + Number(sx)}" y="${15 + Number(sy)}" width="56" height="56" rx="15" fill="#322942" fill-opacity="0.80"/>
-              <rect x="14" y="14" width="56" height="56" rx="15" fill="${hex}" stroke="#322942" stroke-width="3.2"/>
-              <rect x="${22 + Number(hx) * 0.35}" y="${22 + Number(hy) * 0.35}" width="9" height="9" rx="2.5" fill="#FFFFFF" fill-opacity="0.92"/>
-              <text x="42" y="51" text-anchor="middle" font-size="27" font-weight="900" fill="${textCol}">${num}</text>
+            <svg class="vn-choice-bg-svg" viewBox="0 0 260 232" aria-hidden="true">
+              <rect x="${14 + Number(sx)}" y="${12 + Number(sy)}" width="228" height="202" rx="34" fill="#322942" fill-opacity="0.80"/>
+              <rect x="12" y="10" width="228" height="202" rx="34" fill="${hex}" stroke="#322942" stroke-width="4"/>
+              <rect x="${30 + Number(hx) * 0.45}" y="${24 + Number(hy) * 0.45}" width="18" height="18" rx="5" fill="#FFFFFF" fill-opacity="0.90"/>
             </svg>
           `;
         }
         if (shapeType === 'triangle') {
+          // 둥글고 여유로운 삼각형 실루엣(Reuleaux 스타일)으로 내부 텍스트 가독성 확보
           const tx = Number(sx), ty = Number(sy);
-          const hlx = 38 + Number(hx) * 0.35, hly = 30 + Number(hy) * 0.25;
+          const shPath = `M${165 + tx},${10 + ty} Q${278 + tx},${96 + ty} ${314 + tx},${240 + ty} Q${165 + tx},${266 + ty} ${16 + tx},${240 + ty} Q${52 + tx},${96 + ty} ${165 + tx},${10 + ty} Z`;
+          const mainPath = `M165,8 Q278,94 314,238 Q165,264 16,238 Q52,94 165,8 Z`;
+          const hlx = 165 + Number(hx) * 0.18, hly = 28 + Number(hy) * 0.15;
           return `
-            <svg viewBox="0 0 88 88" width="78" height="78" aria-hidden="true">
-              <polygon points="${44 + tx},${11 + ty} ${77 + tx},${71 + ty} ${11 + tx},${71 + ty}" fill="#322942" fill-opacity="0.80" stroke="#322942" stroke-width="4" stroke-linejoin="round"/>
-              <polygon points="43,10 75,69 11,69" fill="${hex}" stroke="#322942" stroke-width="3.4" stroke-linejoin="round"/>
-              <polygon points="${hlx},${hly} ${hlx + 5},${hly + 9} ${hlx - 5},${hly + 9}" fill="#FFFFFF" fill-opacity="0.92"/>
-              <text x="43" y="59" text-anchor="middle" font-size="25" font-weight="900" fill="${textCol}">${num}</text>
+            <svg class="vn-choice-bg-svg" viewBox="0 0 330 278" aria-hidden="true">
+              <path d="${shPath}" fill="#322942" fill-opacity="0.80" stroke="#322942" stroke-width="4" stroke-linejoin="round"/>
+              <path d="${mainPath}" fill="${hex}" stroke="#322942" stroke-width="4" stroke-linejoin="round"/>
+              <polygon points="${hlx},${hly} ${hlx + 8},${hly + 14} ${hlx - 8},${hly + 14}" fill="#FFFFFF" fill-opacity="0.90"/>
             </svg>
           `;
         }
         return `
-          <svg viewBox="0 0 88 88" width="78" height="78" aria-hidden="true">
-            <circle cx="${44 + Number(sx)}" cy="${44 + Number(sy)}" r="29" fill="#322942" fill-opacity="0.80"/>
-            <circle cx="43" cy="43" r="29" fill="${hex}" stroke="#322942" stroke-width="3.2"/>
-            <circle cx="${32 + Number(hx) * 0.28}" cy="${30 + Number(hy) * 0.28}" r="5.2" fill="#FFFFFF" fill-opacity="0.94"/>
-            <text x="43" y="52" text-anchor="middle" font-size="27" font-weight="900" fill="${textCol}">${num}</text>
+          <svg class="vn-choice-bg-svg" viewBox="0 0 272 272" aria-hidden="true">
+            <circle cx="${134 + Number(sx)}" cy="${134 + Number(sy)}" r="122" fill="#322942" fill-opacity="0.80"/>
+            <circle cx="132" cy="132" r="122" fill="${hex}" stroke="#322942" stroke-width="4"/>
+            <circle cx="${82 + Number(hx) * 0.45}" cy="${64 + Number(hy) * 0.45}" r="11" fill="#FFFFFF" fill-opacity="0.92"/>
           </svg>
         `;
       },
@@ -3836,7 +5320,7 @@
         const layer = document.getElementById('dateFxLayer');
         const stage = document.querySelector('#worldDateRoot .vn-date-stage');
         if (!layer || !stage || !btnEl) return;
-        const orb = btnEl.querySelector('.vn-float-shape-orb') || btnEl;
+        const orb = btnEl.querySelector('.vn-choice-bg-svg') || btnEl;
         const sRect = stage.getBoundingClientRect();
         const oRect = orb.getBoundingClientRect();
         const cx = (oRect.left - sRect.left) + oRect.width * 0.5;
@@ -3924,7 +5408,7 @@
             question: `주인님, 오늘 이렇게 저랑 눈 맞추고 이야기 나눠 주셔서 정말 고마워요! 앞으로도 우리 계속 친하게 지낼 거죠?`,
             choices: [
               { label: `"무조건이지! 넌 내 아뜰리에에서 태어난 최고의 몽몽이인걸 💖"`, delta: 15, mood: 'excited', fx: '👑', reply: `와아!! 주인님 최고!! 💖 세상에서 제일 멋진 주인님이랑 평생 단짝 할래요!! 🎉🌸` },
-              { label: `"당연하지! 배틀도 코디도 앞으로 자주 같이 놀자."`, delta: 8, mood: 'happy', fx: '✨', reply: `히히, 약속했어요! 놀이터에서 언제든 저를 불러 주세요~` },
+              { label: `"당연하지! 포토존 대결도 코디도 앞으로 자주 같이 놀자."`, delta: 8, mood: 'happy', fx: '✨', reply: `히히, 약속했어요! 놀이터에서 언제든 저를 불러 주세요~` },
               { label: `"잘 모르겠어… 다른 캐릭터가 더 마음에 들지도?"`, delta: -12, mood: 'gloomy', fx: '💔', reply: `으응… 그래도 주인님이 더 애정해 주실 수 있게 더 귀여워질게요…` }
             ]
           }
@@ -4005,6 +5489,7 @@
           }
           if (st.typedCount >= st.fullLine.length) {
             this.clearTyping();
+            if (textEl && global.formatPulpSpeechHTML) textEl.innerHTML = global.formatPulpSpeechHTML(st.fullLine);
             if (arrowEl) arrowEl.style.visibility = 'visible';
             return;
           }
@@ -4023,6 +5508,7 @@
           }
           if (st.typedCount >= st.fullLine.length) {
             this.clearTyping();
+            if (textEl && global.formatPulpSpeechHTML) textEl.innerHTML = global.formatPulpSpeechHTML(st.fullLine);
             if (arrowEl) arrowEl.style.visibility = 'visible';
           }
         }, 32);
@@ -4037,7 +5523,10 @@
           st.typedCount = st.fullLine.length;
           const textEl = document.getElementById('vnDialogueText');
           const arrowEl = document.getElementById('vnNextArrow');
-          if (textEl) textEl.textContent = st.fullLine;
+          if (textEl) {
+            if (global.formatPulpSpeechHTML) textEl.innerHTML = global.formatPulpSpeechHTML(st.fullLine);
+            else textEl.textContent = st.fullLine;
+          }
           if (arrowEl) arrowEl.style.visibility = 'visible';
           return;
         }
@@ -4230,23 +5719,28 @@
             <!-- 호감도 증감 팝업 FX -->
             <div id="dateFxLayer" class="vn-fx-layer"></div>
 
-            <!-- 떠다니는 대사 선택지 3개 (몽몽이 기본요소 형태 반영 · 1→2→3 순차 '퐁' 등장 · 클릭 시 버스트) -->
+            <!-- 떠다니는 대사 선택지 3개 (캐릭터 기본 도형 자체를 크게 키우고 그 내부에 텍스트 삽입) -->
             ${st.subPhase === 'choices' ? `
               <div class="vn-choices-layer" id="vnChoicesLayer" data-shape="${shapeType}">
-                ${sc.choices.map((ch, idx) => `
-                  <div class="vn-float-choice-wrap pos-${idx}" id="vnChoiceWrap-${idx}" data-choice-idx="${idx}">
-                    <div class="vn-float-pop">
-                      <div class="vn-float-bob">
-                        <button type="button" class="vn-float-choice shape-${shapeType}" onclick="MongmongWorld.Date.chooseOption(${idx}, this)" aria-label="${idx + 1}번 선택지: ${ch.label.replace(/"/g, '&quot;')}">
-                          <div class="vn-float-shape-orb">
-                            ${this.buildFloatingChoiceShapeSVG(shapeType, shapePalette[idx % shapePalette.length], idx, lightAngle)}
-                          </div>
-                          <div class="vn-float-label-pill">${ch.label}</div>
-                        </button>
+                ${sc.choices.map((ch, idx) => {
+                  const fillHex = shapePalette[idx % shapePalette.length];
+                  const textCol = this.getChoiceTextTone(fillHex);
+                  return `
+                    <div class="vn-float-choice-wrap pos-${idx}" id="vnChoiceWrap-${idx}" data-choice-idx="${idx}">
+                      <div class="vn-float-pop">
+                        <div class="vn-float-bob">
+                          <button type="button" class="vn-float-choice shape-${shapeType}" onclick="MongmongWorld.Date.chooseOption(${idx}, this)" aria-label="${idx + 1}번 선택지: ${ch.label.replace(/"/g, '&quot;')}">
+                            ${this.buildFloatingChoiceShapeSVG(shapeType, fillHex, idx, lightAngle)}
+                            <div class="vn-choice-inner">
+                              <span class="vn-choice-num-badge">${idx + 1}</span>
+                              <span class="vn-choice-text" style="color:${textCol};">${ch.label}</span>
+                            </div>
+                          </button>
+                        </div>
                       </div>
                     </div>
-                  </div>
-                `).join('')}
+                  `;
+                }).join('')}
               </div>
             ` : ''}
 
@@ -4297,266 +5791,199 @@
     },
 
     // ═════════════════════════════════════════════════════════════════════════
-    // 5. MONGMONG DRESS UP — 통일된 2단 분할 전신 스타일링 (신발 제외 · 옷 아래 입체 그림자)
-    // ═════════════════════════════════════════════════════════════════════════
-    DressUp: {
-      activeCat: 'top',
-      outfitNameInput: '나만의 몽몽 룩',
-
-      mount: function () { this.renderUI(); },
-      setCategory: function (cat) { this.activeCat = cat; this.renderUI(); },
-
-      toggleOutfitItem: function (cat, itemId) {
-        const art = getSelectedArtwork();
-        const dr = getCustomization(art.id).dress;
-        if (dr[cat] && dr[cat].id === itemId) {
-          dr[cat] = null;
-        } else {
-          const defaultCol = (dr[cat] && dr[cat].color) || DRESS_CATALOG[cat].colors[0];
-          dr[cat] = { id: itemId, color: defaultCol };
-          if (cat === 'onepiece') { dr.top = null; dr.bottom = null; }
-          else if (cat === 'top' || cat === 'bottom') { dr.onepiece = null; }
-        }
-        persistState();
-        GrowthEngine.recordFashionActivity({ artId: art.id, kind: 'dress', trigger: 'apply' });
-        this.renderUI();
-      },
-
-      setOutfitColor: function (cat, hex) {
-        const art = getSelectedArtwork();
-        const dr = getCustomization(art.id).dress;
-        if (!dr[cat]) dr[cat] = { id: DRESS_CATALOG[cat].items[0].id, color: hex };
-        else dr[cat].color = hex;
-        persistState();
-        GrowthEngine.recordFashionActivity({ artId: art.id, kind: 'dress', trigger: 'apply' });
-        this.renderUI();
-      },
-
-      applyThemePreset: function (themeKey) {
-        const preset = DRESS_THEME_PRESETS[themeKey];
-        if (!preset) return;
-        const art = getSelectedArtwork();
-        getCustomization(art.id).dress = JSON.parse(JSON.stringify(preset.outfit));
-        this.outfitNameInput = `${preset.label} 무드 룩`;
-        persistState();
-        const gRes = GrowthEngine.recordFashionActivity({ artId: art.id, kind: 'dress', trigger: 'preset' });
-        this.renderUI();
-        showToast(`✨ '${preset.label}' 코디 적용! ${gRes.hint || ''}`);
-      },
-
-      randomizeOutfit: function () {
-        const art = getSelectedArtwork();
-        const dr = defaultDressState();
-        const useOnepiece = Math.random() < 0.35;
-        Object.entries(DRESS_CATALOG).forEach(([cat, cfg]) => {
-          if (useOnepiece && (cat === 'top' || cat === 'bottom')) return;
-          if (!useOnepiece && cat === 'onepiece') return;
-          if (cat === 'outer' && Math.random() < 0.4) return;
-          const it = cfg.items[Math.floor(Math.random() * cfg.items.length)];
-          const col = cfg.colors[Math.floor(Math.random() * cfg.colors.length)];
-          dr[cat] = { id: it.id, color: col };
-        });
-        getCustomization(art.id).dress = dr;
-        persistState();
-        const gRes = GrowthEngine.recordFashionActivity({ artId: art.id, kind: 'dress', trigger: 'preset' });
-        this.renderUI();
-        showToast(`🎲 랜덤 코디 완성! ${gRes.hint || ''}`);
-      },
-
-      resetOutfit: function () {
-        const art = getSelectedArtwork();
-        getCustomization(art.id).dress = defaultDressState();
-        persistState();
-        this.renderUI();
-        showToast('🫧 의상을 모두 초기화했습니다!');
-      },
-
-      saveNamedOutfit: function () {
-        const art = getSelectedArtwork();
-        const dr = getCustomization(art.id).dress;
-        const inp = document.getElementById('dressNameInput');
-        const name = (inp && inp.value.trim()) || this.outfitNameInput || '나만의 코디';
-        this.outfitNameInput = name;
-        STATE_STORE.savedOutfits.unshift({ id: 'look_' + Date.now(), artId: art.id, name, dress: JSON.parse(JSON.stringify(dr)) });
-        STATE_STORE.savedOutfits = STATE_STORE.savedOutfits.slice(0, 6);
-        persistState();
-        const gRes = GrowthEngine.recordFashionActivity({ artId: art.id, kind: 'dress', trigger: 'save' });
-        if (global.MongmongAudio) global.MongmongAudio.playSfx('save');
-        this.renderUI();
-        showToast(`💾 '${name}' 저장! ${gRes.hint || ''}`);
-      },
-
-      wearSavedOutfit: function (lookId) {
-        const look = STATE_STORE.savedOutfits.find(l => l.id === lookId);
-        if (!look) return;
-        const art = getSelectedArtwork();
-        getCustomization(art.id).dress = JSON.parse(JSON.stringify(look.dress));
-        this.outfitNameInput = look.name;
-        persistState();
-        GrowthEngine.recordFashionActivity({ artId: art.id, kind: 'dress', trigger: 'preset' });
-        this.renderUI();
-      },
-
-      openPhotozone: function () {
-        const modal = document.getElementById('worldPhotozoneModal');
-        const title = document.getElementById('photozoneTitle');
-        const canvas = document.getElementById('worldPhotozoneCanvas');
-        const art = getSelectedArtwork();
-        const inp = document.getElementById('dressNameInput');
-        const lookName = (inp && inp.value.trim()) || this.outfitNameInput || '나만의 몽몽 룩';
-        if (title) title.textContent = `${art.title || '몽몽이'} — ${lookName}`;
-        if (canvas) renderMongmongOnCanvas(canvas, art, { zoom: 0.96, showGroundShadow: true, isEyeSmile: true });
-        if (global.MongmongAudio) global.MongmongAudio.playSfx('photo');
-        if (modal) {
-          modal.setAttribute('aria-hidden', 'false');
-          modal.classList.add('visible');
-        }
-      },
-
-      renderUI: function () {
-        const root = document.getElementById('worldDressupRoot');
-        const art = getSelectedArtwork();
-        if (!root) return;
-        const dr = getCustomization(art.id).dress;
-        const catCfg = DRESS_CATALOG[this.activeCat];
-        const equipped = dr[this.activeCat];
-
-        root.innerHTML = `
-          <!-- 좌측 47%: 정돈된 뉴트럴 전신 스테이지 + 발밑 그림자 & 깔끔한 스타일 태그 -->
-          <div class="styling-stage-col">
-            <div class="styling-corner-actions">
-              <div class="styling-corner-group">
-                <button type="button" class="styling-round-btn" onclick="MongmongWorld.setMode('hub')">← 뒤로가기</button>
-              </div>
-              <div class="styling-corner-group">
-                <button type="button" class="styling-round-btn" onclick="MongmongWorld.DressUp.resetOutfit()">↺ 초기화</button>
-                <button type="button" class="styling-round-btn blue" onclick="MongmongWorld.DressUp.openPhotozone()">📸 포토존</button>
-                <button type="button" class="styling-round-btn mint" onclick="MongmongWorld.DressUp.saveNamedOutfit()">💾 저장</button>
-              </div>
-            </div>
-            <canvas id="worldDressupCanvas" class="styling-stage-canvas" width="760" height="760"></canvas>
-            <div class="styling-preset-row">
-              ${Object.entries(DRESS_THEME_PRESETS).map(([tk, tv]) => `<button type="button" class="styling-preset-pill" onclick="MongmongWorld.DressUp.applyThemePreset('${tk}')">#${tv.label}</button>`).join('')}
-              <button type="button" class="styling-preset-pill is-random" onclick="MongmongWorld.DressUp.randomizeOutfit()">🎲 랜덤</button>
-            </div>
-          </div>
-
-          <!-- 우측 53%: 정돈된 뉴트럴 패널 + 확대된 3열 의상 카드 + 선명한 컬러 스와치 -->
-          <div class="styling-panel-col">
-            <div style="display:flex;justify-content:space-between;align-items:center;gap:10px;flex-wrap:wrap;">
-              <strong style="font-size:19px;font-weight:900;color:#322942;">👗 몽몽 드레스룸 (신발 제외)</strong>
-              <input type="text" id="dressNameInput" class="input-field" style="width:195px;padding:8px 14px;font-size:13.5px;" value="${this.outfitNameInput}" oninput="MongmongWorld.DressUp.outfitNameInput = this.value;" placeholder="코디 이름 입력">
-            </div>
-
-            <div class="styling-cat-tabs">
-              ${Object.entries(DRESS_CATALOG).map(([k, v]) => `
-                <button type="button" class="styling-cat-tab ${k === this.activeCat ? 'active' : ''}" onclick="MongmongWorld.DressUp.setCategory('${k}')">${v.label}${dr[k] ? ' ✓' : ''}</button>
-              `).join('')}
-            </div>
-
-            <div class="styling-thumb-grid">
-              ${catCfg.items.map(it => {
-                const isOn = equipped && equipped.id === it.id;
-                const badgeCol = (isOn && equipped.color) ? equipped.color : '#F3ECE2';
-                return `
-                  <button type="button" class="styling-thumb-card ${isOn ? 'selected' : ''}" onclick="MongmongWorld.DressUp.toggleOutfitItem('${this.activeCat}', '${it.id}')">
-                    ${isOn ? '<span class="styling-thumb-check">✓</span>' : ''}
-                    <div class="styling-thumb-icon-ring" style="background:${badgeCol};">${it.icon}</div>
-                    <strong class="styling-thumb-name">${it.name}</strong>
-                    <span class="styling-thumb-tag">#${it.theme}</span>
-                  </button>
-                `;
-              }).join('')}
-            </div>
-
-            <div class="styling-palette-bar">
-              <div style="font-size:13.5px;font-weight:900;color:#322942;">의상 컬러 팔레트</div>
-              <div class="world-swatch-row">
-                ${catCfg.colors.map(hex => {
-                  const isSel = !!(equipped && equipped.color === hex);
-                  return `<button type="button" class="world-swatch-dot ${isSel ? 'selected' : ''}" style="background:${hex};" onclick="MongmongWorld.DressUp.setOutfitColor('${this.activeCat}', '${hex}')" aria-label="${hex}">${isSel ? '<span class="swatch-check">✓</span>' : ''}</button>`;
-                }).join('')}
-              </div>
-              ${STATE_STORE.savedOutfits.length > 0 ? `
-                <div style="display:flex;gap:8px;flex-wrap:wrap;margin-top:4px;">
-                  ${STATE_STORE.savedOutfits.map(lk => `<button type="button" class="styling-preset-pill" onclick="MongmongWorld.DressUp.wearSavedOutfit('${lk.id}')">👕 ${lk.name}</button>`).join('')}
-                </div>
-              ` : ''}
-            </div>
-          </div>
-        `;
-
-        renderMongmongOnCanvas(document.getElementById('worldDressupCanvas'), art, { zoom: 0.94, showGroundShadow: true });
-      }
-    },
-
-    // ═════════════════════════════════════════════════════════════════════════
-    // 6. MONGMONG EXHIBITION & PROFESSORS' AWARDS CEREMONY (전시회 & 시상식)
+    // 4. MONGMONG EXHIBITION & PROFESSORS' AWARDS CEREMONY (65:35 + 심사 채점표)
     // ═════════════════════════════════════════════════════════════════════════
     Exhibition: {
       state: null,
-      judgeTimer: null,
+      judgeTimers: [],
+      // 추후 원하는 실사 인물 사진(/public/images/prof1.png 등)으로 바로 교체할 수 있는 경로 설정
+      PHOTO_SOURCES: {
+        prof_kim: './public/images/prof1.png',
+        prof_park: './public/images/prof2.png',
+        prof_lee: './public/images/prof3.png'
+      },
+
+      clearJudgingTimers: function () {
+        if (Array.isArray(this.judgeTimers)) {
+          this.judgeTimers.forEach(id => clearTimeout(id));
+        }
+        this.judgeTimers = [];
+      },
+
+      scheduleBeat: function (ms, fn) {
+        const id = setTimeout(() => {
+          this.judgeTimers = this.judgeTimers.filter(t => t !== id);
+          if (!this.state || STATE_STORE.mode !== 'exhibition') return;
+          fn();
+        }, ms);
+        this.judgeTimers.push(id);
+      },
+
+      buildProfessorCutoutHTML: function (profId, idx, profName) {
+        const src = (this.PHOTO_SOURCES && this.PHOTO_SOURCES[profId]) || './public/images/prof1.png';
+        const shapeIdx = Number(idx) % 3;
+        return `
+          <div class="exh-cutout-shadow cutout-shape-${shapeIdx}">
+            <div class="exh-cutout-paper">
+              <div class="exh-cutout-photo-clip">
+                <img class="exh-cutout-img" src="${src}" alt="${profName || '심사위원 교수'} 실사 종이 콜라주" draggable="false"/>
+                <div class="exh-cutout-print-fx" aria-hidden="true"></div>
+              </div>
+            </div>
+          </div>
+        `;
+      },
+
+      getProfessorSpeechLine: function (prof, pendingRes) {
+        const val = (pendingRes && pendingRes.statsSnapshot && pendingRes.statsSnapshot[prof.axisKey]) || 0;
+        const artId = pendingRes && pendingRes.art && pendingRes.art.id;
+        const g = artId ? getHiddenGrowth(artId) : null;
+        if (prof.id === 'prof_kim') {
+          const bestIll = g ? (g.photoBestIllusionPct || g.photoBestAccuracy || 0) : 0;
+          const lastIll = g ? (g.photoLastIllusionPct || bestIll) : 0;
+          if (g && (g.photoCount || 0) > 0 && lastIll < 45) return '조명이 바뀌자 평면 도형으로 납작하게 무너진 부분이 살짝 아쉽군!';
+          if (bestIll >= 62) return '플래시 세례 속에서도 겹침 비율과 135° 그림자 착시가 흐트러지지 않았어!';
+          if (val >= 58) return '오호… 전신의 모듈 겹침과 3D 입체 밀도가 탄탄하군!';
+          if (val >= 28) return '흠, 입체 균형이 제법 잘 잡혀 있어요!';
+          return '기본 골격은 좋으니 135° 조명 타이밍에서 3D 깊이를 더 단련해 볼까요?';
+        }
+        if (prof.id === 'prof_park') {
+          if (g && (g.photoBestSpotlightPct || 0) >= 56) return '135° 스포트라이트와 매거진 코디 시너지가 눈부시게 빛났어요!';
+          if (val >= 58) return '와~ 컬러와 룩 조합이 전시장 조명에서 빛나네요!';
+          if (val >= 28) return '센스 있는 포인트 스타일링이 아주 매력적이에요!';
+          return '여기에 의상·메이크업 포인트를 살짝 더 얹어보면 어떨까요?';
+        }
+        if (g && ((g.photoTotalFlashes || 0) >= 6 || (g.photoBestCrowdScore || 0) >= 60)) return '파파라치 플래시와 관중의 환호 속에서도 교감 에너지가 압도적이었어요!';
+        if (val >= 58) return '마음이 통하는 따뜻한 기운이 여기까지 전해져요!';
+        if (val >= 28) return '작품과 나눈 교감의 흔적이 표정에 잘 묻어납니다~';
+        return '조금 더 다정하게 이야기를 나누면 서사가 깊어질 거예요!';
+      },
+
+      finalizeAwardRecord: function (art, res) {
+        if (!this.state || this.state.committed || !res) return;
+        this.state.committed = true;
+        const g = getHiddenGrowth(art.id);
+        g.awardHistory.unshift({
+          rank: res.rank,
+          rankLabel: res.rankLabel,
+          awardTitle: res.awardTitle,
+          at: new Date().toISOString()
+        });
+        g.awardHistory = g.awardHistory.slice(0, 8);
+        persistState();
+        GrowthEngine.refreshDebugPanel();
+      },
 
       mount: function () {
-        if (this.judgeTimer) {
-          clearTimeout(this.judgeTimer);
-          this.judgeTimer = null;
-        }
+        this.clearJudgingTimers();
         const art = getSelectedArtwork();
         this.state = {
-          stage: 'lobby', // 'lobby' | 'judging' | 'ceremony'
+          stage: 'lobby', // 'lobby' | 'judging' | 'awarding' | 'ceremony'
           art,
-          result: null
+          result: null,
+          pendingResult: null,
+          judgingStep: -1, // 0: kim, 1: park, 2: lee, 3: award handover
+          revealedCount: 0,
+          committed: false
         };
         this.renderUI();
       },
 
+      skipJudgingAnimation: function () {
+        if (!this.state || (this.state.stage !== 'judging' && this.state.stage !== 'awarding')) return;
+        this.clearJudgingTimers();
+        const art = this.state.art || getSelectedArtwork();
+        const res = this.state.pendingResult || GrowthEngine.evaluateExhibitionAward(art.id);
+        this.finalizeAwardRecord(art, res);
+        this.state.result = res;
+        this.state.judgingStep = 3;
+        this.state.revealedCount = 3;
+        this.state.stage = 'ceremony';
+        this.renderUI();
+        if (global.MongmongAudio) {
+          global.MongmongAudio.playSfx(res.sfx || 'ceremonyMid');
+        }
+        if (res.rank === 'first' || res.rank === 'second') {
+          this.spawnConfetti(res.rank === 'first' ? 36 : 18);
+        }
+      },
+
       startJudging: function () {
-        if (!this.state || this.state.stage === 'judging') return;
+        if (!this.state || this.state.stage === 'judging' || this.state.stage === 'awarding') return;
+        this.clearJudgingTimers();
         const art = getSelectedArtwork();
+        const res = GrowthEngine.evaluateExhibitionAward(art.id);
+
         this.state.art = art;
+        this.state.pendingResult = res;
+        this.state.result = null;
+        this.state.committed = false;
         this.state.stage = 'judging';
+        this.state.judgingStep = 0;
+        this.state.revealedCount = 0;
         this.renderUI();
         if (global.MongmongAudio) global.MongmongAudio.playSfx('popout');
 
-        this.judgeTimer = setTimeout(() => {
-          this.judgeTimer = null;
-          if (!this.state || STATE_STORE.mode !== 'exhibition') return;
-          const res = GrowthEngine.evaluateExhibitionAward(art.id);
-          const g = getHiddenGrowth(art.id);
-          g.awardHistory.unshift({
-            rank: res.rank,
-            rankLabel: res.rankLabel,
-            awardTitle: res.awardTitle,
-            at: new Date().toISOString()
-          });
-          g.awardHistory = g.awardHistory.slice(0, 8);
-          persistState();
-          GrowthEngine.refreshDebugPanel();
+        // Beat 0 stamp slam
+        this.scheduleBeat(580, () => {
+          this.state.revealedCount = 1;
+          if (global.MongmongAudio) global.MongmongAudio.playSfx('select');
+          this.renderUI();
+        });
 
+        // Beat 1: 박스타일 교수 스포트라이트
+        this.scheduleBeat(1180, () => {
+          this.state.judgingStep = 1;
+          if (global.MongmongAudio) global.MongmongAudio.playSfx('popout');
+          this.renderUI();
+        });
+        this.scheduleBeat(1760, () => {
+          this.state.revealedCount = 2;
+          if (global.MongmongAudio) global.MongmongAudio.playSfx('select');
+          this.renderUI();
+        });
+
+        // Beat 2: 이교감 교수 스포트라이트
+        this.scheduleBeat(2360, () => {
+          this.state.judgingStep = 2;
+          if (global.MongmongAudio) global.MongmongAudio.playSfx('popout');
+          this.renderUI();
+        });
+        this.scheduleBeat(2940, () => {
+          this.state.revealedCount = 3;
+          if (global.MongmongAudio) global.MongmongAudio.playSfx('select');
+          this.renderUI();
+        });
+
+        // Beat 3: 상 수여 연출 (트로피 비행 + 교수진 환호 + 꽃가루)
+        this.scheduleBeat(3520, () => {
+          this.finalizeAwardRecord(art, res);
           this.state.result = res;
-          this.state.stage = 'ceremony';
+          this.state.judgingStep = 3;
+          this.state.revealedCount = 3;
+          this.state.stage = 'awarding';
           this.renderUI();
 
           if (global.MongmongAudio) {
             global.MongmongAudio.playSfx(res.sfx || 'ceremonyMid');
-            setTimeout(() => {
-              if (STATE_STORE.mode === 'exhibition') {
-                global.MongmongAudio.playVoiceBurst({
-                  art,
-                  text: res.charQuote,
-                  mood: res.mood,
-                  tag: 'exhibitionResult',
-                  contour: res.rank === 'last' ? 'pleading' : 'rising'
-                });
-              }
-            }, 260);
           }
+          this.spawnConfetti(res.rank === 'first' ? 36 : (res.rank === 'second' ? 22 : 12));
+        });
 
-          if (res.rank === 'first' || res.rank === 'second') {
-            this.spawnConfetti(res.rank === 'first' ? 36 : 18);
+        // Beat 4: 수상 정착 및 몽몽이 수상 소감
+        this.scheduleBeat(4620, () => {
+          this.state.stage = 'ceremony';
+          this.renderUI();
+          if (global.MongmongAudio) {
+            global.MongmongAudio.playVoiceBurst({
+              art,
+              text: res.charQuote,
+              mood: res.mood,
+              tag: 'exhibitionResult',
+              contour: res.rank === 'last' ? 'pleading' : 'rising'
+            });
           }
-        }, 900);
+        });
       },
 
       spawnConfetti: function (count) {
@@ -4584,11 +6011,48 @@
         const art = st.art || getSelectedArtwork();
         const gp = GrowthEngine.getGrowthProfile(art.id);
         const res = st.result;
-        const isCeremony = st.stage === 'ceremony' && res;
+        const pendingRes = st.pendingResult || res;
         const isJudging = st.stage === 'judging';
-        const rankTone = isCeremony
+        const isAwarding = st.stage === 'awarding';
+        const isCeremony = st.stage === 'ceremony' && !!res;
+        const isPostAward = (isAwarding || isCeremony) && !!res;
+        const stepIdx = st.judgingStep;
+        const revealedCount = st.revealedCount || 0;
+
+        const rankTone = isPostAward
           ? { bg: res.badgeBg, col: res.badgeColor, label: res.rankLabel }
-          : { bg: '#FFFDF9', col: '#322942', label: isJudging ? '🔍 교수진 심사 중...' : '🏛️ 전시회 출품 대기' };
+          : {
+              bg: '#FFFDF9',
+              col: '#322942',
+              label: isJudging
+                ? `${PROFESSORS_PANEL[Math.max(0, Math.min(2, stepIdx))]?.name || '교수진'} 심사 중…`
+                : '🏛️ 전시회 출품 대기'
+            };
+
+        const trophyIcon = res
+          ? (res.rank === 'first' ? '🏆' : (res.rank === 'second' ? '🥈' : (res.rank === 'third' ? '🥉' : '🌱')))
+          : '🏆';
+
+        let beamClass = 'is-idle';
+        if (isJudging && stepIdx >= 0 && stepIdx <= 2) beamClass = `beam-pos-${stepIdx}`;
+        else if (isPostAward) beamClass = 'beam-pos-award';
+
+        const stepItems = [
+          { label: '1. 조형심사', idx: 0 },
+          { label: '2. 스타일심사', idx: 1 },
+          { label: '3. 교감심사', idx: 2 },
+          { label: '4. 상 수여', idx: 3 }
+        ];
+
+        const activeProf = (isJudging && stepIdx >= 0 && stepIdx <= 2) ? PROFESSORS_PANEL[stepIdx] : null;
+        let charStageQuote = gp.hubGreet;
+        if (isJudging && activeProf) {
+          charStageQuote = `${activeProf.name}님이 저를 꼼꼼히 살펴보고 계세요… 두근두근!`;
+        } else if (isAwarding && res) {
+          charStageQuote = `와아!! '${res.awardTitle}' 상을 직접 건네받고 있어요! 🎉`;
+        } else if (isCeremony && res) {
+          charStageQuote = res.charQuote;
+        }
 
         root.innerHTML = `
           <div class="exh-hall-shell">
@@ -4603,95 +6067,212 @@
             </div>
 
             <div class="exh-stage-grid">
-              <!-- 좌측: 3D 몽몽이 스포트라이트 단상 + 반응 대사 -->
+              <!-- 좌측: 미대 크리틱룸 · 팝아트 심사 무대 + 실사 종이 콜라주 교수진 + 원목 데스크 -->
               <div class="exh-spotlight-card">
-                <span class="exh-rank-crown" style="background:${rankTone.bg};color:${rankTone.col};">${rankTone.label}</span>
-                <canvas id="exhibitionCharCanvas" class="exh-char-canvas" width="760" height="760"></canvas>
+                <div class="exh-stage-curtain left" aria-hidden="true"></div>
+                <div class="exh-stage-curtain right" aria-hidden="true"></div>
+                <div class="exh-stage-beam ${beamClass}"></div>
+
+                <div style="position:relative;z-index:6;width:100%;display:flex;align-items:center;justify-content:space-between;gap:8px;flex-wrap:wrap;">
+                  <span class="exh-rank-crown" style="background:${rankTone.bg};color:${rankTone.col};">${rankTone.label}</span>
+                  <div class="exh-wall-banner">FINAL CRITIQUE · JURY PANEL</div>
+                  ${(isJudging || isAwarding) ? `
+                    <button type="button" class="world-btn" style="padding:5px 11px;font-size:12px;" onclick="MongmongWorld.Exhibition.skipJudgingAnimation()">⏭️ 건너뛰기</button>
+                  ` : ''}
+                </div>
+
+                <div class="exh-stage-steps">
+                  ${stepItems.map(item => {
+                    let cls = '';
+                    if (isCeremony) cls = 'is-done';
+                    else if (isAwarding) cls = item.idx < 3 ? 'is-done' : 'is-now';
+                    else if (isJudging) {
+                      if (item.idx < stepIdx) cls = 'is-done';
+                      else if (item.idx === stepIdx) cls = 'is-now';
+                    }
+                    return `<span class="exh-step-pill ${cls}">${item.label}</span>`;
+                  }).join('')}
+                </div>
+
+                <!-- 3인 교수님 실사 인물 종이 콜라주(Paper Cutout) + 심사위원 데스크 & 탁상 소품 -->
+                <div class="exh-jury-stage">
+                  <div class="exh-jury-stage-row">
+                    ${PROFESSORS_PANEL.map((p, idx) => {
+                      const isInspectingThis = isJudging && stepIdx === idx;
+                      const isCheeringThis = isPostAward;
+                      const isDimmedThis = isJudging && stepIdx !== idx;
+                      const slotCls = isCheeringThis
+                        ? 'is-cheering'
+                        : (isInspectingThis ? 'is-inspecting' : (isDimmedThis ? 'is-dimmed' : ''));
+                      const bubbleAlign = idx === 0 ? 'align-left' : (idx === 2 ? 'align-right' : '');
+                      let speechHtml = '';
+                      const fmtPulp = (str) => (global.formatPulpSpeechHTML ? global.formatPulpSpeechHTML(str) : str);
+                      if (isInspectingThis) {
+                        speechHtml = `<div class="exh-prof-speech ${bubbleAlign}">${fmtPulp(this.getProfessorSpeechLine(p, pendingRes))}</div>`;
+                      } else if (isAwarding && idx === 0 && res) {
+                        speechHtml = `<div class="exh-prof-speech align-left">${fmtPulp('🎉 ' + res.awardTitle + ' 수상을 진심으로 축하합니다!')}</div>`;
+                      } else if (isAwarding && idx === 1) {
+                        speechHtml = `<div class="exh-prof-speech">${fmtPulp('빛나는 조형과 스타일이었어요! 👏')}</div>`;
+                      } else if (isAwarding && idx === 2) {
+                        speechHtml = `<div class="exh-prof-speech align-right">${fmtPulp('정말 감동적인 몽몽이네요 💖')}</div>`;
+                      }
+                      return `
+                        <div class="exh-sticker-slot ${slotCls}">
+                          ${speechHtml}
+                          ${this.buildProfessorCutoutHTML(p.id, idx, p.name)}
+                        </div>
+                      `;
+                    }).join('')}
+                  </div>
+
+                  <!-- 입체 원목/포마이카 심사위원 테이블 + 구즈넥 마이크 + 채점표 + 이름 명패 -->
+                  <div class="exh-jury-desk-assembly">
+                    <div class="exh-desk-props-row" aria-hidden="true">
+                      ${PROFESSORS_PANEL.map((p, idx) => {
+                        const isLiveMic = (isJudging && stepIdx === idx) || isPostAward;
+                        return `
+                          <div class="exh-desk-seat-props">
+                            <div class="exh-prop-mic ${isLiveMic ? 'is-live' : ''}">
+                              <div class="exh-prop-mic-stem"></div>
+                              <div class="exh-prop-mic-head"></div>
+                              <div class="exh-prop-mic-base"></div>
+                            </div>
+                            <div class="exh-prop-clipboard"></div>
+                            <div class="exh-prop-pencil"></div>
+                          </div>
+                        `;
+                      }).join('')}
+                    </div>
+                    <div class="exh-desk-top-ledge"></div>
+                    <div class="exh-desk-front-panel">
+                      ${PROFESSORS_PANEL.map((p, idx) => {
+                        const isActiveName = (isJudging && stepIdx === idx) || isPostAward;
+                        return `<span class="exh-desk-nameplate ${isActiveName ? 'is-active' : ''}">${p.name}</span>`;
+                      }).join('')}
+                    </div>
+                  </div>
+                </div>
+
+                <!-- 하단 원근감 전시장 바닥 그리드 + 마스킹 테이프 + 몽몽이 출품 포디움 -->
+                <div class="exh-podium-stage">
+                  <div class="exh-critique-floor" aria-hidden="true">
+                    <div class="exh-floor-grid-plane"></div>
+                    <div class="exh-floor-hazard-tape"></div>
+                  </div>
+                  ${isPostAward && res ? `
+                    <div class="exh-trophy-handover ${isAwarding ? 'is-flying' : 'is-landed'}">
+                      <span style="font-size:18px;">${trophyIcon}</span>
+                      <span>${res.rankLabel}</span>
+                    </div>
+                  ` : ''}
+                  <canvas id="exhibitionCharCanvas" class="exh-char-canvas" width="760" height="760"></canvas>
+                  <div class="exh-podium-pedestal">
+                    ${isPostAward && res ? `${trophyIcon} ${res.awardTitle}` : (isJudging ? '🔍 EXHIBITION PODIUM · 심사 진행 중' : '🏛️ MONGMONG EXHIBITION PODIUM')}
+                  </div>
+                </div>
+
+                <!-- 하단 대사창: 직각의 코믹스/인쇄 캡션 박스 -->
                 <div class="exh-char-quote">
-                  ${isCeremony
-                    ? res.charQuote
-                    : (isJudging
-                      ? '교수님 세 분이 저를 유심히 살펴보고 계세요… 두근두근!!'
-                      : `${gp.hubGreet}`)}
+                  <span class="exh-char-quote-kicker">CAPTION // ${art.title || 'MONGMONG'}</span>
+                  <div>${global.formatPulpSpeechHTML ? global.formatPulpSpeechHTML(charStageQuote) : charStageQuote}</div>
                 </div>
               </div>
 
-              <!-- 우측: 교수님 3인 심사평 & 상장 패널 -->
-              <div class="exh-certificate-card">
-                ${isCeremony ? `
-                  <div class="exh-award-banner" style="background:${res.badgeBg};color:${res.badgeColor};">
-                    <div>
-                      <div style="font-size:12px;font-weight:900;letter-spacing:0.08em;opacity:0.86;">OFFICIAL EXHIBITION AWARD</div>
-                      <h2 style="font-size:24px;font-weight:900;margin-top:2px;">${res.awardTitle}</h2>
+              <!-- 우측 35%: 미술관 공식 심사 채점표 (Jury Critique Sheet · 웜톤 아트지 통합 서식) -->
+              <div class="exh-critique-sheet">
+                <div class="exh-sheet-clip" aria-hidden="true"></div>
+                <div class="exh-sheet-punches" aria-hidden="true">
+                  <span class="exh-sheet-punch"></span>
+                  <span class="exh-sheet-punch"></span>
+                  <span class="exh-sheet-punch"></span>
+                </div>
+
+                ${isPostAward ? `
+                  <div class="exh-award-cert-header rank-${res.rank}">
+                    <div style="min-width:0;">
+                      <span class="exh-award-cert-kicker">OFFICIAL EXHIBITION AWARD</span>
+                      <h2 class="exh-award-cert-title">${res.awardTitle}</h2>
                     </div>
-                    <div style="font-size:38px;">${res.rank === 'first' ? '🏆' : (res.rank === 'second' ? '🥈' : (res.rank === 'third' ? '🥉' : '🌱'))}</div>
+                    <div style="font-size:32px;flex-shrink:0;">${trophyIcon}</div>
                   </div>
-                  <p style="font-size:15px;font-weight:800;color:#322942;line-height:1.55;word-break:keep-all;">
-                    ${res.summary}
-                  </p>
+                  <p class="exh-award-cert-summary">${res.summary}</p>
                 ` : `
                   <div>
-                    <span class="world-mode-kicker" style="background:#8F1346;">PROFESSORS JURY PANEL</span>
-                    <h2 style="font-size:26px;font-weight:900;color:#322942;margin-top:8px;">
-                      ${isJudging ? '교수님들이 작품의 완성도를 심사하고 있습니다…' : `'${art.title || '몽몽이'}'을(를) 전시회에 출품할까요?`}
-                    </h2>
-                    <p style="font-size:14.5px;font-weight:700;color:#4A3E5C;margin-top:6px;line-height:1.5;word-break:keep-all;">
+                    <div class="exh-award-cert-header">
+                      <div style="min-width:0;">
+                        <span class="exh-award-cert-kicker">OFFICIAL JURY CRITIQUE SHEET // NO. 2026-01</span>
+                        <h2 class="exh-award-cert-title">
+                          ${isJudging
+                            ? `${activeProf ? activeProf.name + '님이 ' : '교수진이 '}작품을 심사 중입니다…`
+                            : `'${art.title || '몽몽이'}' 공식 출품 채점표`}
+                        </h2>
+                      </div>
+                      <div style="font-size:26px;flex-shrink:0;">📋</div>
+                    </div>
+                    <p class="exh-award-cert-summary" style="margin-top:7px;">
                       ${isJudging
-                        ? '전투에서의 패기, 메이크업·의상의 조화, 대화로 다져진 교감의 깊이를 종합 심사 중입니다.'
-                        : '교수님들은 전투 경험·패션 조합·교감의 깊이 세 가지가 얼마나 풍부하고 균형 있게 성장했는지를 종합 평가해 상을 수여합니다.'}
+                        ? '김조형·박스타일·이교감 교수님이 무대에서 조형·스타일·교감 항목을 차례로 채점하고 있습니다.'
+                        : '심사를 시작하면 세 분의 교수님이 작품을 직접 살피고 직인 도장과 심사평을 기재합니다.'}
                     </p>
                   </div>
                 `}
 
-                <div class="exh-jury-list">
+                <!-- 1장의 인쇄 서식 안에 3단 점선 구분표 -->
+                <div class="exh-critique-table">
                   ${PROFESSORS_PANEL.map((p, idx) => {
-                    let stampText = '';
-                    let stampTone = 'tone-b';
-                    if (isCeremony && res && res.statsSnapshot) {
-                      const val = res.statsSnapshot[p.axisKey] || 0;
-                      if (val >= 58) { stampText = '[S] 탁월'; stampTone = 'tone-s'; }
-                      else if (val >= 28) { stampText = '[A] 우수'; stampTone = 'tone-a'; }
-                      else { stampText = '[!] 보완'; stampTone = 'tone-b'; }
+                    const isActiveSheet = isJudging && stepIdx === idx;
+                    const isRevealed = isPostAward || (isJudging && idx < revealedCount);
+                    const isPending = isJudging && idx > stepIdx;
+                    let stampText = isActiveSheet ? '심사중' : '대기';
+                    let stampTone = 'tone-wait';
+                    if (isRevealed && pendingRes && pendingRes.statsSnapshot) {
+                      const val = pendingRes.statsSnapshot[p.axisKey] || 0;
+                      if (val >= 58) { stampText = '[5] 탁월'; stampTone = 'tone-s'; }
+                      else if (val >= 28) { stampText = '[3] 우수'; stampTone = 'tone-a'; }
+                      else { stampText = '[1] 보완'; stampTone = 'tone-b'; }
                     }
+                    const rowCls = isActiveSheet ? 'is-active-judge' : (isPending ? 'is-pending' : '');
+                    const commentBody = isRevealed && pendingRes
+                      ? pendingRes.critiques[p.id]
+                      : (isActiveSheet
+                        ? `"${this.getProfessorSpeechLine(p, pendingRes)}"`
+                        : (isJudging ? '앞선 교수님의 심사 순서를 기다리는 중입니다…' : '심사 시작 시 교수님의 평가 소견이 이곳에 인쇄됩니다.'));
+
                     return `
-                      <div class="exh-prof-card">
-                        <div class="exh-sheet-meta">
-                          <span>EVAL SHEET · ${p.sheetNo}</span>
-                          <span>${isCeremony ? 'VERIFIED' : (isJudging ? 'REVIEWING' : 'STANDBY')}</span>
-                        </div>
-                        <div class="exh-prof-row">
-                          <div class="exh-prof-head">
-                            <span class="exh-prof-avatar" style="background:${p.badgeBg};color:#FFFFFF;">${p.icon}</span>
-                            <div>
-                              <div style="font-size:15px;font-weight:900;color:#2C2339;">${p.name} <span style="font-size:12px;font-weight:800;color:#4F4461;margin-left:4px;">· ${p.role}</span></div>
+                      <div class="exh-sheet-row ${rowCls}">
+                        <div class="exh-sheet-row-top">
+                          <div class="exh-sheet-prof-id">
+                            <span class="exh-sheet-mini-avatar">
+                              ${this.buildProfessorCutoutHTML(p.id, idx, p.name)}
+                            </span>
+                            <div style="min-width:0;">
+                              <div class="exh-sheet-prof-name">${p.name}</div>
+                              <div class="exh-sheet-prof-role">${p.sheetNo} · ${p.role}</div>
                             </div>
                           </div>
-                          ${stampText ? `<span class="exh-stamp ${stampTone} delay-${idx}">${stampText}</span>` : ''}
+                          <span class="exh-rubber-stamp ${stampTone}">${stampText}</span>
                         </div>
-                        <div class="exh-prof-comment-box">
-                          <div class="exh-prof-comment">
-                            ${isCeremony
-                              ? res.critiques[p.id]
-                              : (isJudging ? '꼼꼼하게 작품을 관찰하며 심사평을 작성하는 중…' : '심사를 시작하면 이 분야에서 몽몽이가 얼마나 성장했는지 들려드릴게요!')}
-                          </div>
-                        </div>
+                        <div class="exh-sheet-comment">${commentBody}</div>
                       </div>
                     `;
                   }).join('')}
                 </div>
 
-                <div style="display:flex;gap:10px;flex-wrap:wrap;justify-content:flex-end;margin-top:4px;">
-                  ${isCeremony ? `
-                    <button type="button" class="world-btn primary" onclick="MongmongWorld.Exhibition.startJudging()">🔄 다시 심사받기</button>
-                    <button type="button" class="world-btn mint" onclick="MongmongWorld.setMode('hub')">🏠 놀이터에서 더 키우기</button>
-                    <button type="button" class="world-btn blue" onclick="MongmongWorld.returnToMuseum()">🖼️ 3D 미술관</button>
-                  ` : `
-                    <button type="button" class="world-btn primary" ${isJudging ? 'disabled' : ''} onclick="MongmongWorld.Exhibition.startJudging()">
-                      ${isJudging ? '⏳ 심사 중...' : '🎓 심사 시작 & 상 수여받기!'}
+                <!-- 우측 최하단 직각 티켓/스탬프 액션 버튼 3개 -->
+                ${isCeremony ? `
+                  <div class="exh-sheet-actions">
+                    <button type="button" class="exh-ticket-btn primary" onclick="MongmongWorld.Exhibition.startJudging()">🔄 다시 심사받기</button>
+                    <button type="button" class="exh-ticket-btn mint" onclick="MongmongWorld.setMode('hub')">🏠 놀이터에서 더 키우기</button>
+                    <button type="button" class="exh-ticket-btn blue" onclick="MongmongWorld.returnToMuseum()">🖼️ 3D 미술관</button>
+                  </div>
+                ` : `
+                  <div class="exh-sheet-actions two-cols">
+                    <button type="button" class="exh-ticket-btn primary" ${(isJudging || isAwarding) ? 'disabled' : ''} onclick="MongmongWorld.Exhibition.startJudging()">
+                      ${isAwarding ? '🎉 상 수여 중...' : (isJudging ? '⏳ 심사 진행 중...' : '🎓 심사 시작 & 수여')}
                     </button>
-                    <button type="button" class="world-btn" ${isJudging ? 'disabled' : ''} onclick="MongmongWorld.setMode('hub')">← 돌아가서 더 키우기</button>
-                  `}
-                </div>
+                    <button type="button" class="exh-ticket-btn" ${(isJudging || isAwarding) ? 'disabled' : ''} onclick="MongmongWorld.setMode('hub')">← 놀이터로</button>
+                  </div>
+                `}
               </div>
             </div>
           </div>
@@ -4699,12 +6280,13 @@
 
         const c = document.getElementById('exhibitionCharCanvas');
         if (c) {
+          const canvasMood = isPostAward ? res.mood : (isJudging ? 'happy' : 'happy');
           renderMongmongOnCanvas(c, art, {
-            zoom: 1.05,
+            zoom: 1.04,
             showGroundShadow: true,
-            growthAuraTier: isCeremony && res.rank === 'first' ? 3 : (isCeremony && res.rank === 'second' ? 2 : 0),
-            dateMood: isCeremony ? res.mood : 'happy',
-            isEyeSmile: isCeremony ? res.isEyeSmile : false
+            growthAuraTier: isPostAward && res.rank === 'first' ? 3 : (isPostAward && res.rank === 'second' ? 2 : 0),
+            dateMood: canvasMood,
+            isEyeSmile: isPostAward ? res.isEyeSmile : false
           });
         }
       }
@@ -4725,11 +6307,14 @@
       const url = c.toDataURL('image/png');
       const a = document.createElement('a');
       a.href = url;
-      a.download = `${(this.DressUp.outfitNameInput || 'mongmong_look').replace(/\s+/g, '_')}.png`;
+      const art = getSelectedArtwork();
+      const custom = art ? getCustomization(art.id) : null;
+      const look = custom ? getMagazineLook(custom.magazineLookId) : null;
+      a.download = `${(look ? look.title : 'mongmong_look').replace(/\s+/g, '_')}.png`;
       document.body.appendChild(a);
       a.click();
       a.remove();
-      showToast('📸 전신 포토존 이미지를 저장했습니다!');
+      showToast('📸 화보 스냅 이미지를 저장했습니다!');
     }
   };
 
