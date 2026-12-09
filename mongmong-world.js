@@ -4842,6 +4842,7 @@
                     <div class="photozone-ring-sweet"></div>
                     <div class="photozone-ring-moving" id="photoMovingRing"></div>
                   </div>
+                  <button type="button" class="photozone-pose-btn" id="btnStrikePose" onclick="MongmongWorld.Battle.strikePose()">STRIKE A POSE! [SPACE]</button>
                 </div>
 
                 <div class="photozone-contestant">
@@ -4886,7 +4887,7 @@
                 </div>
               </div>
 
-              <button type="button" class="photozone-pose-btn" id="btnStrikePose" style="width:100%;" onclick="MongmongWorld.Battle.strikePose()">STRIKE A POSE! [SPACE]</button>
+
 
               <div class="photozone-wing-block">
                 <span class="photozone-wing-label">AUDIENCE &amp; RIVAL</span>
