@@ -239,7 +239,7 @@
       issueNo: 'ISSUE 01',
       cents: '25¢',
       coverBg: '#E88AB0',
-      coverAccent: '#EFC438',
+      coverAccent: '#D6AC4E',
       shortTags: '#별선글라스 #메탈릭베스트',
       title: '70s 디스코 글램',
       brand: 'STUDIO 54 COUTURE',
@@ -247,14 +247,14 @@
       summary: '별 모양 오버사이즈 선글라스 · 메탈릭 베스트 & 나팔바지',
       poseId: 'disco_star',
       spotlightBonus: 1.24,
-      accent: '#C82838',
+      accent: '#A8382B',
       paperTint: '#FFF4C8',
       scrapSvg: `<svg viewBox="0 0 80 86" width="54" height="58" aria-hidden="true">
-        <polygon points="18,16 22,23 30,23 24,28 26,35 18,31 10,35 12,28 6,23 14,23" fill="#EFC438" stroke="#18141C" stroke-width="2.4"/>
-        <polygon points="62,16 66,23 74,23 68,28 70,35 62,31 54,35 56,28 50,23 58,23" fill="#EFC438" stroke="#18141C" stroke-width="2.4"/>
-        <line x1="28" y1="24" x2="52" y2="24" stroke="#18141C" stroke-width="2.6"/>
-        <polygon points="22,38 58,38 54,58 40,51 26,58" fill="#C4C9D4" stroke="#18141C" stroke-width="2.4"/>
-        <polygon points="25,58 55,58 68,82 44,82 40,68 36,82 12,82" fill="#1B5E9E" stroke="#18141C" stroke-width="2.4"/>
+        <polygon points="18,16 22,23 30,23 24,28 26,35 18,31 10,35 12,28 6,23 14,23" fill="#D6AC4E" stroke="#2E2924" stroke-width="2.4"/>
+        <polygon points="62,16 66,23 74,23 68,28 70,35 62,31 54,35 56,28 50,23 58,23" fill="#D6AC4E" stroke="#2E2924" stroke-width="2.4"/>
+        <line x1="28" y1="24" x2="52" y2="24" stroke="#2E2924" stroke-width="2.6"/>
+        <polygon points="22,38 58,38 54,58 40,51 26,58" fill="#C4C9D4" stroke="#2E2924" stroke-width="2.4"/>
+        <polygon points="25,58 55,58 68,82 44,82 40,68 36,82 12,82" fill="#2D4F73" stroke="#2E2924" stroke-width="2.4"/>
       </svg>`
     },
     {
@@ -264,7 +264,7 @@
       issueNo: 'ISSUE 02',
       cents: '25¢',
       coverBg: '#8CD1DF',
-      coverAccent: '#C82838',
+      coverAccent: '#A8382B',
       shortTags: '#컬러블록 #베레모',
       title: '아방가르드 팝아트',
       brand: 'MONDRIAN ATELIER',
@@ -272,15 +272,15 @@
       summary: '원색 컬러블록 박시 코트 · 기하학 베레모',
       poseId: 'avant_tilt',
       spotlightBonus: 1.26,
-      accent: '#1B5E9E',
+      accent: '#2D4F73',
       paperTint: '#E6F1FF',
       scrapSvg: `<svg viewBox="0 0 80 86" width="54" height="58" aria-hidden="true">
-        <ellipse cx="38" cy="18" rx="22" ry="10" transform="rotate(-10 38 18)" fill="#1B5E9E" stroke="#18141C" stroke-width="2.5"/>
-        <circle cx="34" cy="9" r="3" fill="#C82838" stroke="#18141C" stroke-width="2"/>
-        <rect x="16" y="34" width="48" height="44" fill="#FFFDF7" stroke="#18141C" stroke-width="2.8"/>
-        <rect x="16" y="34" width="22" height="24" fill="#C82838" stroke="#18141C" stroke-width="2.4"/>
-        <rect x="38" y="34" width="26" height="16" fill="#EFC438" stroke="#18141C" stroke-width="2.4"/>
-        <rect x="38" y="50" width="26" height="28" fill="#1B5E9E" stroke="#18141C" stroke-width="2.4"/>
+        <ellipse cx="38" cy="18" rx="22" ry="10" transform="rotate(-10 38 18)" fill="#2D4F73" stroke="#2E2924" stroke-width="2.5"/>
+        <circle cx="34" cy="9" r="3" fill="#A8382B" stroke="#2E2924" stroke-width="2"/>
+        <rect x="16" y="34" width="48" height="44" fill="#F6EFE0" stroke="#2E2924" stroke-width="2.8"/>
+        <rect x="16" y="34" width="22" height="24" fill="#A8382B" stroke="#2E2924" stroke-width="2.4"/>
+        <rect x="38" y="34" width="26" height="16" fill="#D6AC4E" stroke="#2E2924" stroke-width="2.4"/>
+        <rect x="38" y="50" width="26" height="28" fill="#2D4F73" stroke="#2E2924" stroke-width="2.4"/>
       </svg>`
     },
     {
@@ -289,8 +289,8 @@
       masthead: 'DISCO PULP',
       issueNo: 'ISSUE 03',
       cents: '30¢',
-      coverBg: '#EFC438',
-      coverAccent: '#18141C',
+      coverBg: '#D6AC4E',
+      coverAccent: '#2E2924',
       shortTags: '#라이더재킷 #체크머플러',
       title: '레트로 스트리트 펑크',
       brand: 'ANARCHY PRESS',
@@ -298,14 +298,14 @@
       summary: '가죽 라이더 재킷 · 옷핀 & 체크 머플러',
       poseId: 'punk_strut',
       spotlightBonus: 1.25,
-      accent: '#18141C',
+      accent: '#2E2924',
       paperTint: '#FFE7EC',
       scrapSvg: `<svg viewBox="0 0 80 86" width="54" height="58" aria-hidden="true">
-        <polygon points="18,22 28,6 38,18 48,4 58,18 66,10 60,26 22,26" fill="#C82838" stroke="#18141C" stroke-width="2.4"/>
-        <path d="M16,36 L64,36 L68,78 L12,78 Z" fill="#231D2B" stroke="#18141C" stroke-width="2.6"/>
-        <polygon points="28,36 40,56 52,36" fill="#FFFDF7" stroke="#18141C" stroke-width="2"/>
-        <rect x="20" y="32" width="40" height="11" fill="#C82838" stroke="#18141C" stroke-width="2.2"/>
-        <line x1="20" y1="37" x2="60" y2="37" stroke="#EFC438" stroke-width="2"/>
+        <polygon points="18,22 28,6 38,18 48,4 58,18 66,10 60,26 22,26" fill="#A8382B" stroke="#2E2924" stroke-width="2.4"/>
+        <path d="M16,36 L64,36 L68,78 L12,78 Z" fill="#3A332C" stroke="#2E2924" stroke-width="2.6"/>
+        <polygon points="28,36 40,56 52,36" fill="#F6EFE0" stroke="#2E2924" stroke-width="2"/>
+        <rect x="20" y="32" width="40" height="11" fill="#A8382B" stroke="#2E2924" stroke-width="2.2"/>
+        <line x1="20" y1="37" x2="60" y2="37" stroke="#D6AC4E" stroke-width="2"/>
         <ellipse cx="52" cy="54" rx="7" ry="3" transform="rotate(-28 52 54)" fill="none" stroke="#E5E9F0" stroke-width="2.2"/>
       </svg>`
     },
@@ -316,7 +316,7 @@
       issueNo: 'ISSUE 04',
       cents: '25¢',
       coverBg: '#F6E8BD',
-      coverAccent: '#1A789E',
+      coverAccent: '#2D4F73',
       shortTags: '#아가일조끼 #뿔테안경',
       title: '빈티지 프레피 스쿨',
       brand: 'IVY ARCHIVE',
@@ -324,16 +324,16 @@
       summary: '아가일 니트 조끼 · 왕리본 · 뿔테안경',
       poseId: 'preppy_cross',
       spotlightBonus: 1.22,
-      accent: '#1A789E',
+      accent: '#2D4F73',
       paperTint: '#E6F9F3',
       scrapSvg: `<svg viewBox="0 0 80 86" width="54" height="58" aria-hidden="true">
-        <rect x="14" y="14" width="21" height="14" rx="3" fill="rgba(255,255,255,0.4)" stroke="#18141C" stroke-width="3.2"/>
-        <rect x="45" y="14" width="21" height="14" rx="3" fill="rgba(255,255,255,0.4)" stroke="#18141C" stroke-width="3.2"/>
-        <line x1="35" y1="20" x2="45" y2="20" stroke="#18141C" stroke-width="3.2"/>
-        <polygon points="20,38 60,38 56,78 24,78" fill="#1A789E" stroke="#18141C" stroke-width="2.6"/>
-        <polygon points="40,46 50,58 40,70 30,58" fill="#E7BEAC" stroke="#18141C" stroke-width="2"/>
-        <polygon points="25,38 40,44 25,50" fill="#C82838" stroke="#18141C" stroke-width="2"/>
-        <polygon points="55,38 40,44 55,50" fill="#C82838" stroke="#18141C" stroke-width="2"/>
+        <rect x="14" y="14" width="21" height="14" rx="3" fill="rgba(255,255,255,0.4)" stroke="#2E2924" stroke-width="3.2"/>
+        <rect x="45" y="14" width="21" height="14" rx="3" fill="rgba(255,255,255,0.4)" stroke="#2E2924" stroke-width="3.2"/>
+        <line x1="35" y1="20" x2="45" y2="20" stroke="#2E2924" stroke-width="3.2"/>
+        <polygon points="20,38 60,38 56,78 24,78" fill="#2D4F73" stroke="#2E2924" stroke-width="2.6"/>
+        <polygon points="40,46 50,58 40,70 30,58" fill="#E7BEAC" stroke="#2E2924" stroke-width="2"/>
+        <polygon points="25,38 40,44 25,50" fill="#A8382B" stroke="#2E2924" stroke-width="2"/>
+        <polygon points="55,38 40,44 55,50" fill="#A8382B" stroke="#2E2924" stroke-width="2"/>
       </svg>`
     },
     {
@@ -343,7 +343,7 @@
       issueNo: 'ISSUE 05',
       cents: '35¢',
       coverBg: '#F4A982',
-      coverAccent: '#C82838',
+      coverAccent: '#A8382B',
       shortTags: '#프린지판초 #플로피햇',
       title: '사이키델릭 보헤미안',
       brand: 'SUNSET GROOVE',
@@ -351,30 +351,30 @@
       summary: '플라워 프린지 판초 · 챙 넓은 플로피 햇',
       poseId: 'boho_sway',
       spotlightBonus: 1.25,
-      accent: '#C82838',
+      accent: '#A8382B',
       paperTint: '#FFF0DC',
       scrapSvg: `<svg viewBox="0 0 80 86" width="54" height="58" aria-hidden="true">
-        <ellipse cx="40" cy="20" rx="32" ry="9" fill="#E7BEAC" stroke="#18141C" stroke-width="2.4"/>
-        <path d="M24,18 Q40,2 56,18 Z" fill="#C82838" stroke="#18141C" stroke-width="2.4"/>
-        <polygon points="18,36 62,36 72,68 40,78 8,68" fill="#EFC438" stroke="#18141C" stroke-width="2.6"/>
-        <circle cx="40" cy="54" r="7" fill="#FFFDF7" stroke="#18141C" stroke-width="2"/>
-        <circle cx="40" cy="54" r="3" fill="#C82838"/>
-        <line x1="16" y1="68" x2="14" y2="79" stroke="#18141C" stroke-width="2.2"/>
-        <line x1="28" y1="72" x2="27" y2="83" stroke="#18141C" stroke-width="2.2"/>
-        <line x1="52" y1="72" x2="53" y2="83" stroke="#18141C" stroke-width="2.2"/>
-        <line x1="64" y1="68" x2="66" y2="79" stroke="#18141C" stroke-width="2.2"/>
+        <ellipse cx="40" cy="20" rx="32" ry="9" fill="#E7BEAC" stroke="#2E2924" stroke-width="2.4"/>
+        <path d="M24,18 Q40,2 56,18 Z" fill="#A8382B" stroke="#2E2924" stroke-width="2.4"/>
+        <polygon points="18,36 62,36 72,68 40,78 8,68" fill="#D6AC4E" stroke="#2E2924" stroke-width="2.6"/>
+        <circle cx="40" cy="54" r="7" fill="#F6EFE0" stroke="#2E2924" stroke-width="2"/>
+        <circle cx="40" cy="54" r="3" fill="#A8382B"/>
+        <line x1="16" y1="68" x2="14" y2="79" stroke="#2E2924" stroke-width="2.2"/>
+        <line x1="28" y1="72" x2="27" y2="83" stroke="#2E2924" stroke-width="2.2"/>
+        <line x1="52" y1="72" x2="53" y2="83" stroke="#2E2924" stroke-width="2.2"/>
+        <line x1="64" y1="68" x2="66" y2="79" stroke="#2E2924" stroke-width="2.2"/>
       </svg>`
     }
   ];
 
-  // 하이패션 런웨이/화보 에디토리얼 포즈 (관절 트위스트 + 허리 손 + 교차 포즈)
+  // 하이패션 런웨이/화보 에디토리얼 포즈 (팔·꼬리 회전각을 얼굴 반경 침범 방지 범위 내로 제한)
   const FASHION_POSES = {
-    runway_hip:   { id: 'runway_hip',   label: 'POSE 01 · HAND ON HIP',    rootY: 0.30,  rootZ: -0.06, torsoZ: -0.07, headZ: 0.11,  armL1Z: 0.68,  armL2Z: -0.78, armR1Z: -0.44, armR2Z: 0.36,  tailZ: -0.22 },
-    disco_star:   { id: 'disco_star',   label: 'POSE 02 · DISCO FEVER',    rootY: -0.25, rootZ: 0.08,  torsoZ: 0.07,  headZ: -0.10, armL1Z: -0.82, armL2Z: 0.45,  armR1Z: 0.62,  armR2Z: -0.32, tailZ: 0.28 },
-    avant_tilt:   { id: 'avant_tilt',   label: 'POSE 03 · AVANT DIAGONAL', rootY: 0.36,  rootZ: -0.12, torsoZ: 0.11,  headZ: 0.15,  armL1Z: 0.88,  armL2Z: -0.26, armR1Z: -0.88, armR2Z: 0.46,  tailZ: -0.20 },
-    punk_strut:   { id: 'punk_strut',   label: 'POSE 04 · PUNK STRUT',     rootY: -0.34, rootZ: 0.06,  torsoZ: -0.09, headZ: 0.13,  armL1Z: 0.52,  armL2Z: 0.64,  armR1Z: -0.66, armR2Z: -0.50, tailZ: 0.24 },
-    preppy_cross: { id: 'preppy_cross', label: 'POSE 05 · CROSSED IVY',    rootY: 0.22,  rootZ: -0.04, torsoZ: -0.05, headZ: -0.09, armL1Z: -0.42, armL2Z: 0.58,  armR1Z: 0.46,  armR2Z: -0.56, tailZ: 0.15 },
-    boho_sway:    { id: 'boho_sway',    label: 'POSE 06 · BOHO SWAY',      rootY: -0.20, rootZ: 0.09,  torsoZ: 0.08,  headZ: -0.12, armL1Z: 0.74,  armL2Z: 0.34,  armR1Z: -0.74, armR2Z: -0.34, tailZ: 0.30 }
+    runway_hip:   { id: 'runway_hip',   label: 'POSE 01 · HAND ON HIP',    rootY: 0.28,  rootZ: -0.05, torsoZ: -0.06, headZ: 0.09,  armL1Z: 0.44,  armL2Z: 0.24,  armR1Z: -0.40, armR2Z: -0.22, tailZ: -0.18 },
+    disco_star:   { id: 'disco_star',   label: 'POSE 02 · DISCO FEVER',    rootY: -0.24, rootZ: 0.06,  torsoZ: 0.06,  headZ: -0.08, armL1Z: -0.20, armL2Z: 0.34,  armR1Z: 0.20,  armR2Z: -0.30, tailZ: 0.20 },
+    avant_tilt:   { id: 'avant_tilt',   label: 'POSE 03 · AVANT DIAGONAL', rootY: 0.32,  rootZ: -0.09, torsoZ: 0.08,  headZ: 0.12,  armL1Z: 0.48,  armL2Z: -0.16, armR1Z: -0.48, armR2Z: 0.16,  tailZ: -0.18 },
+    punk_strut:   { id: 'punk_strut',   label: 'POSE 04 · PUNK STRUT',     rootY: -0.30, rootZ: 0.05,  torsoZ: -0.07, headZ: 0.10,  armL1Z: 0.38,  armL2Z: 0.42,  armR1Z: -0.44, armR2Z: -0.38, tailZ: 0.18 },
+    preppy_cross: { id: 'preppy_cross', label: 'POSE 05 · CROSSED IVY',    rootY: 0.20,  rootZ: -0.04, torsoZ: -0.05, headZ: -0.08, armL1Z: -0.18, armL2Z: 0.38,  armR1Z: 0.18,  armR2Z: -0.38, tailZ: 0.14 },
+    boho_sway:    { id: 'boho_sway',    label: 'POSE 06 · BOHO SWAY',      rootY: -0.18, rootZ: 0.07,  torsoZ: 0.07,  headZ: -0.10, armL1Z: 0.46,  armL2Z: 0.26,  armR1Z: -0.46, armR2Z: -0.26, tailZ: 0.20 }
   };
 
   function getMagazineLook(lookId) {
@@ -389,9 +389,9 @@
   ];
 
   const PHOTOZONE_RIVAL_LINES = [
-    '플래시는 내 쪽을 비출 거야!',
-    '찰칵! 완벽한 각도 승부다!',
-    '스포트라이트를 뺏기지 않겠어!'
+    '조명은 죄다 내 차지여유!',
+    '잘 보슈! 각도가 딱 떨어졌구먼유!',
+    '스포트라이트는 못 내주지유!'
   ];
 
   // ── 소개팅 질문 & 성격/취향 ──
@@ -588,9 +588,9 @@
   // HIDDEN GROWTH ENGINE & EXHIBITION AWARD JUDGMENT (비공개 육성 · 균형 심사)
   // ═══════════════════════════════════════════════════════════════════════════
   const PROFESSORS_PANEL = [
-    { id: 'prof_kim', sheetNo: '01', axisKey: 'combat', name: '김조형 교수', role: '입체 조형 · 실전 퍼포먼스 심사', icon: '🏛️', badgeBg: '#8F1346' },
-    { id: 'prof_park', sheetNo: '02', axisKey: 'fashion', name: '박스타일 교수', role: '뷰티 · 룩 조합 & 미학 심사', icon: '🎨', badgeBg: '#147B8C' },
-    { id: 'prof_lee', sheetNo: '03', axisKey: 'bond', name: '이교감 교수', role: '캐릭터 서사 · 교감 깊이 심사', icon: '💫', badgeBg: '#2C2339' }
+    { id: 'prof_kim', sheetNo: '01', axisKey: 'combat', name: '김조형 교수', role: '입체 조형 · 실전 퍼포먼스 심사', icon: '[01]', badgeBg: '#8F1346' },
+    { id: 'prof_park', sheetNo: '02', axisKey: 'fashion', name: '박스타일 교수', role: '뷰티 · 룩 조합 & 미학 심사', icon: '[02]', badgeBg: '#147B8C' },
+    { id: 'prof_lee', sheetNo: '03', axisKey: 'bond', name: '이교감 교수', role: '캐릭터 서사 · 교감 깊이 심사', icon: '[03]', badgeBg: '#2C2339' }
   ];
 
   const GrowthEngine = {
@@ -726,7 +726,7 @@
         const look = getMagazineLook(lookId || custom.magazineLookId);
         if (!look) {
           this.refreshDebugPanel();
-          return { balanced: false, novel: false, hint: '잡지 화보에서 코디 조각을 찢어 입혀보세요!' };
+          return { balanced: false, novel: false, hint: '오른쪽 잡지 표지 하나 뜯어서 입혀 보슈!' };
         }
         const isSameAsLast = g.lastFashionLookId === look.id;
         const isNovel = !g.seenMagazineLooks.includes(look.id);
@@ -749,8 +749,8 @@
           balanced: true,
           novel: isNovel,
           hint: isNovel
-            ? `'${look.title}' 매거진 풀 코디 착용! 패션 아우라가 폭발적으로 올라갔어요!`
-            : `'${look.title}' 포즈와 룩이 화보처럼 완벽하게 어우러졌어요!`
+            ? `'${look.title}' 옷을 걸치니 때깔이 아주 곱구먼유!`
+            : `'${look.title}' 맵시가 몸에 딱 들어맞는구먼유!`
         };
       }
 
@@ -759,7 +759,7 @@
 
       if (q.coverage === 0) {
         this.refreshDebugPanel();
-        return { balanced: false, novel: false, hint: '아이템을 조합해 스타일을 꾸며보세요!' };
+        return { balanced: false, novel: false, hint: '이것저것 걸쳐서 맵시를 내 보슈!' };
       }
 
       const lastKey = isMakeup ? 'lastFashionMakeupSig' : 'lastFashionDressSig';
@@ -824,10 +824,10 @@
       persistState();
       this.refreshDebugPanel();
 
-      if (delta >= 11) return '진심 어린 한마디에 마음의 거리가 활짝 가까워졌어요!';
-      if (delta >= 6) return '따뜻한 대화 덕분에 서로를 더 잘 이해하게 되었어요!';
-      if (delta <= 0) return '조금 어색한 대답이었지만 서로의 속마음을 조심스레 확인했어요.';
-      return '차분히 마음을 나누며 유대감이 이어졌어요.';
+      if (delta >= 11) return '진심 어린 한마디에 1970년 구들장처럼 마음이 뜨끈해졌구먼유!';
+      if (delta >= 6) return '정겨운 얘기 덕분에 주인님이랑 한결 가까워졌구먼유!';
+      if (delta <= 0) return '조금 쑥스럽지만 주인님 속마음은 잘 알겠구먼유.';
+      return '오손도손 말벗이 되어 주시니 참 좋구먼유.';
     },
 
     getEvaluationNumbers: function (artId) {
@@ -887,81 +887,81 @@
       const critiques = {
         prof_kim: (cLv === 'high' && !collapsedTo2D)
           ? (highIllusion || hasPhotoWin
-            ? `플래시 세례 속에서도 ${sculptProf.overlapPct}% 겹침 비율과 135° 그림자 착시가 흐트러지지 않고 완벽한 3D 입체감을 유지했다! ${hasPhotoWin ? '라이벌을 평면 종이로 압도한 무대 장악력이 실로 탁월하군요.' : ''}`
-            : `${sculptProf.shapeLabel} 반복과 ${sculptProf.overlapPct}% 모듈 겹침의 조형 밀도가 탄탄합니다! 135° 조명 아래서도 흔들림 없는 입체 비례를 보여주었어요.`)
+            ? `플래시 세례가 쏟아지는 가운데서도 ${sculptProf.overlapPct}% 겹침 비율과 135° 그림자 착시가 흐트러짐 없이 완벽한 3D 입체감을 유지했습니다. 단위 도형들의 깊이 위계가 살아 있어 평면에서 공간으로 튀어나오는 조형 설득력이 대단하군요. ${hasPhotoWin ? '시선강탈 무대에서 라이벌을 평면 종이로 압도한 무대 장악력 또한 단연 돋보였습니다.' : '반복 크기 편차와 모서리 음영 처리까지 전시작으로 손색없는 완성도입니다.'}`
+            : `${sculptProf.shapeLabel}의 모듈 반복과 ${sculptProf.overlapPct}% 겹침 구조가 빚어낸 조형 밀도가 매우 탄탄합니다. 135° 기준 조명 아래에서도 각 파츠의 앞뒤 거리감이 또렷하게 분리되어 흔들림 없는 입체 비례를 보여주었습니다. 기본 도형만으로 이만큼 구조적인 공간감을 끌어낸 점이 인상적입니다.`)
           : (collapsedTo2D
-            ? `시선강탈 무대에서 조명 각도가 바뀌자 겹침 레이어가 평면 도형으로 납작하게 무너져 조형적 밀도가 아쉬웠다. ${sculptProf.overlapPct}% 겹침 구조와 135° 황금 조명 타이밍을 더 방어해 보세요.`
+            ? `시선강탈 무대에서 조명 각도가 흔들리자 겹침 레이어가 평면 도형으로 납작하게 눌러앉아 조형 밀도가 크게 떨어졌습니다. ${sculptProf.overlapPct}% 겹침 구조 자체의 잠재력은 나쁘지 않으니 기본 비례를 한 번 더 다듬어 보세요. 다음에는 135° 황금 조명 타이밍을 지켜 그림자 깊이를 끝까지 방어해 보길 바랍니다.`
             : (cLv === 'mid'
-              ? `기본적인 ${sculptProf.overlapPct}% 겹침 골격은 살아 있으나, 시선강탈 무대에서 135° 황금 조명 각도를 맞춰 3D 그림자 깊이를 끝까지 지켜내는 지구력을 보완하면 좋겠습니다.`
-              : '시선강탈(Scene Stealer) 무대 경험이 적어 조명 변화에 대응하는 3D 깊이감이 아쉽습니다. 135° 셔터 타이밍으로 입체 착시를 단련해보세요.')),
+              ? `기본적인 ${sculptProf.shapeLabel} 반복과 ${sculptProf.overlapPct}% 겹침 골격은 안정적으로 잡혀 있습니다. 다만 시선강탈 무대에서 135° 황금 조명 각도를 맞춰 3D 그림자 깊이를 끝까지 유지하는 조형 지구력이 조금 아쉽네요. 레이어 편차와 포토존 실전 감각을 보완하면 훨씬 입체적인 작품으로 도약할 것입니다.`
+              : `모듈 골격의 출발은 좋지만, 시선강탈 무대 경험이 적어 조명 변화에 대응하는 3D 깊이감이 아직 충분히 드러나지 않았습니다. 평면 도형들이 서로 기대어 입체로 솟아오르려면 135° 셔터 타이밍 훈련이 더 필요합니다. 놀이터에서 입체 착시 감각을 단련한 뒤 다시 무대에 세워 보세요.`)),
         prof_park: fLv === 'high'
           ? (highSpot
-            ? `135° 스포트라이트 점유율과 ${lookTag}의 시너지가 폭발했어요! 종이 콜라주 의상과 기하 모듈의 레이어드 균형이 미술관 걸작처럼 시선을 사로잡았습니다.`
-            : `${lookTag}의 에디토리얼 레이어드 균형이 미술관 작품처럼 정교합니다! 색감 조합과 종이 콜라주 디테일이 심사위원단의 시선을 사로잡았어요.`)
+            ? `135° 스포트라이트 점유율과 ${lookTag}의 조화가 시너지를 내며 런웨이 화보 한 장면을 그대로 옮겨놓은 듯 빛났습니다. 종이 콜라주 의상의 실루엣과 기하 모듈의 색감 대비가 정교하게 맞물려 미술관 걸작 같은 균형감을 보여주었군요. 레트로 펄프 감성을 가장 세련되게 소화한 스타일링입니다.`
+            : `${lookTag}의 에디토리얼 레이어드 균형이 전시 화보처럼 매우 정교하게 떨어졌습니다. 종이 질감의 액세서리와 기하 조형 컬러가 서로 부딪치지 않고 세련된 레트로 룩을 완성했네요. 조형에 패션 서사를 입히는 감각이 심사위원단의 시선을 단번에 사로잡았습니다.`)
           : (fLv === 'mid'
-            ? `개성 있는 ${lookTag} 연출은 좋았으나 다양한 화보 스크랩 코디를 착용하고 포토존 스포트라이트 시너지를 더 끌어올리면 완성도가 배가될 겁니다.`
-            : '스타일링 흔적이 거의 보이지 않아 조금 허전한 인상이에요. 매거진 스타일링에서 잡지 코디 조각을 찢어 입히고 포토존 스포트라이트도 받아보세요!'),
+            ? `개성 있는 ${lookTag} 포인트 연출로 전체 분위기는 제법 살려냈습니다. 하지만 매거진 스타일링의 다양한 코디 조각을 조금 더 과감하게 겹쳐 입고 스포트라이트까지 끌어오면 화보 완성도가 훨씬 높아질 겁니다. 의상과 소품의 색 대비를 조금 더 선명하게 정리해 보세요.`
+            : `아직 스타일링의 흔적이 거의 보이지 않아 무대 조명 아래서 실루엣이 다소 단조롭고 허전하게 느껴집니다. 매거진 스타일링에서 1970년대 화보 스크랩 코디를 직접 찢어 입혀 주면 캐릭터의 개성이 즉시 살아날 거예요. 의상과 스포트라이트 연출을 함께 챙겨 다시 도전해 보길 바랍니다.`),
         prof_lee: bLv === 'high'
           ? (highFlash
-            ? `파파라치 플래시 세례와 관중들의 뜨거운 환호 속에서도 주인님과 교감하며 뿜어낸 압도적 카리스마가 인상적이었어요!`
-            : `눈빛과 표정에 주인님과의 깊은 신뢰가 고스란히 배어 있네요. '${name}'이(가) 무대 위에서도 생생하게 호흡하는 느낌이 감동적입니다!`)
+            ? `파파라치의 잦은 플래시 세례와 관중들의 뜨거운 환호 속에서도 주인장과의 깊은 신뢰를 바탕으로 당당한 카리스마를 뿜어냈습니다. 1970년의 아날로그 종이 감성과 3026년의 생동감이 표정 하나하나에 고스란히 살아 숨 쉬고 있네요. 관객과 감정을 주고받는 무대 매너가 정말 감동적이었습니다.`
+            : `눈빛과 미소에 주인장과 함께 쌓아 온 다정한 교감의 시간이 그대로 배어 있습니다. '${name}'이(가) 단순한 조형물을 넘어 무대 위에서 살아 호흡하는 존재처럼 느껴졌어요. 천 년의 시간을 건너온 따뜻한 서사가 심사위원의 마음까지 깊이 울렸습니다.`)
           : (bLv === 'mid'
-            ? '따뜻한 온기는 전해지지만, 대화하기 공간과 파파라치 플래시 무대에서 조금 더 당당히 관중과 호응하면 풍부한 표정이 살아날 거예요.'
-            : '표정에서 주인님과의 교감이 아직 낯설어 보입니다. 대화하기로 먼저 친해지면 파파라치 플래시 앞에서도 스타성이 살아날 거예요!')
+            ? `작품이 품은 따뜻한 온기는 어느 정도 전해지지만, 무대 위에서 감정을 더 크게 표현하는 여유는 아직 조금 부족해 보입니다. 대화하기 살롱에서 더 진솔한 이야기를 나누고 시선강탈 무대에서도 관중과 당당히 호응해 보세요. 그러면 표정과 동작에 훨씬 생생한 매력이 깃들 것입니다.`
+            : `표정과 몸짓에서 주인장과의 교감이 아직 어색하고 긴장한 기색이 남아 있습니다. 무대 점수 이전에 대화하기 공간에서 먼저 차분히 마음을 열어 주는 시간이 꼭 필요해 보여요. 서로 충분히 친해진 뒤 다시 무대에 오르면 관중을 끌어당기는 스타성이 자연스럽게 살아날 것입니다.`)
       };
 
       const rankConfig = {
         first: {
           rank: 'first',
           rankLabel: '1등 · 대상 (우승)',
-          awardTitle: '🏆 MONGMONG-ISM 그랑프리 대상',
-          badgeBg: '#FFCA3A',
-          badgeColor: '#322942',
+          awardTitle: '[대상] MONGMONG-ISM 그랑프리 대상',
+          badgeBg: '#D6AC4E',
+          badgeColor: '#3A332C',
           accentHex: '#8F1346',
           sfx: 'ceremonyWin',
           mood: 'maxjoy',
           isEyeSmile: true,
           summary: `세 교수님 만장일치! 포토존 무대 장악력·패션 스타일·깊은 유대감이 완벽한 삼위일체를 이룬 최고 완성작입니다.`,
-          charQuote: `주인님!! 우리 둘이 힘을 모아서 드디어 1등 대상을 받았어요!! 세상에서 제일 멋진 주인님 최고!! 🏆💖`
+          charQuote: `아이고메 주인님!! 1970년 종이 쪼가리가 3026년에서 1등 대상을 다 타 먹었구먼유! 세상에서 제일 고마운 우리 주인님 덕분이지유!`
         },
         second: {
           rank: 'second',
           rankLabel: '2등 · 최우수상',
-          awardTitle: '🥈 MONGMONG-ISM 최우수 예술상',
-          badgeBg: '#117EAD',
+          awardTitle: '[최우수] MONGMONG-ISM 최우수 예술상',
+          badgeBg: '#2D4F73',
           badgeColor: '#FFFFFF',
-          accentHex: '#117EAD',
+          accentHex: '#2D4F73',
           sfx: 'ceremonyMid',
           mood: 'excited',
           isEyeSmile: true,
           summary: `전반적인 역량과 존재감이 아주 뛰어나지만, '${strongest.label}'에 비해 '${weakest.label}' 분야를 조금만 더 보완하면 대상이 눈앞입니다!`,
-          charQuote: `우와 2등 최우수상이에요 주인님! 칭찬 많이 받았어요~ 부족했던 '${weakest.label}'도 더 채워서 다음엔 꼭 1등 해요!! ✨`
+          charQuote: `어이구, 2등 최우수상이라니 경사로구먼유! 부족하다는 '${weakest.label}' 몫까지 더 닦아 놓으면 다음엔 기어이 대상도 타겠지유!`
         },
         third: {
           rank: 'third',
           rankLabel: '3등 · 장려상',
-          awardTitle: '🥉 MONGMONG-ISM 기대주 장려상',
-          badgeBg: '#1FAB95',
+          awardTitle: '[장려] MONGMONG-ISM 기대주 장려상',
+          badgeBg: '#356B5F',
           badgeColor: '#FFFFFF',
-          accentHex: '#1FAB95',
+          accentHex: '#356B5F',
           sfx: 'ceremonyMid',
           mood: 'happy',
           isEyeSmile: false,
           summary: `기본적인 성장의 싹이 예쁘게 자리 잡았어요. 세 영역 중 아직 빈틈이 있는 '${weakest.label}'을(를) 고르게 채워보면 훨씬 눈부신 도약이 가능합니다!`,
-          charQuote: `3등 장려상 받았어요! 놀이터에서 주인님이랑 조금만 더 같이 놀면서 성장하면 더 큰 상도 탈 수 있을 거예요! 🌸`
+          charQuote: `3등 장려상도 감지덕지여유! 주인님이랑 놀이터에서 좀 더 노닥거리며 '${weakest.label}' 채우면 다음번엔 때깔이 더 고와질 거구먼유.`
         },
         last: {
           rank: 'last',
           rankLabel: '꼴찌 · 분발 특별상',
-          awardTitle: '🌱 MONGMONG-ISM 내일의 새싹상 (꼴찌)',
-          badgeBg: '#322942',
-          badgeColor: '#FFFDF9',
-          accentHex: '#322942',
+          awardTitle: '[새싹] MONGMONG-ISM 내일의 새싹상',
+          badgeBg: '#3A332C',
+          badgeColor: '#F6EFE0',
+          accentHex: '#3A332C',
           sfx: 'ceremonyLow',
           mood: 'gloomy',
           isEyeSmile: false,
           summary: `아직 본격적인 육성 없이 무대에 올라와 잠재력이 잠들어 있어요! 놀이터의 시선강탈·스타일링·대화하기를 두루 경험하고 다시 도전해 주세요.`,
-          charQuote: `으앙… 주인님, 아직 준비 운동도 못 하고 시상식에 서서 꼴찌를 해버렸어요 ㅠㅠ 광장에서 저 좀 더 쑥쑥 키워주세요…!`
+          charQuote: `아이고메, 주인님... 아직 몸도 덜 풀고 무대에 섰더니 꼴찌를 해버렸구먼유. 광장에 나가서 나 좀 더 근사하게 키워 주슈!`
         }
       };
 
@@ -982,31 +982,27 @@
       const s = this.getEvaluationNumbers(artId);
       let badgeLabel = 'MY MONGMONG · 새싹 조형';
       let auraTier = 0;
-      let hubGreet = '안녕! 난 아직 낯선 게 많아서 포토존도 꾸미기도 대화도 다 해보고 싶어!';
+      let hubGreet = '어이구, 우리 주인님 솜씨가 갈수록 물이 오르구먼유! 화보도 찍고 노닥거리면서 나 좀 더 근사하게 키워 주슈.';
       let exhibitionSub = '놀이터의 시선강탈·스타일링·대화로 성장한 몽몽이를 교수님들께 선보이세요!';
       let isReady = false;
 
       if ((s.combat >= 52 && s.fashion >= 52 && s.bond >= 52 && s.avg >= 60 && s.spread <= 36) || s.min >= 66) {
-        badgeLabel = 'MY MONGMONG · 🏆 전시회 대상 유망주 ✨';
+        badgeLabel = 'MY MONGMONG · 전시회 대상 유망주';
         auraTier = 3;
         isReady = true;
-        hubGreet = '주인님!! 몸도 스타일도 마음도 반짝반짝 차올랐어요! 이제 전시회에서 교수님들께 상 받으러 가요!! 🏆✨';
+        hubGreet = '아이고 주인님! 덩치도 멋도 마음씨도 아주 꽉꽉 채웠구먼유! 이제 교수님들 앞에 서서 상장 한 번 타 봅시다유!';
         exhibitionSub = '모든 준비가 무르익었어요! 지금 바로 전시회에서 대상에 도전해 보세요!';
       } else if (s.total >= 115) {
-        badgeLabel = 'MY MONGMONG · 눈부신 상승세 🌟';
+        badgeLabel = 'MY MONGMONG · 눈부신 상승세';
         auraTier = 2;
         hubGreet = s.min < 35
-          ? `많이 자랐지만 왠지 ${s.combat === s.min ? '포토존 스포트라이트 감각' : (s.fashion === s.min ? '거울 앞 스타일 변신' : '마주 앉은 깊은 수다')}이(가) 조금 더 그리워요!`
-          : '전반적으로 근사하게 성장 중이에요! 세 가지를 고루 조금씩 더 다듬으면 완벽해질 거예요!';
+          ? `어이구 많이 자랐구먼유! 허나 ${s.combat === s.min ? '포토존 시선강탈' : (s.fashion === s.min ? '거울 앞 멋 부리기' : '마주 앉은 두런두런 수다')}이(가) 쪼금 더 아쉽잖유.`
+          : '어이구, 우리 주인님 솜씨가 갈수록 물이 오르구먼유! 화보도 찍고 노닥거리면서 나 좀 더 근사하게 키워 주슈.';
         exhibitionSub = '꽤 멋지게 자랐어요! 부족한 부분을 더 채우거나 전시회 심사를 받아볼까요?';
       } else if (s.total >= 42) {
-        badgeLabel = 'MY MONGMONG · 성장의 싹 🌱';
+        badgeLabel = 'MY MONGMONG · 성장의 싹';
         auraTier = 1;
-        hubGreet = s.combat === s.max
-          ? '포토존 무대 열기가 오르고 있어요! 예쁘게 옷 입히고 화장하거나 대화도 나눠볼까요?'
-          : (s.fashion === s.max
-            ? '스타일 감각이 살아나고 있어요! 포토존 대결이나 대화로도 더 폭넓게 키워주세요!'
-            : '주인님이랑 대화해서 마음이 따뜻해요! 포토존 대결과 코디도 함께 도전해 봐요!');
+        hubGreet = '어이구, 우리 주인님 솜씨가 갈수록 물이 오르구먼유! 화보도 찍고 노닥거리면서 나 좀 더 근사하게 키워 주슈.';
       }
 
       return { badgeLabel, auraTier, isReady, hubGreet, exhibitionSub };
@@ -1050,7 +1046,7 @@
       const r = this.debugInspect(STATE_STORE.selectedArtId);
       el.innerHTML = `
         <div style="display:flex;justify-content:space-between;align-items:center;margin-bottom:6px;">
-          <strong style="color:#FFCA3A;">🧪 HIDDEN GROWTH (DEV ONLY)</strong>
+          <strong style="color: #D8B052;">🧪 HIDDEN GROWTH (DEV ONLY)</strong>
           <button type="button" onclick="MongmongWorld.Growth.toggleDebugPanel(false)" style="background:none;border:none;color:#FFF;cursor:pointer;font-weight:900;">✕</button>
         </div>
         <div>대상: <b>${r.title}</b></div>
@@ -1058,7 +1054,7 @@
         <div>👗 패션(fashion): <b>${r.fashion}</b> / 100</div>
         <div>💬 유대감(bond): <b>${r.bond}</b> / 100</div>
         <div style="margin-top:4px;border-top:1px solid rgba(255,255,255,0.2);padding-top:4px;">
-          합계 ${r.total} · 편차 ${r.spread} → <b style="color:#1FAB95;">${r.predictedRank}</b>
+          합계 ${r.total} · 편차 ${r.spread} → <b style="color:#356B5F;">${r.predictedRank}</b>
         </div>
       `;
     }
@@ -1240,8 +1236,14 @@
       segments.forEach((seg, sIdx) => {
         const x3d = (seg.x - layout.boxMidX) * layout.worldScale;
         const y3d = -(seg.y - layout.boxMidY) * layout.worldScale;
-        const z3d = ((seg.depth || 1.0) - 0.7) * 0.42 + 0.08;
-        const zPop = z3d * 2.45;
+        const partName = seg.part || 'torso';
+        const depthNorm = THREE.MathUtils.clamp(((seg.depth || 1.0) - 0.6) / 0.85, 0, 1);
+        // 머리 그룹이 몸통·팔·꼬리 최대 Z보다 항상 앞쪽에 위치하도록 계층별 Z 분리
+        let zPop = 0.06 + depthNorm * 0.14;
+        if (partName === 'tail') zPop = -0.04 + depthNorm * 0.11;
+        else if (partName.startsWith('arm_')) zPop = 0.10 + depthNorm * 0.13;
+        else if (partName === 'head') zPop = 0.36 + depthNorm * 0.20;
+
         const s3d = Math.max(0.08, (seg.size || 40) * layout.worldScale);
         const hlRatio = 0.03 + ((sIdx * 7) % 13) * 0.01;
         const thickness = 0.052 + (sIdx % 4) * 0.011;
@@ -1272,9 +1274,12 @@
             hlMesh = ch;
           }
         });
-        illusionUnits.push({ unit, shMesh, bodyMesh, hlMesh, baseThickness, unitSize: s3d, baseX: 0, baseY: 0, baseZ: zPop });
+        illusionUnits.push({
+          unit, shMesh, bodyMesh, hlMesh, baseThickness,
+          unitSize: s3d, baseX: 0, baseY: 0, baseZ: zPop,
+          partName, isHead: partName === 'head'
+        });
 
-        const partName = seg.part || 'torso';
         if (partName.startsWith('arm_l1')) partsMap.arm_l1.add(unit);
         else if (partName.startsWith('arm_r1')) partsMap.arm_r1.add(unit);
         else if (partName.startsWith('arm_l2')) partsMap.arm_l2.add(unit);
@@ -1331,17 +1336,17 @@
         u.baseZ = u.unit.position.z;
       });
 
-      // 규칙 7: 12% 어두운 명암 강조 도형 10개
+      // 규칙 7: 12% 어두운 명암 강조 도형 10개 (머리보다 앞쪽을 침범하지 않도록 Z 제한)
       threeEngine.appendDarkShadingUnits(segments, layout, lightDir, shadowDir, partsMap.torso, [], false);
       partsMap.torso.children.forEach(ch => {
         if (ch.userData && ch.userData.originalZ !== undefined && ch.position.z === ch.userData.originalZ) {
-          ch.position.z = ch.userData.originalZ * 2.45;
+          ch.position.z = Math.min(0.26, Math.max(0.04, ch.userData.originalZ * 1.4));
           ch.position.x -= partPivots.torso.x;
           ch.position.y -= partPivots.torso.y;
         }
       });
 
-      // 얼굴 + 메이크업 통합 512x512 3D 텍스처 플레인 (넓은 영역 1.38x 커버로 크기 1.8x 확대 시에도 잘림 없음)
+      // 얼굴 + 메이크업 통합 512x512 3D 텍스처 플레인 (몸통·팔·머리 최대 Z보다 항상 앞쪽 배치)
       const faceCanvas = document.createElement('canvas');
       faceCanvas.width = 512;
       faceCanvas.height = 512;
@@ -1352,7 +1357,7 @@
 
       const fx3d = ((layout.headCenterPos.x + (layout.ft ? layout.ft.offsetX : 0)) - layout.boxMidX) * layout.worldScale - partPivots.head.x;
       const fy3d = -((layout.headCenterPos.y + (layout.ft ? layout.ft.offsetY : 0)) - layout.boxMidY) * layout.worldScale - partPivots.head.y;
-      let maxHeadZPop = 0.35;
+      let maxHeadZPop = 0.52;
       partsMap.head.children.forEach(ch => {
         if (ch.position.z > maxHeadZPop) maxHeadZPop = ch.position.z;
       });
@@ -1364,11 +1369,13 @@
         opacity: 0.99,
         depthWrite: false,
         polygonOffset: true,
-        polygonOffsetFactor: -1
+        polygonOffsetFactor: -2,
+        polygonOffsetUnits: -2
       });
+      const faceZ = maxHeadZPop + 0.095;
       const faceMesh = new THREE.Mesh(new THREE.PlaneGeometry(basePlane * texExpand, basePlane * texExpand), faceMat);
-      faceMesh.position.set(fx3d, fy3d, maxHeadZPop + 0.085);
-      faceMesh.renderOrder = 20;
+      faceMesh.position.set(fx3d, fy3d, faceZ);
+      faceMesh.renderOrder = 60;
       partsMap.head.add(faceMesh);
 
       return {
@@ -1384,7 +1391,8 @@
         partBoxes3D,
         fx3d,
         fy3d,
-        faceZ: maxHeadZPop + 0.085,
+        faceZ,
+        currentFaceZ: faceZ,
         faceCanvas,
         faceCtx,
         faceTex,
@@ -1535,38 +1543,39 @@
       } else if (opts.disableMotion) {
         rig.root.rotation.set(isBackView ? 0.08 : 0.04, isBackView ? Math.PI - 0.36 : 0.22, 0);
       } else {
-        const amp = 0.95;
+        const amp = 0.85;
         if (act === 'flying') {
-          const flap = Math.sin(t * 3.2) * 0.16 * amp;
-          rig.partsMap.arm_l1.rotation.z = flap;
-          rig.partsMap.arm_r1.rotation.z = -flap;
-          rig.partsMap.arm_l2.rotation.z = flap * 0.65;
-          rig.partsMap.arm_r2.rotation.z = -flap * 0.65;
+          const flap = Math.sin(t * 3.2) * 0.14 * amp;
+          rig.partsMap.arm_l1.rotation.z = THREE.MathUtils.clamp(0.06 + flap, -0.10, 0.22);
+          rig.partsMap.arm_r1.rotation.z = THREE.MathUtils.clamp(-0.06 - flap, -0.22, 0.10);
+          rig.partsMap.arm_l2.rotation.z = THREE.MathUtils.clamp(flap * 0.65, -0.14, 0.18);
+          rig.partsMap.arm_r2.rotation.z = THREE.MathUtils.clamp(-flap * 0.65, -0.18, 0.14);
           rig.partsMap.tail.rotation.z = Math.cos(t * 2.3) * 0.08 * amp;
         } else if (act === 'eating') {
           const headBase = pv.head ? pv.head.y : 0;
-          rig.partsMap.head.position.y = headBase + Math.sin(t * 5.0) * 0.024 * amp;
-          const bArm = Math.sin(t * 4.2) * 0.12 * amp;
-          rig.partsMap.arm_l1.rotation.z = bArm;
-          rig.partsMap.arm_r1.rotation.z = -bArm;
+          rig.partsMap.head.position.y = headBase + Math.sin(t * 5.0) * 0.022 * amp;
+          const bArm = Math.sin(t * 4.2) * 0.11 * amp;
+          rig.partsMap.arm_l1.rotation.z = THREE.MathUtils.clamp(0.06 + bArm, -0.08, 0.20);
+          rig.partsMap.arm_r1.rotation.z = THREE.MathUtils.clamp(-0.06 - bArm, -0.20, 0.08);
         } else {
-          rig.partsMap.arm_l1.rotation.z = Math.cos(t * 2.2) * 0.20 * amp;
-          rig.partsMap.arm_r1.rotation.z = Math.sin(t * 2.2) * 0.20 * amp;
-          rig.partsMap.tail.rotation.z = Math.sin(t * 1.8) * 0.14 * amp;
+          rig.partsMap.arm_l1.rotation.z = THREE.MathUtils.clamp(0.08 + Math.cos(t * 2.2) * 0.14 * amp, -0.08, 0.24);
+          rig.partsMap.arm_r1.rotation.z = THREE.MathUtils.clamp(-0.08 - Math.sin(t * 2.2) * 0.14 * amp, -0.24, 0.08);
+          rig.partsMap.tail.rotation.z = Math.sin(t * 1.8) * 0.12 * amp;
         }
         if (isBackView) {
           rig.root.rotation.y = Math.PI - 0.36 + Math.sin(t * 1.25) * 0.14;
           rig.root.rotation.x = 0.08 + Math.cos(t * 0.95) * 0.04;
         } else {
-          const rotAmp = opts.rotAmp !== undefined ? opts.rotAmp : 0.28;
+          const rotAmp = opts.rotAmp !== undefined ? opts.rotAmp : 0.26;
           rig.root.rotation.y = Math.sin(t * 0.92) * rotAmp;
-          rig.root.rotation.x = Math.cos(t * 0.70) * (rotAmp * 0.25);
+          rig.root.rotation.x = Math.cos(t * 0.70) * (rotAmp * 0.24);
         }
       }
       rig.root.position.set(shiftX, bobY, 0);
 
-      // 2D-to-3D 입체 착시 물리 연출 (조명 각도, 그림자 불투명도 80~95% <-> <10%, 레이어 Z 팽창 <-> 평면 2D 납작 위축)
+      // 2D-to-3D 입체 착시 물리 연출 + 머리·얼굴 그룹이 항상 몸통·팔보다 앞쪽 Z 유지
       const ill = opts.illusionState || null;
+      let activeFaceZ = rig.faceZ;
       if (rig.illusionUnits && rig.illusionUnits.length > 0) {
         if (ill) {
           const depthPop = Math.max(0.04, Math.min(2.2, ill.depthPopScale !== undefined ? ill.depthPopScale : 1.0));
@@ -1577,8 +1586,12 @@
           const lRad = (lDeg * Math.PI) / 180;
           const dlx = Math.cos(lRad), dly = Math.sin(lRad);
           const dsx = -dlx, dsy = -dly;
-          rig.illusionUnits.forEach(u => {
-            u.unit.position.set(u.baseX * spread, u.baseY * spread, u.baseZ * depthPop);
+          let maxBodyFrontZ = -Infinity;
+          let maxHeadFrontZ = -Infinity;
+          const updateUnitIllusion = (u, minZFloor) => {
+            let zVal = u.baseZ * depthPop;
+            if (minZFloor !== undefined && zVal < minZFloor) zVal = minZFloor;
+            u.unit.position.set(u.baseX * spread, u.baseY * spread, zVal);
             const curThick = Math.max(0.002, u.baseThickness * depthPop);
             if (u.bodyMesh) u.bodyMesh.scale.z = curThick;
             if (u.shMesh) {
@@ -1588,7 +1601,24 @@
             if (u.hlMesh) {
               u.hlMesh.position.set(dlx * u.unitSize * 0.30, dly * u.unitSize * 0.30, curThick * 0.5 + 0.004);
             }
+            return zVal + curThick * 0.5;
+          };
+          rig.illusionUnits.forEach(u => {
+            if (!u.isHead) {
+              const fz = updateUnitIllusion(u);
+              if (fz > maxBodyFrontZ) maxBodyFrontZ = fz;
+            }
           });
+          if (!isFinite(maxBodyFrontZ)) maxBodyFrontZ = 0.06;
+          const headFloorZ = maxBodyFrontZ + 0.045 * Math.max(0.35, depthPop);
+          rig.illusionUnits.forEach(u => {
+            if (u.isHead) {
+              const fz = updateUnitIllusion(u, headFloorZ);
+              if (fz > maxHeadFrontZ) maxHeadFrontZ = fz;
+            }
+          });
+          if (!isFinite(maxHeadFrontZ)) maxHeadFrontZ = headFloorZ + 0.06;
+          activeFaceZ = maxHeadFrontZ + 0.065 * Math.max(0.45, Math.min(1.5, depthPop));
           if (depthPop < 0.28) {
             rig.root.rotation.y *= 0.14;
             rig.root.scale.set(0.96, 0.90, 0.16);
@@ -1611,6 +1641,10 @@
           });
           rig.root.scale.set(1, 1, 1);
         }
+      }
+      rig.currentFaceZ = activeFaceZ;
+      if (rig.faceMesh) {
+        rig.faceMesh.position.z = activeFaceZ;
       }
       rig.root.updateMatrixWorld(true);
 
@@ -1641,7 +1675,7 @@
       const hpv = pv.head || { x: 0, y: 0, z: 0 };
       const tpv = pv.torso || { x: 0, y: 0, z: 0 };
       const apv2 = pv.arm_r2 || { x: 0, y: 0, z: 0 };
-      const headCenterPt = proj(rig.fx3d, rig.fy3d, rig.faceZ, rig.partsMap.head);
+      const headCenterPt = proj(rig.fx3d, rig.fy3d, rig.currentFaceZ || rig.faceZ, rig.partsMap.head);
       const headTopPt = proj((hb.minX + hb.maxX) * 0.5 - hpv.x, hb.maxY - hpv.y, 0.2, rig.partsMap.head);
       const torsoLPt = proj(tb.minX - tpv.x, (tb.minY + tb.maxY) * 0.5 - tpv.y, 0.2, rig.partsMap.torso);
       const torsoRPt = proj(tb.maxX - tpv.x, (tb.minY + tb.maxY) * 0.5 - tpv.y, 0.2, rig.partsMap.torso);
@@ -1848,10 +1882,21 @@
     const spreadX = (x) => cx + (x - cx) * illSpread;
     const spreadY = (y) => cy + (y - cy) * illSpread * (illDepthPop < 0.25 ? 0.92 : 1.0);
 
-    // 백뷰(뒷모습)에서는 깊이 순서를 반전하여 등·뒤통수 조형 레이어가 앞쪽으로 오도록 구성
-    const sortedSegs = [...segments].sort((a, b) =>
-      isBackView ? ((b.depth || 1) - (a.depth || 1)) : ((a.depth || 1) - (b.depth || 1))
-    );
+    // 백뷰(뒷모습)에서는 깊이 순서를 반전하고, 정면에서는 머리 파츠가 항상 몸통·팔보다 마지막(최상위)에 그려지도록 보장
+    const partDrawOrder = (part) => {
+      if (!part || part === 'torso') return 1;
+      if (part === 'tail') return 0;
+      if (part.startsWith('arm_')) return 2;
+      if (part === 'head') return 3;
+      return 1;
+    };
+    const sortedSegs = [...segments].sort((a, b) => {
+      if (isBackView) return (b.depth || 1) - (a.depth || 1);
+      const pa = partDrawOrder(a.part);
+      const pb = partDrawOrder(b.part);
+      if (pa !== pb) return pa - pb;
+      return (a.depth || 1) - (b.depth || 1);
+    });
     sortedSegs.forEach(seg => {
       const px = spreadX(toPxX(seg.x));
       const py = spreadY(toPxY(seg.y));
@@ -2703,7 +2748,7 @@
     ctx.clip();
     paintInnerFn();
     ctx.restore();
-    ctx.strokeStyle = '#16121A';
+    ctx.strokeStyle = '#2E2924';
     ctx.lineWidth = 2.6;
     ctx.lineJoin = 'miter';
     drawPathFn();
@@ -2785,7 +2830,7 @@
     if (lookId === 'disco_glam') {
       ctx.save();
       ctx.fillStyle = '#E11D48';
-      ctx.strokeStyle = '#16121A';
+      ctx.strokeStyle = '#2E2924';
       ctx.lineWidth = 2.2 * fScale;
       ctx.beginPath();
       ctx.ellipse(fx, mouthY + 6 * fScale, 20 * fScale, 10 * fScale, 0, 0, Math.PI * 2);
@@ -2800,7 +2845,7 @@
       [-1, 1].forEach(side => {
         const ex = fx + side * eyeSpacing;
         ctx.save();
-        ctx.strokeStyle = '#16121A';
+        ctx.strokeStyle = '#2E2924';
         ctx.lineWidth = 4.6 * fScale;
         ctx.lineCap = 'square';
         ctx.beginPath();
@@ -2813,7 +2858,7 @@
     } else if (lookId === 'retro_punk') {
       ctx.save();
       ctx.fillStyle = '#8F1346';
-      ctx.strokeStyle = '#16121A';
+      ctx.strokeStyle = '#2E2924';
       ctx.lineWidth = 2.4 * fScale;
       ctx.beginPath();
       ctx.ellipse(fx, mouthY + 6 * fScale, 19 * fScale, 9 * fScale, 0, 0, Math.PI * 2);
@@ -2829,7 +2874,7 @@
         for (let k = 0; k < 6; k++) {
           const ang = (k * Math.PI) / 3;
           ctx.fillStyle = '#FFFDF8';
-          ctx.strokeStyle = '#16121A';
+          ctx.strokeStyle = '#2E2924';
           ctx.lineWidth = 1.5 * fScale;
           ctx.beginPath();
           ctx.arc(Math.cos(ang) * 7.5 * fScale, Math.sin(ang) * 7.5 * fScale, 4.4 * fScale, 0, Math.PI * 2);
@@ -2921,7 +2966,7 @@
           ctx.fillRect(fx - 120 * fScale, eyeY - 44 * fScale, 240 * fScale, 88 * fScale);
           ctx.fillStyle = 'rgba(225, 37, 27, 0.32)';
           ctx.fillRect(fx - 120 * fScale, eyeY - 44 * fScale, 240 * fScale, 44 * fScale);
-          ctx.strokeStyle = '#16121A';
+          ctx.strokeStyle = '#2E2924';
           ctx.lineWidth = 3.2 * fScale;
           ctx.beginPath();
           ctx.moveTo(fx - eyeSpacing * 0.45, eyeY);
@@ -2949,7 +2994,7 @@
         ctx.fillRect(cx - w * 0.04, bodyTop + coatH * 0.34, w * 0.52, coatH * 0.66);
         ctx.fillStyle = '#FFD100';
         ctx.fillRect(cx - w * 0.48, bodyTop + coatH * 0.48, w * 0.22, coatH * 0.52);
-        ctx.strokeStyle = '#16121A';
+        ctx.strokeStyle = '#2E2924';
         ctx.lineWidth = 3.6;
         ctx.beginPath();
         ctx.moveTo(cx - w * 0.04, bodyTop); ctx.lineTo(cx - w * 0.04, bodyTop + coatH);
@@ -3013,7 +3058,7 @@
       }, () => {
         ctx.fillStyle = '#E1251B';
         ctx.fillRect(cx - w * 0.4, neckY - 10, w * 0.8, 60);
-        ctx.strokeStyle = '#16121A';
+        ctx.strokeStyle = '#2E2924';
         ctx.lineWidth = 3;
         for (let k = -3; k <= 3; k++) {
           ctx.beginPath();
@@ -3067,7 +3112,7 @@
           }
         }
         ctx.fillStyle = '#FFFDF8';
-        ctx.strokeStyle = '#16121A';
+        ctx.strokeStyle = '#2E2924';
         ctx.lineWidth = 2;
         ctx.beginPath();
         ctx.moveTo(cx - 18, bodyTop); ctx.lineTo(cx, bodyTop + 14); ctx.lineTo(cx + 18, bodyTop);
@@ -3103,7 +3148,7 @@
         }, () => {
           ctx.fillStyle = 'rgba(255, 253, 248, 0.35)';
           ctx.fillRect(fx - 95 * fScale, eyeY - 26 * fScale, 190 * fScale, 52 * fScale);
-          ctx.strokeStyle = '#16121A';
+          ctx.strokeStyle = '#2E2924';
           ctx.lineWidth = 6 * fScale;
           [-1, 1].forEach(side => {
             const gx = fx + side * eyeSpacing;
@@ -3443,9 +3488,9 @@
   // MONGMONG WORLD CONTROLLER
   // ═══════════════════════════════════════════════════════════════════════════
   const HUB_GREETINGS = [
-    '안녕! 내 3D 조형 모습을 그대로 데려왔어!',
-    '포토존 대결에서 스포트라이트를 독점해 볼까?',
-    '잡지에서 코디 스크랩을 찢어 나에게 입혀줘! ✂️✨'
+    '어이구, 우리 주인님 솜씨가 갈수록 물이 오르구먼유! 화보도 찍고 노닥거리면서 나 좀 더 근사하게 키워 주슈.',
+    '1970년 종이 뭉치 속에서 천 년을 기다렸잖유! 어서 화보도 찍고 시선강탈 한 판 혀 봅시다유.',
+    '세상에나 마상에나, 3026년 광장은 별천지구먼유! 주인님이 때깔 곱게 꾸며 주실 거쥬?'
   ];
 
   const MongmongWorld = {
@@ -3542,7 +3587,7 @@
 
       const fxLayer = document.getElementById('worldCheerFxLayer');
       if (!fxLayer) return;
-      const icons = ['👏', '🎉', '와아!', '✨', '💖', '찰칵!', '📸'];
+      const icons = ['어이구!', '찰칵!', '때깔 곱다!', '좋구나!', '얼씨구!', '최고여!'];
       const w = worldEl.clientWidth || window.innerWidth;
       const h = worldEl.clientHeight || window.innerHeight;
 
@@ -3761,6 +3806,9 @@
       if (this.Battle && typeof this.Battle.cleanup === 'function') {
         this.Battle.cleanup();
       }
+      if (this.MagazineStyling && typeof this.MagazineStyling.stopGhostTutorial === 'function') {
+        this.MagazineStyling.stopGhostTutorial();
+      }
       if (STATE_STORE.mode === 'styling' && typeof this.resetStylingPose === 'function') {
         this.resetStylingPose(false);
       }
@@ -3835,6 +3883,9 @@
       if (prevMode === 'styling' && modeName !== 'styling') {
         this.resetStylingPose(false);
       }
+      if (this.MagazineStyling && typeof this.MagazineStyling.stopGhostTutorial === 'function' && modeName !== 'styling') {
+        this.MagazineStyling.stopGhostTutorial();
+      }
       if (this.Battle && typeof this.Battle.cleanup === 'function' && modeName !== 'battle') {
         this.Battle.cleanup();
       }
@@ -3862,10 +3913,10 @@
       if (titleEl) {
         const modeMap = {
           hub: '나만의 몽몽이 놀이터',
-          styling: '✂️ POP FASHION · 매거진 스타일링',
-          battle: '⚡ NO. 03 · SCENE STEALER (시선강탈)',
-          date: '💬 MONGMONG TALK · 대화하기',
-          exhibition: '🏆 MONGMONG EXHIBITION · 교수님 시상식'
+          styling: 'POP FASHION · 매거진 스타일링',
+          battle: 'NO. 03 · SCENE STEALER (시선강탈)',
+          date: 'MONGMONG TALK · 대화하기',
+          exhibition: 'MONGMONG EXHIBITION'
         };
         titleEl.textContent = `${art.title || '몽몽이'} · ${modeMap[modeName] || ''}`;
       }
@@ -3896,18 +3947,17 @@
         .replace(/>/g, '&gt;')
         .replace(/"/g, '&quot;');
       const highlights = [
-        { term: '포토존 스포트라이트 감각', cls: 'mag-bubble-hl-r' },
-        { term: '거울 앞 스타일 변신', cls: 'mag-bubble-hl-y' },
-        { term: '마주 앉은 깊은 수다', cls: 'mag-bubble-hl-y' },
-        { term: '스포트라이트', cls: 'mag-bubble-hl-r' },
-        { term: '전시회', cls: 'mag-bubble-hl-r' },
-        { term: '3D 조형', cls: 'mag-bubble-hl-y' },
-        { term: '반짝반짝', cls: 'mag-bubble-hl-y' },
-        { term: '포토존 대결', cls: 'mag-bubble-hl-r' },
-        { term: '코디 스크랩', cls: 'mag-bubble-hl-y' },
-        { term: '대상', cls: 'mag-bubble-hl-y' },
-        { term: '포토존', cls: 'mag-bubble-hl-r' },
-        { term: '스타일', cls: 'mag-bubble-hl-y' }
+        { term: '우리 주인님 솜씨', cls: 'mag-bubble-hl-r' },
+        { term: '포토존 시선강탈', cls: 'mag-bubble-hl-r' },
+        { term: '거울 앞 멋 부리기', cls: 'mag-bubble-hl-y' },
+        { term: '두런두런 수다', cls: 'mag-bubble-hl-y' },
+        { term: '시선강탈', cls: 'mag-bubble-hl-r' },
+        { term: '때깔 곱게', cls: 'mag-bubble-hl-y' },
+        { term: '근사하게', cls: 'mag-bubble-hl-y' },
+        { term: '노닥거리면서', cls: 'mag-bubble-hl-y' },
+        { term: '화보', cls: 'mag-bubble-hl-r' },
+        { term: '상장', cls: 'mag-bubble-hl-y' },
+        { term: '대상', cls: 'mag-bubble-hl-y' }
       ];
       let out = esc;
       for (let i = 0; i < highlights.length; i++) {
@@ -3951,13 +4001,13 @@
 
       const equippedLook = getMagazineLook(custom.magazineLookId);
       const metaStr = equippedLook
-        ? `${art.title || '몽몽이'} · ✂️ ${equippedLook.index} (${equippedLook.title})`
+        ? `${art.title || '몽몽이'} · ${equippedLook.index} (${equippedLook.title})`
         : `${art.title || '몽몽이'} · 매거진 스타일링 미착용`;
       if (arcText) arcText.textContent = metaStr;
 
       const pill = document.getElementById('worldHubStagePill');
       if (pill) {
-        pill.innerHTML = `<span class="tag-dot" style="background:${gp.isReady ? '#D91E2A' : '#141414'};"></span>${gp.badgeLabel}`;
+        pill.innerHTML = `<span class="tag-dot" style="background:${gp.isReady ? '#A8382B' : '#2E2924'};"></span>${gp.badgeLabel}`;
       }
       const b = document.getElementById('worldHubBubble');
       if (b) b.innerHTML = this.formatMagazineBubbleHTML(gp.hubGreet);
@@ -3965,7 +4015,7 @@
       this.renderHubBook(gp);
 
       const c = document.getElementById('worldHubCanvas');
-      if (c) renderMongmongOnCanvas(c, art, { zoom: 1.18, growthAuraTier: gp.auraTier, isEyeSmile: gp.isReady, fashionPose: null });
+      if (c) renderMongmongOnCanvas(c, art, { zoom: 1.04, growthAuraTier: gp.auraTier, isEyeSmile: gp.isReady, fashionPose: null });
       this.syncGrowthAtmosphere(art.id);
     },
 
@@ -3980,7 +4030,7 @@
         ktitle: '01 · 매거진 스타일링',
         catchphrase: '세로 매거진 표지를 찢어 모델 몽몽이에게 직접 붙여 입혀라!',
         issueTag: 'VOL. 78 · 25¢',
-        accent: '#C82838'
+        accent: '#A8382B'
       },
       {
         idx: 1,
@@ -3992,7 +4042,7 @@
         ktitle: '02 · 대화하기',
         catchphrase: '내 몽몽이와 마주 앉아 5단계 밀착 토크로 교감을 쌓는 시간!',
         issueTag: 'VOL. 79 · 25¢',
-        accent: '#1B5E9E'
+        accent: '#2D4F73'
       },
       {
         idx: 2,
@@ -4004,7 +4054,7 @@
         ktitle: '03 · 시선강탈',
         catchphrase: '135° 황금 조명 각도로 파파라치 스포트라이트를 독점하라!',
         issueTag: 'VOL. 80 · 30¢',
-        accent: '#C82838'
+        accent: '#A8382B'
       },
       {
         idx: 3,
@@ -4016,7 +4066,7 @@
         ktitle: '04 · 전시회 심사',
         catchphrase: '교수진 3인의 스톱모션 크리틱 & 전시회 대상 시상식!',
         issueTag: 'FINAL · PASS',
-        accent: '#1A789E'
+        accent: '#2D4F73'
       }
     ],
     activeHubPageIdx: 0,
@@ -4111,7 +4161,7 @@
           const gp = GrowthEngine.getGrowthProfile(art.id);
           const isTalking = now < this.hubTalkUntil;
           const mouthOpen = isTalking ? ((Math.sin(t * 18) + 1) * 0.48) : 0;
-          if (c) renderMongmongOnCanvas(c, art, { zoom: 1.18, animTime: t, growthAuraTier: gp.auraTier, isEyeSmile: isTalking || gp.isReady, mouthOpenRatio: mouthOpen });
+          if (c) renderMongmongOnCanvas(c, art, { zoom: 1.04, animTime: t, growthAuraTier: gp.auraTier, isEyeSmile: isTalking || gp.isReady, mouthOpenRatio: mouthOpen });
         } else if (STATE_STORE.mode === 'battle') {
           this.Battle.tickLoop(now);
           const st = this.Battle.state;
@@ -4163,10 +4213,10 @@
             const isTyping = st.typedCount < (st.fullLine ? st.fullLine.length : 0);
             const mouthOpen = isTyping ? ((Math.sin(t * 20) + 1) * 0.44) : 0;
             renderMongmongOnCanvas(c, targetArt, {
-              zoom: 1.02,
+              zoom: 0.92,
               focusFace: true,
-              faceTargetYFrac: 0.42,
-              rotAmp: st.mood === 'maxjoy' ? 0.28 : 0.20,
+              faceTargetYFrac: 0.45,
+              rotAmp: st.mood === 'maxjoy' ? 0.24 : 0.18,
               animTime: t,
               dateMood: st.mood || 'happy',
               mouthOpenRatio: mouthOpen
@@ -4198,6 +4248,9 @@
       if (this.rafId) {
         cancelAnimationFrame(this.rafId);
         this.rafId = null;
+      }
+      if (this.MagazineStyling && typeof this.MagazineStyling.stopGhostTutorial === 'function') {
+        this.MagazineStyling.stopGhostTutorial();
       }
     },
 
@@ -4402,7 +4455,7 @@
           st.playerSmileUntil = now + 960;
           this.triggerCameraFlash('both', true);
           const ovTag = `OVERLAP ${(st.sculptProfile && st.sculptProfile.overlapPct) || 85}%!`;
-          const sticker = ['LIGHT 135°!', '3D ILLUSION!', ovTag, 'DEPTH!', '찰칵! ✨'][Math.floor(Math.random() * 5)];
+          const sticker = ['LIGHT 135°!', '3D ILLUSION!', ovTag, 'DEPTH!', '찰칵!'][Math.floor(Math.random() * 5)];
           this.spawnComicPop(sticker, 'left', 'is-iconic');
           if (global.MongmongAudio) {
             global.MongmongAudio.playSfx('photo');
@@ -4570,11 +4623,19 @@
             : (rFlat ? 'FLAT 2D · LIGHT LOST' : '3D BALANCED');
         }
 
-        // 하단 두 색의 대비 우세 바 (점수 숫자 미표기)
+        // 하단 두 색의 대비 우세 바 & 좌측 플래시 미터 동기화 (점수 숫자 미표기)
         const fillEl = document.getElementById('photoDomPlayerFill');
         if (fillEl) {
           fillEl.style.width = st.dominance.toFixed(1) + '%';
         }
+        const meterEl = document.getElementById('photoFlashMeterFill');
+        if (meterEl) {
+          meterEl.style.width = st.dominance.toFixed(1) + '%';
+        }
+        const shotEl = document.getElementById('photoShotCount');
+        if (shotEl) shotEl.textContent = String(st.flashesCount || 0);
+        const cheerEl = document.getElementById('photoCheerCount');
+        if (cheerEl) cheerEl.textContent = String(st.crowdCheerPulses || 0);
       },
 
       finishMatch: function () {
@@ -4643,10 +4704,10 @@
               <canvas id="photoNewsSnapCanvas" width="220" height="220" style="width:100%;height:100%;"></canvas>
             </div>
             <div style="display:flex;flex-direction:column;gap:8px;">
-              <div style="font-family:'Space Mono', monospace;font-size:11px;font-weight:700;color:${won ? '#8F1346' : '#0047BB'};">
+              <div style="font-family:'Space Mono', monospace;font-size:11px;font-weight:700;color:${won ? '#A8382B' : '#2D4F73'};">
                 ${won ? '★ 135° ILLUSION WINNER' : '◆ CLOSE DEPTH DUEL'} · ${pName} VS ${rName}
               </div>
-              <p style="font-size:13.5px;font-weight:700;line-height:1.5;color:#2C2339;">${leadText}</p>
+              <p style="font-size:13.5px;font-weight:700;line-height:1.5;color:#3A332C;">${leadText}</p>
             </div>
           </div>
           <div style="display:flex;gap:10px;flex-wrap:wrap;justify-content:center;padding-top:4px;">
@@ -4685,7 +4746,7 @@
         root.innerHTML = `
           <div class="photozone-top-bar">
             <div class="photozone-opponent-scroll">
-              <span class="sculpt-tag-pill" style="flex-shrink:0;"><span class="tag-dot" style="background:#C82838;"></span>⚡ NO. 03 · SCENE STEALER · 시선강탈 라이벌</span>
+              <span class="sculpt-tag-pill" style="flex-shrink:0;"><span class="tag-dot" style="background:#A8382B;"></span>NO. 03 · SCENE STEALER · 시선강탈 라이벌</span>
               ${rivals.map(r => `
                 <button type="button" class="world-char-chip ${r.id === st.rivalArt.id ? 'active' : ''}" onclick="MongmongWorld.Battle.pickOpponent('${r.id}')">${r.title || '몽몽'}</button>
               `).join('')}
@@ -4693,98 +4754,154 @@
             <button type="button" class="world-btn" style="flex-shrink:0;" onclick="MongmongWorld.setMode('hub')">← 광장</button>
           </div>
 
-          <div class="photozone-stage-shell">
-            <div class="photozone-ceiling-lamp" aria-hidden="true"></div>
-            <div class="photozone-spotlight-cone" id="photoSpotlightCone" aria-hidden="true"></div>
-            <div class="photozone-press-wall" aria-hidden="true">MONGMONG-ISM // 2D-TO-3D MODULAR ILLUSION SPOTLIGHT STAGE</div>
+          <div class="photozone-arena-3col">
+            <!-- 좌측 Wing: 심사 · 카메라 플래시 미터기 & 조형 안정도 -->
+            <aside class="photozone-side-wing left" aria-label="플래시 미터기 및 조형 스펙">
+              <div class="photozone-wing-header">FLASH &amp; JURY METER</div>
 
-            <div class="photozone-rig-bar">
-              <div class="photozone-sculpt-specs">
-                <span class="photozone-spec-chip">${sp.shapeLabel}</span>
-                <span class="photozone-spec-chip is-gold">${sp.stabilityTierLabel}</span>
-                ${st.activeLook ? `<span class="photozone-spec-chip is-gold">✂️ ${st.activeLook.index} 시너지</span>` : ''}
-              </div>
-              <div class="photozone-timer-pill" id="photoTimerPill">⏱️ <span id="photoTimerVal">${st.remainingSec}s</span></div>
-            </div>
-
-            <div class="photozone-comic-layer" id="photoComicLayer" aria-hidden="true"></div>
-            <div class="photozone-flash-overlay" id="photoFlashOverlay" aria-hidden="true"></div>
-
-            <!-- 좌·우 하단 파파라치 실루엣 (실사 종이 콜라주 취재진) -->
-            <div class="photozone-paparazzi left crowd-poly-2" id="photoPaparazziLeft" style="display:none;" aria-hidden="true">
-              <div class="world-crowd-cutout-paper" style="width:100%;height:100%;">
-                <div class="world-crowd-cutout-clip">
-                  <img class="world-crowd-cutout-img" src="${paparazziSrc}" alt="좌측 파파라치 취재진" draggable="false" onload="var p=this.closest('.photozone-paparazzi');if(p)p.style.display='';" onerror="var p=this.closest('.photozone-paparazzi');if(p)p.style.display='none';" />
-                  <div class="world-crowd-cutout-halftone"></div>
+              <div class="photozone-wing-block">
+                <span class="photozone-wing-label">GOLDEN SHUTTER ZONE</span>
+                <div class="photozone-stat-row" style="border-top:none;padding-top:0;">
+                  <span>TARGET ANGLE</span>
+                  <span style="color:#A8382B;">135° CENTER</span>
+                </div>
+                <div class="photozone-stat-row">
+                  <span>SAFE WINDOW</span>
+                  <span>${sweetWidthPct}% WIDTH</span>
                 </div>
               </div>
-              <div class="photozone-paparazzi-flash"></div>
-            </div>
-            <div class="photozone-paparazzi right crowd-poly-2" id="photoPaparazziRight" style="display:none;" aria-hidden="true">
-              <div class="world-crowd-cutout-paper" style="width:100%;height:100%;">
-                <div class="world-crowd-cutout-clip">
-                  <img class="world-crowd-cutout-img" src="${paparazziSrc}" alt="우측 파파라치 취재진" draggable="false" onload="var p=this.closest('.photozone-paparazzi');if(p)p.style.display='';" onerror="var p=this.closest('.photozone-paparazzi');if(p)p.style.display='none';" />
-                  <div class="world-crowd-cutout-halftone"></div>
+
+              <div class="photozone-wing-block">
+                <span class="photozone-wing-label">FLASH EXPOSURE BALANCE</span>
+                <div class="photozone-flash-meter-track">
+                  <div class="photozone-flash-meter-fill" id="photoFlashMeterFill" style="width:${st.dominance}%;"></div>
+                </div>
+                <div class="photozone-stat-row">
+                  <span>SHUTTER SHOTS</span>
+                  <span id="photoShotCount">${st.flashesCount || 0}</span>
                 </div>
               </div>
-              <div class="photozone-paparazzi-flash"></div>
-            </div>
 
-            <div class="photozone-stage-grid">
-              <div class="photozone-contestant">
-                <span class="photozone-name-tag player">★ ${st.playerArt.title || '내 몽몽이'}</span>
-                <canvas id="photoPlayerCanvas" class="photozone-char-canvas" width="460" height="460"></canvas>
+              <div class="photozone-wing-block">
+                <span class="photozone-wing-label">SCULPT STABILITY</span>
+                <div class="photozone-sculpt-specs">
+                  <span class="photozone-spec-chip">${sp.shapeLabel}</span>
+                  <span class="photozone-spec-chip is-gold">${sp.stabilityTierLabel}</span>
+                  ${st.activeLook ? `<span class="photozone-spec-chip is-gold">${st.activeLook.index} 시너지</span>` : ''}
+                </div>
+              </div>
+
+              <div class="photozone-wing-block">
+                <span class="photozone-wing-label">PLAYER 3D FORM</span>
                 <span class="photozone-state-tag" id="photoPlayerStateTag">3D BALANCED</span>
-                <div class="photozone-podium player"></div>
+              </div>
+            </aside>
+
+            <!-- 중앙 Wide Stage: 전시장 스포트라이트 대결 무대 -->
+            <div class="photozone-stage-shell">
+              <div class="photozone-ceiling-lamp" aria-hidden="true"></div>
+              <div class="photozone-timer-pill ${st.remainingSec <= 4 && st.remainingSec > 0 ? 'is-urgent' : ''}" id="photoTimerPill" aria-live="polite">
+                <span class="photozone-timer-kicker">REMAINING</span>
+                <span id="photoTimerVal">${st.remainingSec}s</span>
+              </div>
+              <div class="photozone-spotlight-cone" id="photoSpotlightCone" aria-hidden="true"></div>
+              <div class="photozone-press-wall" aria-hidden="true">MONGMONG-ISM // 2D-TO-3D MODULAR ILLUSION SPOTLIGHT STAGE</div>
+
+              <div class="photozone-comic-layer" id="photoComicLayer" aria-hidden="true"></div>
+              <div class="photozone-flash-overlay" id="photoFlashOverlay" aria-hidden="true"></div>
+
+              <!-- 좌·우 하단 파파라치 실루엣 (실사 종이 콜라주 취재진) -->
+              <div class="photozone-paparazzi left crowd-poly-2" id="photoPaparazziLeft" style="display:none;" aria-hidden="true">
+                <div class="world-crowd-cutout-paper" style="width:100%;height:100%;">
+                  <div class="world-crowd-cutout-clip">
+                    <img class="world-crowd-cutout-img" src="${paparazziSrc}" alt="좌측 파파라치 취재진" draggable="false" onload="var p=this.closest('.photozone-paparazzi');if(p)p.style.display='';" onerror="var p=this.closest('.photozone-paparazzi');if(p)p.style.display='none';" />
+                    <div class="world-crowd-cutout-halftone"></div>
+                  </div>
+                </div>
+                <div class="photozone-paparazzi-flash"></div>
+              </div>
+              <div class="photozone-paparazzi right crowd-poly-2" id="photoPaparazziRight" style="display:none;" aria-hidden="true">
+                <div class="world-crowd-cutout-paper" style="width:100%;height:100%;">
+                  <div class="world-crowd-cutout-clip">
+                    <img class="world-crowd-cutout-img" src="${paparazziSrc}" alt="우측 파파라치 취재진" draggable="false" onload="var p=this.closest('.photozone-paparazzi');if(p)p.style.display='';" onerror="var p=this.closest('.photozone-paparazzi');if(p)p.style.display='none';" />
+                    <div class="world-crowd-cutout-halftone"></div>
+                  </div>
+                </div>
+                <div class="photozone-paparazzi-flash"></div>
               </div>
 
-              <div class="photozone-shutter-center">
-                <div class="photozone-ring-box" aria-hidden="true">
-                  <div class="photozone-ring-sweet"></div>
-                  <div class="photozone-ring-moving" id="photoMovingRing"></div>
+              <div class="photozone-stage-grid">
+                <div class="photozone-contestant">
+                  <span class="photozone-name-tag player">[MY] ${st.playerArt.title || '내 몽몽이'}</span>
+                  <canvas id="photoPlayerCanvas" class="photozone-char-canvas" width="460" height="460"></canvas>
+                  <div class="photozone-podium player"></div>
                 </div>
-                <div class="photozone-golden-gauge" aria-label="135도 황금 조명 각도 게이지">
-                  <div class="photozone-gauge-head">
-                    <span>135° GOLDEN LIGHT</span>
-                    <span class="photozone-gauge-lamp" id="photoGaugeLamp">SWEEPING…</span>
-                  </div>
-                  <div class="photozone-gauge-track">
-                    <div class="photozone-gauge-sweet" style="--golden-width:${sweetWidthPct}%;"></div>
-                    <div class="photozone-gauge-needle" id="photoGaugeNeedle" style="--needle-pct:50%;"></div>
-                  </div>
-                  <div class="photozone-gauge-ticks">
-                    <span>45°</span>
-                    <span style="color:#8F1346;">★ 135° ★</span>
-                    <span>225°</span>
+
+                <div class="photozone-shutter-center" style="min-width:140px;padding:0 4px;">
+                  <div class="photozone-ring-box" aria-hidden="true">
+                    <div class="photozone-ring-sweet"></div>
+                    <div class="photozone-ring-moving" id="photoMovingRing"></div>
                   </div>
                 </div>
-                <button type="button" class="photozone-pose-btn" id="btnStrikePose" onclick="MongmongWorld.Battle.strikePose()">📸 STRIKE A POSE! [SPACE]</button>
+
+                <div class="photozone-contestant">
+                  <span class="photozone-name-tag rival">${st.rivalArt.title || '라이벌'}</span>
+                  <canvas id="photoRivalCanvas" class="photozone-char-canvas" width="460" height="460"></canvas>
+                  <div class="photozone-podium rival"></div>
+                </div>
               </div>
 
-              <div class="photozone-contestant">
-                <span class="photozone-name-tag rival">${st.rivalArt.title || '라이벌'}</span>
-                <canvas id="photoRivalCanvas" class="photozone-char-canvas" width="460" height="460"></canvas>
+              <div style="position:relative;z-index:8;margin:2px auto 6px;max-width:640px;background:#F6EFE0;border:2px solid #2E2924;padding:5px 14px;text-align:center;font-family:var(--font-editorial);font-size:13px;font-weight:900;color:#2E2924;box-shadow:2px 2px 0 #2E2924;">"자, 동네 사람들 다 구경 오슈! 1970년산 원조 종이 몽몽이 맵시 좀 보구 가슈!"</div>
+
+              <!-- 하단 스포트라이트 우세 게이지 (점수 숫자 미표시, 색의 대비로만 연출) -->
+              <div class="photozone-dominance-footer">
+                <div class="photozone-dom-labels">
+                  <span style="color: #D8B052;">MY 3D POP-OUT</span>
+                  <span style="letter-spacing:0.08em;color:#EAE2D6;">SPOTLIGHT DEPTH DOMINANCE</span>
+                  <span style="color:#A9DEF9;">RIVAL</span>
+                </div>
+                <div class="photozone-dom-track">
+                  <div class="photozone-dom-player-fill" id="photoDomPlayerFill" style="width:${st.dominance}%;"></div>
+                </div>
+              </div>
+            </div>
+
+            <!-- 우측 Wing: 135° 황금 각도 셔터 타이밍 & 포즈 스킬 버튼 -->
+            <aside class="photozone-side-wing right" aria-label="135도 셔터 및 대결 액션">
+              <div class="photozone-wing-header">SHUTTER &amp; ROUND DECK</div>
+
+              <div class="photozone-golden-gauge" style="max-width:100%;" aria-label="135도 황금 조명 각도 게이지">
+                <div class="photozone-gauge-head">
+                  <span>135° GOLDEN LIGHT</span>
+                  <span class="photozone-gauge-lamp" id="photoGaugeLamp">SWEEPING…</span>
+                </div>
+                <div class="photozone-gauge-track">
+                  <div class="photozone-gauge-sweet" style="--golden-width:${sweetWidthPct}%;"></div>
+                  <div class="photozone-gauge-needle" id="photoGaugeNeedle" style="--needle-pct:50%;"></div>
+                </div>
+                <div class="photozone-gauge-ticks">
+                  <span>45°</span>
+                  <span style="color:#A8382B;">135°</span>
+                  <span>225°</span>
+                </div>
+              </div>
+
+              <button type="button" class="photozone-pose-btn" id="btnStrikePose" style="width:100%;" onclick="MongmongWorld.Battle.strikePose()">STRIKE A POSE! [SPACE]</button>
+
+              <div class="photozone-wing-block">
+                <span class="photozone-wing-label">AUDIENCE &amp; RIVAL</span>
+                <div class="photozone-stat-row" style="border-top:none;padding-top:0;">
+                  <span>CROWD CHEER</span>
+                  <span id="photoCheerCount">${st.crowdCheerPulses || 0}</span>
+                </div>
                 <span class="photozone-state-tag" id="photoRivalStateTag">3D BALANCED</span>
-                <div class="photozone-podium rival"></div>
               </div>
-            </div>
+            </aside>
+          </div>
 
-            <!-- 하단 스포트라이트 우세 게이지 (점수 숫자 미표시, 색의 대비로만 연출) -->
-            <div class="photozone-dominance-footer">
-              <div class="photozone-dom-labels">
-                <span style="color:#FFD100;">★ MY 3D POP-OUT</span>
-                <span style="letter-spacing:0.08em;color:#EAE2D6;">SPOTLIGHT DEPTH DOMINANCE</span>
-                <span style="color:#A9DEF9;">RIVAL ★</span>
-              </div>
-              <div class="photozone-dom-track">
-                <div class="photozone-dom-player-fill" id="photoDomPlayerFill" style="width:${st.dominance}%;"></div>
-              </div>
-            </div>
-
-            <!-- MONGMONG ART DAILY 레트로 신문 호외 모달 -->
-            <div class="photo-news-modal" id="photoNewsModal" role="dialog" aria-modal="true" aria-label="포토존 대결 신문 호외 결과">
-              <div class="photo-news-paper" id="photoNewsPaper"></div>
-            </div>
+          <!-- MONGMONG ART DAILY 레트로 신문 호외 모달 -->
+          <div class="photo-news-modal" id="photoNewsModal" role="dialog" aria-modal="true" aria-label="포토존 대결 신문 호외 결과">
+            <div class="photo-news-paper" id="photoNewsPaper"></div>
           </div>
         `;
 
@@ -4818,27 +4935,44 @@
       },
 
       stopGhostTutorial: function () {
+        if (this._ghostInitRaf1) {
+          cancelAnimationFrame(this._ghostInitRaf1);
+          this._ghostInitRaf1 = null;
+        }
+        if (this._ghostInitRaf2) {
+          cancelAnimationFrame(this._ghostInitRaf2);
+          this._ghostInitRaf2 = null;
+        }
         if (this._ghostRaf) {
           cancelAnimationFrame(this._ghostRaf);
           this._ghostRaf = null;
         }
+        if (this._ghostInterruptTarget && this._ghostInterruptHandler) {
+          this._ghostInterruptTarget.removeEventListener('pointerdown', this._ghostInterruptHandler);
+          this._ghostInterruptTarget = null;
+          this._ghostInterruptHandler = null;
+        }
+        const dropZone = document.getElementById('magStudioDropzone');
+        if (dropZone) dropZone.classList.remove('is-drop-ready');
         const layer = document.getElementById('magGhostTutorialLayer');
         if (layer) layer.remove();
       },
 
       playGhostTutorialOnce: function () {
-        try {
-          if (sessionStorage.getItem('mong_pulp_styling_tutorial_v1') === '1') return;
-        } catch (e) {}
+        this.stopGhostTutorial();
 
-        requestAnimationFrame(() => {
-          requestAnimationFrame(() => {
+        this._ghostInitRaf1 = requestAnimationFrame(() => {
+          this._ghostInitRaf1 = null;
+          this._ghostInitRaf2 = requestAnimationFrame(() => {
+            this._ghostInitRaf2 = null;
+            const worldEl = document.getElementById('viewMongmongWorld');
+            if (!worldEl || !worldEl.classList.contains('active') || STATE_STORE.mode !== 'styling') {
+              return;
+            }
             const firstSlot = document.getElementById('magScrapSlot-disco_glam');
             const modelCanvas = document.getElementById('worldStylingCanvas');
             const stylingRoot = document.getElementById('worldStylingRoot');
             if (!firstSlot || !modelCanvas || !stylingRoot) return;
-
-            try { sessionStorage.setItem('mong_pulp_styling_tutorial_v1', '1'); } catch (e) {}
 
             const sRect = firstSlot.getBoundingClientRect();
             const dRect = modelCanvas.getBoundingClientRect();
@@ -4855,13 +4989,13 @@
             layer.id = 'magGhostTutorialLayer';
             layer.className = 'mag-ghost-tutorial-layer';
 
-            const cursorSVG = '<svg viewBox="0 0 28 28" width="32" height="32"><polygon points="4,2 24,14 14,17 10,26" fill="#FFFDF7" stroke="#18141C" stroke-width="2.4" stroke-linejoin="round"/></svg>';
+            const cursorSVG = '<svg viewBox="0 0 28 28" width="32" height="32"><polygon points="4,2 24,14 14,17 10,26" fill="#F6EFE0" stroke="#2E2924" stroke-width="2.4" stroke-linejoin="round"/></svg>';
 
             layer.innerHTML = `
               <svg class="mag-ghost-arc-svg" viewBox="0 0 ${window.innerWidth} ${window.innerHeight}" aria-hidden="true">
-                <path id="magGhostArcPath" d="M ${startX} ${startY} Q ${ctrlX} ${ctrlY} ${endX} ${endY}" fill="none" stroke="#C82838" stroke-width="3.5" stroke-dasharray="8 7" opacity="0.72"/>
+                <path id="magGhostArcPath" d="M ${startX} ${startY} Q ${ctrlX} ${ctrlY} ${endX} ${endY}" fill="none" stroke="#A8382B" stroke-width="3.5" stroke-dasharray="8 7" opacity="0.72"/>
               </svg>
-              <div class="mag-ghost-cover-chip" id="magGhostCoverChip">POP FASHION<br>✂ TEAR!</div>
+              <div class="mag-ghost-cover-chip" id="magGhostCoverChip">POP FASHION<br>TEAR COVER!</div>
               <div class="mag-ghost-paste-ring" id="magGhostPasteRing"></div>
               <div class="mag-ghost-cursor" id="magGhostC3">${cursorSVG}</div>
               <div class="mag-ghost-cursor" id="magGhostC2">${cursorSVG}</div>
@@ -4871,7 +5005,6 @@
             document.body.appendChild(layer);
 
             const pathEl = document.getElementById('magGhostArcPath');
-            const totalLen = pathEl && pathEl.getTotalLength ? pathEl.getTotalLength() : 400;
             if (pathEl) {
               pathEl.style.strokeDasharray = '8 7';
             }
@@ -4888,8 +5021,9 @@
 
             const onInterrupt = () => {
               this.stopGhostTutorial();
-              stylingRoot.removeEventListener('pointerdown', onInterrupt);
             };
+            this._ghostInterruptTarget = stylingRoot;
+            this._ghostInterruptHandler = onInterrupt;
             stylingRoot.addEventListener('pointerdown', onInterrupt, { once: true });
 
             const evalQuad = (tNorm) => {
@@ -4983,11 +5117,16 @@
         const nextPose = poseKeys[(curIdx + 1) % poseKeys.length];
         custom.fashionPose = nextPose;
         this.flashSmileUntil = performance.now() + 950;
+        this.stageQuote = '풀 먹인 종이 옷이 내 울퉁불퉁한 몸매에 딱 들어맞는 게 아주 기가 막히구먼유!';
         persistState();
         GrowthEngine.recordFashionActivity({ artId: art.id, kind: 'magazine', trigger: 'pose' });
-        if (global.MongmongAudio) global.MongmongAudio.playSfx('photo');
+        if (global.MongmongAudio) {
+          global.MongmongAudio.playSfx('photo');
+          if (global.MongmongAudio.playVoiceBurst) global.MongmongAudio.playVoiceBurst(this.stageQuote, art);
+        }
         this.renderUI();
         this.triggerFlash();
+        showToast(this.stageQuote);
       },
 
       equipLook: function (lookId) {
@@ -4998,15 +5137,17 @@
         custom.magazineLookId = look.id;
         custom.fashionPose = look.poseId || 'runway_hip';
         this.flashSmileUntil = performance.now() + 1400;
+        this.stageQuote = '어이구, 때깔 좀 보소! 이게 바로 1970년대 최고 멋쟁이들이 입던 신식 옷이구먼유!';
         persistState();
         const gRes = GrowthEngine.recordFashionActivity({ artId: art.id, kind: 'magazine', lookId: look.id, trigger: 'equip' });
         if (global.MongmongAudio) {
           global.MongmongAudio.playSfx('photo');
           global.MongmongAudio.playSfx('popout');
+          if (global.MongmongAudio.playVoiceBurst) global.MongmongAudio.playVoiceBurst(this.stageQuote, art);
         }
         this.renderUI();
         this.triggerFlash();
-        showToast(`✂️ ${look.index} [${look.title}] 착용 완료! ${gRes.hint || ''}`);
+        showToast(`${this.stageQuote} (${look.index} · ${look.title})`);
       },
 
       clearLook: function () {
@@ -5014,10 +5155,11 @@
         const custom = getCustomization(art.id);
         custom.magazineLookId = null;
         custom.fashionPose = 'runway_hip';
+        this.stageQuote = '';
         persistState();
         this.renderUI();
         if (global.MongmongAudio) global.MongmongAudio.playSfx('click');
-        showToast('🫧 매거진 코디를 깔끔하게 벗겼습니다!');
+        showToast('종이 옷을 시원하게 벗어 던졌구먼유!');
       },
 
       openPhotozone: function () {
@@ -5065,10 +5207,10 @@
           floater.className = 'mag-floating-tear-scrap';
           floater.innerHTML = `
             <div class="mag-floating-tear-inner" style="background:${look.coverBg || '#E88AB0'};width:100%;height:100%;justify-content:space-between;">
-              <div style="font-family:var(--font-display);font-size:13px;color:#C82838;paint-order:stroke fill;-webkit-text-stroke:1.2px #18141C;text-shadow:2px 2px 0 #18141C;letter-spacing:0.04em;word-spacing:0.12em;line-height:1.28;transform:none;">${look.masthead || look.index}</div>
+              <div style="font-family:var(--font-display);font-size:13px;color:#A8382B;paint-order:stroke fill;-webkit-text-stroke:1.2px #2E2924;text-shadow:2px 2px 0 #2E2924;letter-spacing:0.04em;word-spacing:0.12em;line-height:1.28;transform:none;">${look.masthead || look.index}</div>
               ${look.scrapSvg}
-              <strong style="font-family:var(--font-display);font-size:12px;color:#18141C;background:#FFFDF7;padding:2px 6px;border:1.5px solid #18141C;line-height:1.15;">${look.title}</strong>
-              <span style="font-family:var(--font-mono);font-size:8.5px;color:#18141C;background:#EFC438;padding:1px 5px;border:1.5px solid #18141C;font-weight:700;">DROP ON MODEL!</span>
+              <strong style="font-family:var(--font-display);font-size:12px;color:#2E2924;background:#F6EFE0;padding:2px 6px;border:1.5px solid #2E2924;line-height:1.15;">${look.title}</strong>
+              <span style="font-family:var(--font-mono);font-size:8.5px;color:#2E2924;background:#D6AC4E;padding:1px 5px;border:1.5px solid #2E2924;font-weight:700;">DROP ON MODEL!</span>
             </div>
           `;
           document.body.appendChild(floater);
@@ -5143,10 +5285,10 @@
               <div class="mag-studio-topbar">
                 <button type="button" class="mag-stage-ticket-btn" onclick="MongmongWorld.setMode('hub')">← 광장</button>
                 <div style="display:flex;gap:6px;flex-wrap:wrap;">
-                  <button type="button" class="mag-stage-ticket-btn" onclick="MongmongWorld.MagazineStyling.cyclePose()">💃 포즈 체인지</button>
+                  <button type="button" class="mag-stage-ticket-btn" onclick="MongmongWorld.MagazineStyling.cyclePose()">포즈 체인지</button>
                   <button type="button" class="mag-stage-ticket-btn" onclick="MongmongWorld.MagazineStyling.clearLook()">✕ 벗기기</button>
-                  <button type="button" class="mag-stage-ticket-btn blue" onclick="MongmongWorld.MagazineStyling.openPhotozone()">📸 화보 스냅</button>
-                  <button type="button" class="mag-stage-ticket-btn primary" onclick="MongmongWorld.setMode('battle')">⚡ 시선강탈↗</button>
+                  <button type="button" class="mag-stage-ticket-btn blue" onclick="MongmongWorld.MagazineStyling.openPhotozone()">화보 스냅</button>
+                  <button type="button" class="mag-stage-ticket-btn primary" onclick="MongmongWorld.setMode('battle')">시선강탈↗</button>
                 </div>
               </div>
               <div class="mag-editorial-frame-head">
@@ -5157,17 +5299,17 @@
 
             <div class="mag-model-viewport">
               <canvas id="worldStylingCanvas" class="mag-model-canvas" width="780" height="780"></canvas>
-              <div class="mag-drop-target-hint">✂️ 오른쪽 세로 매거진 표지를 뜯어 모델 위에 붙이세요!</div>
+              <div class="mag-drop-target-hint">${this.stageQuote || (activeLook ? '"어이구, 때깔 좀 보소! 이게 바로 1970년대 최고 멋쟁이들이 입던 신식 옷이구먼유!"' : '오른쪽 세로 매거진 표지를 뜯어 모델 위에 붙이세요!')}</div>
             </div>
 
             <div class="mag-studio-caption-bar">
               <div style="display:flex;align-items:center;gap:8px;flex-wrap:wrap;">
                 <span class="mag-pose-pill">${activePose.label}</span>
-                <span style="font-family:var(--font-display);font-size:16px;color:#FFFDF7;paint-order:stroke fill;-webkit-text-stroke:2px #18141C;text-shadow:2px 2px 0 #18141C;letter-spacing:0.02em;">
+                <span style="font-family:var(--font-display);font-size:16px;color:#F6EFE0;paint-order:stroke fill;-webkit-text-stroke:2px #2E2924;text-shadow:2px 2px 0 #2E2924;letter-spacing:0.02em;">
                   ${activeLook ? `${activeLook.masthead} · ${activeLook.title}` : 'ORIGINAL FORM · 스타일 미착용'}
                 </span>
               </div>
-              <span style="font-family:var(--font-mono);font-size:10.5px;font-weight:700;color:#C82838;">
+              <span style="font-family:var(--font-mono);font-size:10.5px;font-weight:700;color:#A8382B;">
                 ${activeLook ? `${activeLook.issueNo} (${activeLook.cents})` : 'TEAR COVER &amp; PASTE →'}
               </span>
             </div>
@@ -5180,7 +5322,7 @@
                 <div class="mag-spread-sub">60s~70s PULP ISSUE ARCHIVE // TEAR &amp; PASTE</div>
                 <h2 class="mag-spread-title">POP FASHION · 3:4 COVER RACK</h2>
               </div>
-              <span class="mag-spread-badge">✂️ TEAR COVER</span>
+              <span class="mag-spread-badge">TEAR COVER</span>
             </header>
 
             <div class="mag-spread-grid">
@@ -5286,7 +5428,7 @@
           const b = parseInt(hex.slice(5, 7), 16) / 255;
           lum = 0.299 * r + 0.587 * g + 0.114 * b;
         }
-        return lum > 0.48 ? '#241C30' : '#FFFFFF';
+        return lum > 0.48 ? '#3A332C' : '#FFFFFF';
       },
 
       buildFloatingChoiceShapeSVG: function (shapeType, fillHex, idx, lightAngleDeg = 135) {
@@ -5375,53 +5517,53 @@
       buildScenario: function (ch) {
         return [
           {
-            topic: '반가운 인사',
+            topic: '1970년의 첫 인사',
             mood: 'shy',
-            question: `주인님!! 액자 밖으로 나와서 이렇게 주인님과 정면으로 마주 앉으니까 너무 행복해요! 오늘 저랑 어떤 이야기를 나누고 싶으세요?`,
+            question: `아이고 주인님! 1970년 우편 봉투 찢고 나와서 3026년 주인님이랑 이렇게 마주 앉으니 세상 다 얻은 것 같구먼유! 오늘은 나랑 무슨 재밌는 얘기를 나눌랑가유?`,
             choices: [
-              { label: `"${ch.personality} 우리 몽몽이! 주인님은 네가 제일 소중해 💖"`, delta: 12, mood: 'excited', fx: '💖', reply: `히히, 그 말 들으니까 온몸에 입체 에너지가 솟아나요! 저도 주인님이 세상에서 제일 좋아요!` },
-              { label: `"오늘 표정도 색감도 아뜰리에에서 최고로 잘 나왔네!"`, delta: 7, mood: 'happy', fx: '✨', reply: `에헤헤, 주인님이 직접 정성껏 만들어 주신 덕분이잖아요! 칭찬 최고예요~` },
-              { label: `"음… 오늘은 조용히 앉아만 있어 줄래?"`, delta: -10, mood: 'flustered', fx: '💦', reply: `앗… 주인님 지금 조금 피곤하신가요? 얌전히 곁에서 기다리고 있을게요…` }
+              { label: `"천 년을 건너왔는데도 여전히 밝고 다정하네. 오늘 나랑 재밌게 수다 떨어 보자."`, delta: 12, mood: 'excited', fx: 'BEST', reply: `어허, 주인님 말씀은 언제 들어도 1970년 구들장처럼 마음이 뜨끈뜨끈해지구먼유.` },
+              { label: `"오늘은 그냥 여유롭게 라디오 음악 들으면서 편하게 이야기 나누자."`, delta: 8, mood: 'happy', fx: '1970', reply: `아이고메, 지직거리는 라디오 가락에 맞춰 도란도란 앉아 있으면 그것만큼 호강이 없지유!` },
+              { label: `"맞아, 3026년에는 공중을 날아다니는 차도 있고 신기한 게 많지. 하나씩 알려 줄게."`, delta: 10, mood: 'surprised', fx: 'WOW', reply: `나도 우편 봉투 뚫고 나와서 하늘에 둥둥 떠다니는 물건 보고 깜짝 놀랐잖유! 세상 참 요지경이구먼유.` }
             ]
           },
           {
-            topic: '나의 시그니처 컬러',
+            topic: '곱디고운 빛깔 이야기',
             mood: 'happy',
-            question: `주인님이 저한테 입혀 주신 '${ch.favColor}' 컬러는 볼 때마다 힘이 나요! 주인님은 제가 어떤 색일 때 제일 예뻐 보이나요?`,
+            question: `주인님이 골라 주신 '${ch.favColor}' 빛깔은 천 년을 묵어도 때깔이 참 곱구먼유! 주인님 눈에는 내 모양새가 어때 보이슈?`,
             choices: [
-              { label: `"지금 너의 '${ch.favColor}' 컬러 그대로가 세상에서 제일 빛나!"`, delta: 12, mood: 'shy', fx: '🌸', reply: `우와아! 지금 제 모습을 제일 아껴 주신다니 정말 감동이에요 주인님…!!` },
-              { label: `"가끔은 다른 팔레트로 메이크업이나 코디 바꿔봐도 재밌겠다!"`, delta: 7, mood: 'happy', fx: '✨', reply: `좋아요! 주인님이 골라 주시는 컬러라면 뭐든지 찰떡처럼 소화할 자신 있어요!` },
-              { label: `"솔직히 색은 대충 골랐어, 큰 의미 없어."`, delta: -9, mood: 'gloomy', fx: '☁️', reply: `헉… 저는 이 색깔이 제 자부심인데 조금 시무룩해졌어요…` }
+              { label: `"지금 네 '${ch.favColor}' 색감이 정말 매력적이야. 3026년 전시장에서도 제일 돋보일 걸."`, delta: 12, mood: 'shy', fx: 'GOOD', reply: `어허, 주인님 말씀은 언제 들어도 1970년 구들장처럼 마음이 뜨끈뜨끈해지구먼유.` },
+              { label: `"잡지 화보처럼 가끔 새로운 옷을 입혀 주면 색다른 분위기도 잘 어울릴 것 같아."`, delta: 8, mood: 'happy', fx: 'STYLE', reply: `오냐, 주인님이 손수 찢어 붙여 주시는 옷이라면 무슨 색이든 찰떡같이 어울릴 거구먼유!` },
+              { label: `"오래된 종이 색처럼 살짝 바랜 느낌이 있어서 오히려 더 정감 가고 멋지네."`, delta: 2, mood: 'flustered', fx: 'HMM', reply: `아이고, 좀 누렇게 바래긴 했어도 1970년산 진국 종이 냄새가 나는 법이지유…` }
             ]
           },
           {
-            topic: '간식 타임 · 최애 메뉴',
+            topic: '주전부리 나누기',
             mood: 'excited',
-            question: `주인님! 저 사실 '${ch.food}' 엄청 좋아하는데, 오늘 우리 대화 기념으로 같이 티타임 가질까요?`,
+            question: `출출할 때 '${ch.food}' 한 점 입에 넣으면 온 세상 부러울 게 없잖유! 주인님도 옛날 주전부리 생각나실 때 있수?`,
             choices: [
-              { label: `"당연하지! 네가 제일 좋아하는 '${ch.food}' 두 배로 준비해 줄게!"`, delta: 12, mood: 'happy', fx: '🍰', reply: `와아!! 진짜요?! 역시 제 취향까지 완벽히 기억해 주는 주인님 센스 만점이에요!!` },
-              { label: `"같이 차 마시면서 조금씩 나눠 먹자, 배탈 나면 안 되니까!"`, delta: 8, mood: 'surprised', fx: '✨', reply: `저 건강까지 챙겨 주시는 주인님… 따뜻해서 심장이 몽글몽글해져요~` },
-              { label: `"간식은 나중에, 지금은 배불러서 안 줄 거야."`, delta: -10, mood: 'gloomy', fx: '💔', reply: `꾸르륵… 아쉽지만 주인님 말씀대로 다음 간식 타임을 기다릴게요…` }
+              { label: `"물론이지! 네가 좋아하는 '${ch.food}' 미리 넉넉하게 준비해 둘게."`, delta: 12, mood: 'happy', fx: 'YUM', reply: `세상에나 마상에나, 내 입맛까지 꿰뚫고 계시니 주인님은 정말 복덩이구먼유!` },
+              { label: `"따뜻한 보리차 한 잔이랑 같이 천천히 나눠 먹자."`, delta: 8, mood: 'surprised', fx: 'WARM', reply: `종이 몸뚱이 속까지 뜨끈하게 데워지는 것 같아 기분이 참 좋구먼유!` },
+              { label: `"지금은 조금 배불러서 간식은 이따가 챙겨 먹자."`, delta: -6, mood: 'gloomy', fx: 'WAIT', reply: `아이고 아쉽구먼유… 그래도 주인님이 나중에 챙겨 주실 거라 믿고 기다릴라유.` }
             ]
           },
           {
-            topic: '함께 가고 싶은 곳',
+            topic: '미래 세상 나들이',
             mood: 'happy',
-            question: `언젠가 주인님 손잡고 '${ch.travel}'에 놀러 가서 실컷 '${ch.weekend}' 해보는 게 제 소원이에요! 주인님 생각은 어때요?`,
+            question: `언젠가 주인님 손 꼭 잡고 '${ch.travel}' 구경 가서 실컷 '${ch.weekend}' 해 보는 게 내 소원이라유! 주인님 마음은 어떠슈?`,
             choices: [
-              { label: `"좋아! 당장 우리 몽몽이랑 '${ch.travel}' 데이트 코스 짜볼까?"`, delta: 12, mood: 'shy', fx: '💖', reply: `흐아앙… 진짜 약속하신 거예요?! 벌써 두근거려서 날개가 파닥파닥 움직여요!` },
-              { label: `"미술관 3D 책장 여행도 좋고, 가끔 바람 쐬러 나가자!"`, delta: 7, mood: 'happy', fx: '✨', reply: `주인님이 함께 계신 곳이라면 3D 미술관이든 놀이터든 어디든 천국이에요!` },
-              { label: `"바쁘고 귀찮아서 나들이는 힘들 것 같아."`, delta: -8, mood: 'flustered', fx: '💦', reply: `아… 주인님 많이 바쁘시구나. 그래도 언젠가 잠깐이라도 같이 놀아요!` }
+              { label: `"좋아! 시간 맞춰서 '${ch.travel}' 구경하러 같이 나들이 가자."`, delta: 12, mood: 'shy', fx: 'GO', reply: `종이 쪼가리 겹쳐 만든 몸뚱이지만, 주인님이랑 마주 보고 있으니 진짜 심장이 쿵쾅거리는 것 같구먼유!` },
+              { label: `"전시장 관람도 좋고, 가끔 바깥 바람 쐬러 천천히 산책해 보자."`, delta: 8, mood: 'happy', fx: 'WALK', reply: `주인님이 함께 걸어 주시는 길이면 천 년 전 골목이든 미래 전시장 앞이든 다 극락이지유!` },
+              { label: `"요즘 일정이 조금 바빠서 멀리 나가는 건 다음으로 미뤄야 할 것 같아."`, delta: -5, mood: 'flustered', fx: 'BUSY', reply: `아이고, 주인님 바쁘신 줄도 모르고 내가 철없이 졸랐구먼유… 나중에 짬 날 때 가유!` }
             ]
           },
           {
-            topic: '주인님께 전하는 진심',
+            topic: '천 년을 건넌 진심',
             mood: 'shy',
-            question: `주인님, 오늘 이렇게 저랑 눈 맞추고 이야기 나눠 주셔서 정말 고마워요! 앞으로도 우리 계속 친하게 지낼 거죠?`,
+            question: `주인님, 1970년 종이 뭉치 속에서 나를 꺼내 이렇게 정겹게 말벗 되어 주셔서 참 고맙구먼유! 앞으로도 나랑 오래오래 함께하실 거지유?`,
             choices: [
-              { label: `"무조건이지! 넌 내 아뜰리에에서 태어난 최고의 몽몽이인걸 💖"`, delta: 15, mood: 'excited', fx: '👑', reply: `와아!! 주인님 최고!! 💖 세상에서 제일 멋진 주인님이랑 평생 단짝 할래요!! 🎉🌸` },
-              { label: `"당연하지! 포토존 대결도 코디도 앞으로 자주 같이 놀자."`, delta: 8, mood: 'happy', fx: '✨', reply: `히히, 약속했어요! 놀이터에서 언제든 저를 불러 주세요~` },
-              { label: `"잘 모르겠어… 다른 캐릭터가 더 마음에 들지도?"`, delta: -12, mood: 'gloomy', fx: '💔', reply: `으응… 그래도 주인님이 더 애정해 주실 수 있게 더 귀여워질게요…` }
+              { label: `"당연하지. 넌 내가 직접 빚어 만든 세상에 하나뿐인 몽몽이인걸."`, delta: 15, mood: 'excited', fx: 'MAX', reply: `종이 쪼가리 겹쳐 만든 몸뚱이지만, 주인님이랑 마주 보고 있으니 진짜 심장이 쿵쾅거리는 것 같구먼유!` },
+              { label: `"물론이야! 시상식 무대까지 같이 올라가서 멋지게 상도 받아 보자."`, delta: 9, mood: 'happy', fx: 'GOOD', reply: `아이고 신나구먼유! 주인님 믿고 교수님들 앞에서도 기죽지 않을라유!` },
+              { label: `"글쎄… 아직은 서로 조금 더 시간을 두고 지켜봐야 할 것 같아."`, delta: -8, mood: 'gloomy', fx: 'SHY', reply: `으응… 그래도 주인님 마음에 쏙 들게 내가 더 구수하고 정겹게 굴어 볼게유…` }
             ]
           }
         ];
@@ -5470,7 +5612,7 @@
         const list = getAllAvailableMongmongs();
         if (list.length <= 1) {
           this.startNewDate(getSelectedArtwork());
-          showToast('💬 아틀리에에서 새 몽몽이를 만들면 대화 상대를 바꿀 수 있어요!');
+          showToast('제작소에서 새 몽몽이를 만들어 오면 다른 친구와도 대화할 수 있어요.');
           return;
         }
         const curId = this.state ? this.state.char.art.id : STATE_STORE.selectedArtId;
@@ -5598,7 +5740,7 @@
           const prevScore = st.score;
           st.score = Math.max(0, Math.min(100, st.score + opt.delta));
           st.lastDelta = opt.delta;
-          st.chosenRecord.push({ topic: sc.topic, delta: opt.delta });
+          st.chosenRecord.push({ step: st.step, topic: sc.topic, choiceLabel: opt.label, reply: opt.reply, delta: opt.delta });
           st.lastBondHint = GrowthEngine.recordTalkStep({
             artId: st.char.art.id,
             delta: opt.delta,
@@ -5610,19 +5752,19 @@
           st.mood = hitMax ? 'maxjoy' : opt.mood;
           st.speaker = st.char.name;
           st.fullLine = (hitMax && st.step < st.scenario.length)
-            ? `${opt.reply} 💖 호감도 100% 가득 찼어요! 주인님 최고!! 🎉`
-            : (hitMax ? `주인님 최고!! 💖 호감도 100% 가득 채워주셔서 세상에서 제일 행복해요!! 🎉👑` : opt.reply);
+            ? `${opt.reply} 아이고메, 정이 100% 꽉꽉 찼구먼유! 주인님이 제일이라유!`
+            : (hitMax ? `아이고메, 주인님이 세상에서 제일이라유! 마음이 100% 꽉 차서 덩실덩실 춤이라도 추고 싶구먼유!` : opt.reply);
           st.subPhase = 'reaction';
           st.isChoosing = false;
           st.typedCount = 0;
 
           this.renderUI();
-          this.spawnDeltaPopup(opt.delta, hitMax ? '👑' : opt.fx, hitMax && prevScore < 100);
+          this.spawnDeltaPopup(opt.delta, hitMax ? '100%' : opt.fx, hitMax && prevScore < 100);
           if (global.MongmongAudio) {
             global.MongmongAudio.playSfx(hitMax ? 'maxJoy' : (opt.delta > 0 ? 'choiceGood' : 'choiceBad'));
           }
           if (hitMax && prevScore < 100) {
-            showToast(`💖 호감도 100% 달성! '${st.char.name}'이(가) "주인님 최고!!" 하며 기뻐해요!`);
+            showToast(`호감도 100% 만점! '${st.char.name}' 녀석이 "주인님이 제일이라유!" 하며 덩실거리네유!`);
           }
           this.startTyping();
         }, 360);
@@ -5634,16 +5776,23 @@
         const pop = document.createElement('div');
         const cls = delta >= 10 ? 'pos' : (delta > 0 ? 'mid' : 'neg');
         const sign = delta > 0 ? `+${delta}` : `${delta}`;
-        const icon = delta > 0 ? '♥' : '💔';
+        const icon = delta > 0 ? 'UP' : 'DOWN';
         pop.className = `vn-delta-popup ${cls}`;
-        pop.textContent = isMaxBurst ? `100% MAX ♥ 주인님 최고!` : `${sign} ${icon}`;
+        pop.textContent = isMaxBurst ? `100% MAX · 주인님 최고!` : `${sign} ${icon}`;
         layer.appendChild(pop);
         setTimeout(() => pop.remove(), 1700);
 
-        const burstEmojis = isMaxBurst ? ['💖', '👑', '🎉', '🌸', '✨', '💖', '🎉', '👑'] : [emoji || icon, emoji || icon, emoji || icon, emoji || icon];
-        burstEmojis.forEach((em, i) => {
+        const burstTags = isMaxBurst ? ['100%', 'MAX', 'BEST', '1970', 'GOOD', 'TOP'] : [emoji || icon, emoji || icon, emoji || icon];
+        burstTags.forEach((em, i) => {
           const el = document.createElement('span');
           el.className = 'date-emoji-pop';
+          el.style.fontFamily = 'var(--font-mono)';
+          el.style.fontWeight = '700';
+          el.style.fontSize = '15px';
+          el.style.color = '#2E2924';
+          el.style.background = '#D6AC4E';
+          el.style.border = '2px solid #2E2924';
+          el.style.padding = '2px 7px';
           el.textContent = em;
           el.style.left = (22 + Math.random() * 56) + '%';
           el.style.top = (20 + Math.random() * 38) + '%';
@@ -5654,11 +5803,11 @@
       },
 
       getVerdict: function (pct, charName) {
-        if (pct >= 100) return { label: '👑 호감도 100% MAX · 주인님 최고!!', color: '#8F1346', desc: `"주인님 최고!! 💖 세상에서 제일 멋진 주인님이랑 평생 함께할래요!" '${charName}'의 행복 지수가 최고치를 돌파했습니다!` };
-        if (pct >= 80) return { label: '💖 찰떡궁합! 주인님 바라기', color: '#8F1346', desc: `'${charName}'이(가) 주인님의 진심에 푹 빠졌어요! 조금만 더 아껴주면 100% 달성!` };
-        if (pct >= 60) return { label: '🌸 기분 좋은 유대감', color: '#1FAB95', desc: `'${charName}'와(과) 즐겁고 따뜻한 대화를 나눴습니다! 앞으로 더 가까워질 거예요.` };
-        if (pct >= 40) return { label: '✨ 천천히 친해지는 중', color: '#117EAD', desc: `서로의 취향을 조금씩 알아가는 중이에요. 따뜻한 한마디를 건네 보세요!` };
-        return { label: '💦 조금 시무룩해졌어요', color: '#322942', desc: `'${charName}'이(가) 주인님의 응원을 기다리고 있어요. 다시 다정하게 말을 걸어 볼까요?` };
+        if (pct >= 100) return { label: '[만점] 정이 100% 꽉 찼구먼유!', color: '#A8382B', desc: `"주인님이 세상에서 제일이라유!" '${charName}' 녀석의 정겨운 마음이 꼭대기까지 차올랐구먼유!` };
+        if (pct >= 80) return { label: '[찰떡] 천생연분 말벗이구먼유', color: '#A8382B', desc: `'${charName}' 녀석이 주인님 말씀 한마디에 아주 푹 빠졌구먼유! 조금만 더 노닥거리면 백점이라유!` };
+        if (pct >= 60) return { label: '[훈훈] 구들장처럼 뜨끈한 정', color: '#356B5F', desc: `'${charName}' 녀석이랑 오손도손 정겨운 이야기를 나눴구먼유! 한결 가까워졌지유.` };
+        if (pct >= 40) return { label: '[인연] 서서히 터 가는 말문', color: '#2D4F73', desc: `이제 막 서로 눈빛을 익혀 가는 중이구먼유. 다정한 말 한마디 더 건네 보슈!` };
+        return { label: '[머쓱] 조금 쑥스러운 모양이구먼유', color: '#3A332C', desc: `'${charName}' 녀석이 주인님 눈치를 슬쩍 보고 있구먼유. 다시 정겹게 말을 붙여 보슈!` };
       },
 
       renderUI: function () {
@@ -5689,96 +5838,105 @@
         const shapePalette = (Array.isArray(cd.customColors) && cd.customColors.length) ? cd.customColors : PALETTE_5;
         const lightAngle = cd.lightAngleDeg !== undefined ? cd.lightAngleDeg : 135;
 
+        const logHtml = (st.chosenRecord && st.chosenRecord.length > 0)
+          ? st.chosenRecord.map(rec => `
+              <div class="salon-log-entry">
+                <div><b>STEP 0${rec.step || 1} · ${rec.topic}</b>${rec.choiceLabel || ''}</div>
+                <div style="margin-top:2px;color:#5E5448;">↳ "${rec.reply || ''}"</div>
+              </div>
+            `).join('')
+          : `<div class="salon-log-entry"><b>NOTE // 1970</b>첫 번째 살롱 대화 사연이 놓여 있습니다. 아래 원고지 대본을 눌러 대화를 이어 가세요.</div>`;
+
         root.innerHTML = `
           <div class="vn-date-stage">
-            <!-- 아늑한 라운지 배경 -->
-            <div class="vn-bg-decor" aria-hidden="true">
-              <div class="vn-lounge-arch left"></div>
-              <div class="vn-lounge-arch right"></div>
-              <div class="vn-lounge-lamp" style="left:16%;"></div>
-              <div class="vn-lounge-lamp" style="right:16%;"></div>
-            </div>
-
-            <!-- 상단 상태바: 좌측 메인광장 · 우측 단계(N/5) & 호감도 게이지 -->
-            <div class="vn-topbar">
+            <!-- 상단 라디오 살롱 바 -->
+            <div class="salon-topbar">
               <div class="vn-topbar-group">
                 <button type="button" class="world-btn" onclick="MongmongWorld.setMode('hub')">← 메인 광장</button>
                 <button type="button" class="world-btn mint" onclick="MongmongWorld.Date.switchUserCharacter()">내 몽몽 변경</button>
               </div>
-              <div class="vn-topbar-group">
-                <div class="vn-step-pill">
-                  <span class="vn-step-badge">${st.step} / ${totalSteps} 단계</span>
-                  <span>${sc.topic}</span>
-                </div>
-                <div class="vn-affection-pill" aria-label="호감도 ${pct}%">
-                  <span class="vn-affection-heart">${pct >= 100 ? '👑' : (pct >= 70 ? '💖' : (pct >= 40 ? '💗' : '💙'))}</span>
-                  <span style="font-size:13px;font-weight:900;color:#322942;">호감도</span>
-                  <div class="vn-affection-track">
-                    <div class="vn-affection-fill" style="width:${pct}%;"></div>
-                  </div>
-                  <span class="vn-affection-pct" id="vnAffectionPct">${pct}%</span>
-                </div>
-              </div>
+              <span class="salon-radio-badge">LATE NIGHT SALON · CH. 1970</span>
             </div>
 
-            ${pct >= 100 ? `<div class="vn-max-joy-banner" id="vnMaxJoyBanner">💖 호감도 100% MAX! "${st.char.name}: 주인님 최고!!" 🎉</div>` : ''}
+            <!-- 2컬럼 토크 레이아웃: 좌측 클로즈업 초상·감정 게이지 | 우측 편지지/대본 로그 & 선택지 -->
+            <div class="salon-body-grid">
+              <div class="salon-left-col">
+                <div class="salon-portrait-frame">
+                  <span class="salon-onair-plate">ON AIR · CLOSE-UP</span>
+                  <div class="vn-char-slot mood-${st.mood || 'happy'}">
+                    <canvas id="dateVnCanvas" class="vn-char-canvas" width="760" height="640"></canvas>
+                  </div>
+                </div>
 
-            <!-- 중앙 대형 스탠딩 캐릭터 (팔·머리·몸통 전체가 잘리지 않는 와이드 3D 캔버스) -->
-            <div class="vn-char-slot mood-${st.mood || 'happy'}">
-              <canvas id="dateVnCanvas" class="vn-char-canvas" width="1160" height="740"></canvas>
+                <div class="salon-mood-console">
+                  <div class="vn-step-pill" style="justify-content:space-between;width:100%;">
+                    <span class="vn-step-badge">${st.step} / ${totalSteps} 단계</span>
+                    <span>${sc.topic}</span>
+                  </div>
+                  <div class="vn-affection-pill" style="width:100%;justify-content:space-between;" aria-label="호감도 ${pct}%">
+                    <span class="vn-affection-heart" style="font-family:var(--font-mono);font-size:11px;font-weight:700;color:#A8382B;">${pct >= 100 ? '[MAX]' : (pct >= 70 ? '[HOT]' : (pct >= 40 ? '[WARM]' : '[1970]'))}</span>
+                    <span style="font-size:13px;font-weight:900;color:#3A332C;">감정 게이지</span>
+                    <div class="vn-affection-track" style="flex:1;">
+                      <div class="vn-affection-fill" style="width:${pct}%;"></div>
+                    </div>
+                    <span class="vn-affection-pct" id="vnAffectionPct">${pct}%</span>
+                  </div>
+                  ${pct >= 100 ? `<div class="vn-max-joy-banner" id="vnMaxJoyBanner">호감도 100% 만점! "${st.char.name}: 아이고, 주인님이 세상에서 제일이라유!"</div>` : ''}
+                </div>
+              </div>
+
+              <div class="salon-right-col">
+                <div class="salon-script-sheet">
+                  <div class="salon-script-head">
+                    <span>SCRIPT LOG // MONGMONG SALON LETTER</span>
+                    <span>TURN 0${st.step} / 0${totalSteps}</span>
+                  </div>
+                  <div class="salon-log-history">${logHtml}</div>
+
+                  <div class="vn-dialogue-shell" id="vnDialogueShell" onclick="MongmongWorld.Date.onDialogueClick()">
+                    <div class="vn-speaker-tab">${st.speaker} <span style="font-size:12px;opacity:0.88;">(${st.char.personality})</span></div>
+                    <div class="vn-dialogue-box">
+                      <div class="vn-dialogue-text" id="vnDialogueText">${shownLine}</div>
+                      <div class="vn-dialogue-footer">
+                        <span>${footerHint}</span>
+                        <span class="vn-next-arrow" id="vnNextArrow" style="visibility:${(typingDone && arrowLabel) ? 'visible' : 'hidden'};">${arrowLabel}</span>
+                      </div>
+                    </div>
+                  </div>
+                </div>
+
+                <div class="salon-choices-dock" id="vnChoicesLayer" data-shape="${shapeType}">
+                  ${st.subPhase === 'choices' ? sc.choices.map((ch, idx) => `
+                    <div class="vn-float-choice-wrap" style="position:relative;" id="vnChoiceWrap-${idx}" data-choice-idx="${idx}">
+                      <button type="button" class="salon-cue-choice vn-float-choice" onclick="MongmongWorld.Date.chooseOption(${idx}, this)" aria-label="${idx + 1}번 선택지: ${ch.label.replace(/"/g, '&quot;')}">
+                        <span class="vn-choice-num-badge">${idx + 1}</span>
+                        <span style="flex:1;">${ch.label}</span>
+                      </button>
+                    </div>
+                  `).join('') : `
+                    <div style="display:flex;align-items:center;justify-content:space-between;gap:10px;font-family:var(--font-mono);font-size:11.5px;font-weight:700;color:#2E2924;">
+                      <span>SALON CUE // ${st.subPhase === 'reaction' ? '반응 듣기 완료' : '대사를 끝까지 읽은 뒤 눌러 주세요'}</span>
+                      <button type="button" class="world-btn primary" style="padding:6px 14px;font-size:12.5px;" onclick="MongmongWorld.Date.onDialogueClick()">${arrowLabel || '계속하기 ▶'}</button>
+                    </div>
+                  `}
+                </div>
+              </div>
             </div>
 
             <!-- 호감도 증감 팝업 FX -->
             <div id="dateFxLayer" class="vn-fx-layer"></div>
 
-            <!-- 떠다니는 대사 선택지 3개 (캐릭터 기본 도형 자체를 크게 키우고 그 내부에 텍스트 삽입) -->
-            ${st.subPhase === 'choices' ? `
-              <div class="vn-choices-layer" id="vnChoicesLayer" data-shape="${shapeType}">
-                ${sc.choices.map((ch, idx) => {
-                  const fillHex = shapePalette[idx % shapePalette.length];
-                  const textCol = this.getChoiceTextTone(fillHex);
-                  return `
-                    <div class="vn-float-choice-wrap pos-${idx}" id="vnChoiceWrap-${idx}" data-choice-idx="${idx}">
-                      <div class="vn-float-pop">
-                        <div class="vn-float-bob">
-                          <button type="button" class="vn-float-choice shape-${shapeType}" onclick="MongmongWorld.Date.chooseOption(${idx}, this)" aria-label="${idx + 1}번 선택지: ${ch.label.replace(/"/g, '&quot;')}">
-                            ${this.buildFloatingChoiceShapeSVG(shapeType, fillHex, idx, lightAngle)}
-                            <div class="vn-choice-inner">
-                              <span class="vn-choice-num-badge">${idx + 1}</span>
-                              <span class="vn-choice-text" style="color:${textCol};">${ch.label}</span>
-                            </div>
-                          </button>
-                        </div>
-                      </div>
-                    </div>
-                  `;
-                }).join('')}
-              </div>
-            ` : ''}
-
-            <!-- 하단 비주얼 노벨 대화창 (가로 84% · 좌상단 이름표 · 우하단 ▶ 인디케이터) -->
-            <div class="vn-dialogue-shell" id="vnDialogueShell" onclick="MongmongWorld.Date.onDialogueClick()">
-              <div class="vn-speaker-tab">${st.speaker} <span style="font-size:12px;opacity:0.88;">(${st.char.personality})</span></div>
-              <div class="vn-dialogue-box">
-                <div class="vn-dialogue-text" id="vnDialogueText">${shownLine}</div>
-                <div class="vn-dialogue-footer">
-                  <span>${footerHint}</span>
-                  <span class="vn-next-arrow" id="vnNextArrow" style="visibility:${(typingDone && arrowLabel) ? 'visible' : 'hidden'};">${arrowLabel}</span>
-                </div>
-              </div>
-            </div>
-
             <!-- 5단계 완료 최종 호감도 결과 카드 -->
             ${st.subPhase === 'result' ? `
               <div class="vn-result-overlay" id="vnResultOverlay">
                 <div class="vn-result-card">
-                  <span class="world-mode-kicker" style="background:${verdict.color};color:#FFFFFF;font-size:13px;padding:5px 14px;">5단계 대화 결과 리포트</span>
-                  <h2 style="font-size:26px;font-weight:900;color:#18141C;margin:2px 0;">${verdict.label}</h2>
+                  <span class="world-mode-kicker" style="background:${verdict.color};color: #F6EFE0;font-size:13px;padding:5px 14px;">5단계 대화 결과 리포트</span>
+                  <h2 style="font-size:26px;font-weight:900;color:#2E2924;margin:2px 0;">${verdict.label}</h2>
                   <div style="font-size:44px;font-weight:900;color:${verdict.color};line-height:1;">${pct}%</div>
                   <div class="vn-affection-track" style="width:240px;height:16px;">
                     <div class="vn-affection-fill" style="width:${pct}%;"></div>
                   </div>
-                  <p style="font-size:15px;font-weight:700;color:#4A3E5C;line-height:1.5;max-width:390px;">${verdict.desc}</p>
+                  <p style="font-size:15px;font-weight:700;color:#5E5448;line-height:1.5;max-width:390px;">${verdict.desc}</p>
                   <div style="display:flex;gap:10px;flex-wrap:wrap;justify-content:center;margin-top:6px;">
                     <button type="button" class="world-btn primary" onclick="MongmongWorld.Date.startNewDate(MongmongWorld.Date.state.char.art)">다시 대화하기</button>
                     <button type="button" class="world-btn blue" onclick="MongmongWorld.setMode('exhibition')">전시회 심사받기</button>
@@ -5791,11 +5949,14 @@
           </div>
         `;
 
+        const logEl = root.querySelector('.salon-log-history');
+        if (logEl) logEl.scrollTop = logEl.scrollHeight;
+
         renderMongmongOnCanvas(document.getElementById('dateVnCanvas'), st.char.art, {
-          zoom: 1.02,
+          zoom: 0.92,
           focusFace: true,
-          faceTargetYFrac: 0.42,
-          rotAmp: st.mood === 'maxjoy' ? 0.28 : 0.20,
+          faceTargetYFrac: 0.45,
+          rotAmp: st.mood === 'maxjoy' ? 0.24 : 0.18,
           dateMood: st.mood || 'happy',
           mouthOpenRatio: (st.typedCount < st.fullLine.length) ? 0.42 : 0
         });
@@ -5853,22 +6014,22 @@
         if (prof.id === 'prof_kim') {
           const bestIll = g ? (g.photoBestIllusionPct || g.photoBestAccuracy || 0) : 0;
           const lastIll = g ? (g.photoLastIllusionPct || bestIll) : 0;
-          if (g && (g.photoCount || 0) > 0 && lastIll < 45) return '조명이 바뀌자 평면 도형으로 납작하게 무너진 부분이 살짝 아쉽군!';
-          if (bestIll >= 62) return '플래시 세례 속에서도 겹침 비율과 135° 그림자 착시가 흐트러지지 않았어!';
-          if (val >= 58) return '오호… 전신의 모듈 겹침과 3D 입체 밀도가 탄탄하군!';
-          if (val >= 28) return '흠, 입체 균형이 제법 잘 잡혀 있어요!';
-          return '기본 골격은 좋으니 135° 조명 타이밍에서 3D 깊이를 더 단련해 볼까요?';
+          if (g && (g.photoCount || 0) > 0 && lastIll < 45) return '조명 각도가 틀어지자 입체 레이어가 평면 종이처럼 납작하게 주저앉는 순간이 포착되었군. 기본 비례는 있으니 135° 황금 조명에서 그림자 깊이를 더 단단히 유지해 보게.';
+          if (bestIll >= 62) return '세찬 플래시 세례 속에서도 모듈 겹침 비율과 135° 그림자 착시가 전혀 무너지지 않았어! 평면 조각들이 공간 앞으로 솟아오르는 입체 밀도가 실로 압도적이군.';
+          if (val >= 58) return '오호… 전신의 단위 도형 겹침과 3D 입체 밀도가 매우 탄탄하군! 앞뒤 레이어 간격이 살아 있어 135° 조명 아래서도 조형 균형이 흔들리지 않아.';
+          if (val >= 28) return '기본적인 입체 균형과 모듈 비례는 제법 잘 잡혀 있군. 여기에 시선강탈 무대에서 135° 그림자 깊이를 지키는 지구력까지 더하면 한결 완성도가 올라갈 거야.';
+          return '기본 골격의 출발은 괜찮지만 아직 평면과 입체 사이의 깊이 대비가 약하게 느껴지는군. 135° 조명 타이밍 훈련으로 3D 착시 밀도를 더 단련해 보는 게 좋겠어.';
         }
         if (prof.id === 'prof_park') {
-          if (g && (g.photoBestSpotlightPct || 0) >= 56) return '135° 스포트라이트와 매거진 코디 시너지가 눈부시게 빛났어요!';
-          if (val >= 58) return '와~ 컬러와 룩 조합이 전시장 조명에서 빛나네요!';
-          if (val >= 28) return '센스 있는 포인트 스타일링이 아주 매력적이에요!';
-          return '여기에 의상·메이크업 포인트를 살짝 더 얹어보면 어떨까요?';
+          if (g && (g.photoBestSpotlightPct || 0) >= 56) return '135° 스포트라이트 점유율과 매거진 콜라주 코디의 시너지가 정말 눈부시게 빛났어요! 색감 대비와 실루엣 균형까지 완벽한 런웨이 화보 그 자체네요.';
+          if (val >= 58) return '와~ 컬러 배색과 종이 콜라주 룩의 조합이 전시장 조명 아래서 단번에 시선을 사로잡네요! 기하 조형과 에디토리얼 패션의 균형이 아주 세련됐어요.';
+          if (val >= 28) return '센스 있는 포인트 스타일링으로 캐릭터의 개성은 잘 살려냈네요. 매거진 스크랩 코디를 조금 더 과감하게 겹쳐 입히면 화보 완성도가 훨씬 살아날 거예요.';
+          return '지금 상태로는 의상 포인트가 적어 실루엣이 다소 단조롭게 보입니다. 매거진 스타일링에서 화보 조각을 찢어 입혀 주면 패션 서사가 훨씬 풍성해질 거예요!';
         }
-        if (g && ((g.photoTotalFlashes || 0) >= 6 || (g.photoBestCrowdScore || 0) >= 60)) return '파파라치 플래시와 관중의 환호 속에서도 교감 에너지가 압도적이었어요!';
-        if (val >= 58) return '마음이 통하는 따뜻한 기운이 여기까지 전해져요!';
-        if (val >= 28) return '작품과 나눈 교감의 흔적이 표정에 잘 묻어납니다~';
-        return '조금 더 다정하게 이야기를 나누면 서사가 깊어질 거예요!';
+        if (g && ((g.photoTotalFlashes || 0) >= 6 || (g.photoBestCrowdScore || 0) >= 60)) return '파파라치 플래시와 관중들의 뜨거운 환호 속에서도 주인장과 교감하며 뿜어낸 카리스마가 압도적이었어요! 무대 위에서 살아 호흡하는 감정이 그대로 전해집니다.';
+        if (val >= 58) return '눈빛과 미소에 주인장과 나눈 깊은 신뢰의 온기가 고스란히 배어 있네요! 천 년을 건너온 1970년 종이의 진심이 무대 위에서도 생생하게 숨 쉬고 있어요.';
+        if (val >= 28) return '작품과 나눈 다정한 교감의 흔적이 표정에 자연스럽게 묻어납니다. 대화하기 살롱에서 조금 더 마음을 나누고 무대에 오르면 감정이 한층 풍부해질 거예요.';
+        return '표정과 시선에서 아직 주인장과의 교감이 살짝 낯설고 긴장된 느낌이 남아 있어요. 대화하기에서 먼저 다정하게 이야기를 나누면 무대 위 스타성이 살아날 겁니다.';
       },
 
       finalizeAwardRecord: function (art, res) {
@@ -6031,37 +6192,27 @@
         const stepIdx = st.judgingStep;
         const revealedCount = st.revealedCount || 0;
 
-        const rankTone = isPostAward
-          ? { bg: res.badgeBg, col: res.badgeColor, label: res.rankLabel }
-          : {
-              bg: '#FFFDF9',
-              col: '#18141C',
-              label: isJudging
-                ? `${(PROFESSORS_PANEL[Math.max(0, Math.min(2, stepIdx))] && PROFESSORS_PANEL[Math.max(0, Math.min(2, stepIdx))].name) || '교수진'} 심사 중…`
-                : '전시회 출품 대기'
-            };
-
         const trophyIcon = res
           ? (res.rank === 'first' ? '1ST' : (res.rank === 'second' ? '2ND' : (res.rank === 'third' ? '3RD' : 'PASS')))
           : '1970';
+        const shortRankText = res && res.rankLabel
+          ? res.rankLabel.replace(/^(?:1등|2등|3등|꼴찌)\s*·\s*/, '')
+          : '';
+        const awardRankDisplay = res ? `${trophyIcon} · ${shortRankText || res.rankLabel}` : '1970';
+        const cleanAwardTitle = res && res.awardTitle
+          ? res.awardTitle.replace(/^\[[^\]]+\]\s*/, '')
+          : '';
 
         let beamClass = 'is-idle';
         if (isJudging && stepIdx >= 0 && stepIdx <= 2) beamClass = `beam-pos-${stepIdx}`;
         else if (isPostAward) beamClass = 'beam-pos-award';
 
-        const stepItems = [
-          { label: '1. 조형심사', idx: 0 },
-          { label: '2. 스타일심사', idx: 1 },
-          { label: '3. 교감심사', idx: 2 },
-          { label: '4. 상 수여', idx: 3 }
-        ];
-
         const activeProf = (isJudging && stepIdx >= 0 && stepIdx <= 2) ? PROFESSORS_PANEL[stepIdx] : null;
-        let charStageQuote = gp.hubGreet;
+        let charStageQuote = '아이고 주인님! 덩치도 멋도 마음씨도 아주 꽉꽉 채웠구먼유! 이제 저기 앉아 계신 교수님들 앞에 당당히 서서 상장 한 번 타 봅시다유!';
         if (isJudging && activeProf) {
-          charStageQuote = `${activeProf.name}님이 저를 꼼꼼히 살펴보고 계세요… 두근두근!`;
+          charStageQuote = `세상에나, ${activeProf.name} 양반이 나를 뚫어져라 살펴보고 계시구먼유… 가슴이 콩닥콩닥 뛰는구먼유!`;
         } else if (isAwarding && res) {
-          charStageQuote = `'${res.awardTitle}' 상을 직접 건네받고 있어요!`;
+          charStageQuote = `어이구야, '${res.awardTitle}' 상장을 두 손으로 받게 생겼구먼유!`;
         } else if (isCeremony && res) {
           charStageQuote = res.charQuote;
         }
@@ -6072,8 +6223,8 @@
 
             <div class="exh-topbar">
               <div style="display:flex;align-items:center;gap:10px;flex-wrap:wrap;">
-                <span class="sculpt-tag-pill"><span class="tag-dot" style="background:#B82935;"></span>MONGMONG EXHIBITION · 교수님 시상식</span>
-                <span style="font-size:14px;font-weight:800;color:#4A3E5C;">${art.title || '몽몽이'} · 작가 ${art.artist || 'MY STUDIO'}</span>
+                <span class="sculpt-tag-pill"><span class="tag-dot" style="background:#A8382B;"></span>MONGMONG EXHIBITION</span>
+                <span style="font-size:14px;font-weight:800;color:#5E5448;">${art.title || '몽몽이'} · 작가 ${art.artist || 'MY STUDIO'}</span>
               </div>
               <button type="button" class="world-btn" onclick="MongmongWorld.setMode('hub')">← 놀이터에서 더 키우기</button>
             </div>
@@ -6085,25 +6236,11 @@
                 <div class="exh-stage-curtain right" aria-hidden="true"></div>
                 <div class="exh-stage-beam ${beamClass}"></div>
 
-                <div style="position:relative;z-index:6;width:100%;display:flex;align-items:center;justify-content:space-between;gap:8px;flex-wrap:wrap;">
-                  <span class="exh-rank-crown" style="background:${rankTone.bg};color:${rankTone.col};">${rankTone.label}</span>
+                <div style="position:relative;z-index:6;width:100%;display:flex;align-items:center;justify-content:center;gap:8px;min-height:28px;">
                   <div class="exh-wall-banner">FINAL CRITIQUE · JURY PANEL</div>
                   ${(isJudging || isAwarding) ? `
-                    <button type="button" class="world-btn" style="padding:5px 11px;font-size:12px;" onclick="MongmongWorld.Exhibition.skipJudgingAnimation()">건너뛰기</button>
+                    <button type="button" class="world-btn" style="position:absolute;right:0;top:0;padding:5px 11px;font-size:12px;" onclick="MongmongWorld.Exhibition.skipJudgingAnimation()">건너뛰기</button>
                   ` : ''}
-                </div>
-
-                <div class="exh-stage-steps">
-                  ${stepItems.map(item => {
-                    let cls = '';
-                    if (isCeremony) cls = 'is-done';
-                    else if (isAwarding) cls = item.idx < 3 ? 'is-done' : 'is-now';
-                    else if (isJudging) {
-                      if (item.idx < stepIdx) cls = 'is-done';
-                      else if (item.idx === stepIdx) cls = 'is-now';
-                    }
-                    return `<span class="exh-step-pill ${cls}">${item.label}</span>`;
-                  }).join('')}
                 </div>
 
                 <!-- 3인 교수님 실사 인물 종이 콜라주(Paper Cutout) + 심사위원 데스크 & 탁상 소품 -->
@@ -6122,11 +6259,11 @@
                       if (isInspectingThis) {
                         speechHtml = `<div class="exh-prof-speech ${bubbleAlign}">${fmtPulp(this.getProfessorSpeechLine(p, pendingRes))}</div>`;
                       } else if (isAwarding && idx === 0 && res) {
-                        speechHtml = `<div class="exh-prof-speech align-left">${fmtPulp('🎉 ' + res.awardTitle + ' 수상을 진심으로 축하합니다!')}</div>`;
+                        speechHtml = `<div class="exh-prof-speech align-left">${fmtPulp(res.awardTitle + ' 수상을 진심으로 축하합니다! 모듈 겹침과 135° 입체 비례까지 완벽히 증명해 보였군.')}</div>`;
                       } else if (isAwarding && idx === 1) {
-                        speechHtml = `<div class="exh-prof-speech">${fmtPulp('빛나는 조형과 스타일이었어요! 👏')}</div>`;
+                        speechHtml = `<div class="exh-prof-speech">${fmtPulp('1970년대 종이 질감과 3026년 스타일링이 완벽하게 어우러졌어요! 전시장에서 가장 빛나는 룩이었습니다.')}</div>`;
                       } else if (isAwarding && idx === 2) {
-                        speechHtml = `<div class="exh-prof-speech align-right">${fmtPulp('정말 감동적인 몽몽이네요 💖')}</div>`;
+                        speechHtml = `<div class="exh-prof-speech align-right">${fmtPulp('작품과 주인장이 함께 쌓아 온 진심 어린 교감이 정말 감동적이었어요! 오래 기억에 남을 무대였습니다.')}</div>`;
                       }
                       return `
                         <div class="exh-sticker-slot ${slotCls}">
@@ -6171,16 +6308,7 @@
                     <div class="exh-floor-grid-plane"></div>
                     <div class="exh-floor-hazard-tape"></div>
                   </div>
-                  ${isPostAward && res ? `
-                    <div class="exh-trophy-handover ${isAwarding ? 'is-flying' : 'is-landed'}">
-                      <span style="font-size:18px;">${trophyIcon}</span>
-                      <span>${res.rankLabel}</span>
-                    </div>
-                  ` : ''}
                   <canvas id="exhibitionCharCanvas" class="exh-char-canvas" width="760" height="760"></canvas>
-                  <div class="exh-podium-pedestal">
-                    ${isPostAward && res ? `${trophyIcon} ${res.awardTitle}` : (isJudging ? '🔍 EXHIBITION PODIUM · 심사 진행 중' : '🏛️ MONGMONG EXHIBITION PODIUM')}
-                  </div>
                 </div>
 
                 <!-- 하단 대사창: 직각의 코믹스/인쇄 캡션 박스 -->
@@ -6200,12 +6328,13 @@
                 </div>
 
                 ${isPostAward ? `
-                  <div class="exh-award-cert-header rank-${res.rank}">
-                    <div style="min-width:0;">
+                  <div class="exh-award-cert-header is-awarded rank-${res.rank}">
+                    <div class="exh-award-cert-toprow">
                       <span class="exh-award-cert-kicker">OFFICIAL EXHIBITION AWARD · 1970-3026</span>
-                      <h2 class="exh-award-cert-title">${res.awardTitle}</h2>
+                      <span class="exh-award-cert-seal">TROPHY CERT.</span>
                     </div>
-                    <div style="font-family:var(--font-mono);font-size:13px;font-weight:900;padding:5px 8px;border:2px solid #18141C;background:#E2B43B;color:#18141C;flex-shrink:0;">${trophyIcon}</div>
+                    <div class="exh-award-rank-pill rank-${res.rank}">${awardRankDisplay}</div>
+                    <h2 class="exh-award-cert-title is-awarded">${cleanAwardTitle}</h2>
                   </div>
                   <p class="exh-award-cert-summary">${res.summary}</p>
                 ` : `
@@ -6219,7 +6348,7 @@
                             : `'${art.title || '몽몽이'}' 1970-3026 복원 출품 채점표`}
                         </h2>
                       </div>
-                      <div style="font-family:var(--font-mono);font-size:10.5px;font-weight:700;padding:3px 6px;border:2px solid #18141C;background:#E2B43B;color:#18141C;flex-shrink:0;">SHEET</div>
+                      <div style="font-family:var(--font-mono);font-size:10.5px;font-weight:700;padding:3px 6px;border:2px solid #2E2924;background:#E2B43B;color:#2E2924;flex-shrink:0;">SHEET</div>
                     </div>
                     <p class="exh-award-cert-summary" style="margin-top:7px;">
                       ${isJudging
@@ -6326,7 +6455,7 @@
       document.body.appendChild(a);
       a.click();
       a.remove();
-      showToast('📸 화보 스냅 이미지를 저장했습니다!');
+      showToast('화보 스냅 이미지를 저장했구먼유!');
     }
   };
 
