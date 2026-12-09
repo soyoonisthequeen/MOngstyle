@@ -1914,7 +1914,7 @@
       content: '';
       position: absolute;
       bottom: -15px;
-      left: 34px;
+      left: calc(var(--bubble-tail-x, 41px) - 7px);
       width: 14px;
       height: 14px;
       border-radius: 50%;
@@ -1928,7 +1928,7 @@
       content: '';
       position: absolute;
       bottom: -26px;
-      left: 25px;
+      left: calc(var(--bubble-tail-x, 41px) - 5px);
       width: 10px;
       height: 10px;
       border-radius: 50%;
@@ -1941,7 +1941,7 @@
       /* 구름 꼬리 원형 방울 3 (가장 작은 방울) */
       position: absolute;
       bottom: -35px;
-      left: 19px;
+      left: calc(var(--bubble-tail-x, 41px) - 3px);
       width: 6.5px;
       height: 6.5px;
       border-radius: 50%;
@@ -1949,6 +1949,42 @@
       border: 2px solid #2E2924;
       box-shadow: -1px 1.5px 0 #2E2924;
       pointer-events: none;
+    }
+    .studio-char-bubble.tail-to-right::before {
+      left: auto;
+      right: -15px;
+      top: calc(var(--bubble-tail-y, 50%) - 7px);
+      bottom: auto;
+    }
+    .studio-char-bubble.tail-to-right::after {
+      left: auto;
+      right: -26px;
+      top: calc(var(--bubble-tail-y, 50%) - 5px);
+      bottom: auto;
+    }
+    .studio-char-bubble.tail-to-right .studio-bubble-tape-bottom {
+      left: auto;
+      right: -36px;
+      top: calc(var(--bubble-tail-y, 50%) - 3px);
+      bottom: auto;
+    }
+    .studio-char-bubble.tail-to-left::before {
+      left: -15px;
+      right: auto;
+      top: calc(var(--bubble-tail-y, 50%) - 7px);
+      bottom: auto;
+    }
+    .studio-char-bubble.tail-to-left::after {
+      left: -26px;
+      right: auto;
+      top: calc(var(--bubble-tail-y, 50%) - 5px);
+      bottom: auto;
+    }
+    .studio-char-bubble.tail-to-left .studio-bubble-tape-bottom {
+      left: -36px;
+      right: auto;
+      top: calc(var(--bubble-tail-y, 50%) - 3px);
+      bottom: auto;
     }
     .studio-char-bubble.is-visible {
       opacity: 1;
@@ -4297,7 +4333,7 @@
 
     .world-shell {
       position: fixed;
-      top: 0; right: 0; bottom: 104px; left: 0;
+      top: 0; right: 0; bottom: 0; left: 0;
       z-index: 240;
       display: none;
       flex-direction: column;
@@ -5883,6 +5919,13 @@
       box-shadow: var(--contact-shadow-lift);
       transition: transform 0.12s ease, background-color 0.12s ease;
     }
+    .photozone-shutter-center .photozone-pose-btn {
+      width: max-content;
+      max-width: calc(100vw - 32px);
+      padding: 10px 14px;
+      font-size: 13px;
+      white-space: nowrap;
+    }
     .photozone-pose-btn:hover:not(:disabled) {
       transform: translate(-1px, -3px) scale(1.03);
       background: #A8382B;
@@ -6488,7 +6531,7 @@
       min-height: 0;
       overflow-y: auto;
       display: grid;
-      grid-template-columns: repeat(2, minmax(0, 1fr));
+      grid-template-columns: repeat(auto-fit, minmax(220px, 1fr));
       gap: 14px;
       padding: 4px 8px 10px 4px;
       align-content: start;
@@ -10270,6 +10313,10 @@
       pointer-events: none !important;
     }
     .page-curl-nav.is-hidden-overlay .page-curl-btn {
+      pointer-events: none !important;
+    }
+    .page-curl-btn.is-disabled {
+      visibility: hidden;
       pointer-events: none !important;
     }
     .page-curl-btn {
@@ -15469,6 +15516,16 @@
         const clampedTop = Math.max(10, Math.min(m.h - stepH - bh - 18, targetTop));
         bubble.style.left = Math.round(clampedLeft) + 'px';
         bubble.style.top = Math.round(clampedTop) + 'px';
+        const characterCenterX = (b.minX + b.maxX) * 0.5;
+        const characterCenterY = (b.minY + b.maxY) * 0.5;
+        const tailX = Math.max(16, Math.min(bw - 16, characterCenterX - clampedLeft));
+        const tailY = Math.max(16, Math.min(bh - 16, characterCenterY - clampedTop));
+        bubble.style.setProperty('--bubble-tail-x', Math.round(tailX) + 'px');
+        bubble.style.setProperty('--bubble-tail-y', Math.round(tailY) + 'px');
+        const offsetX = characterCenterX - (clampedLeft + bw * 0.5);
+        const offsetY = characterCenterY - (clampedTop + bh * 0.5);
+        bubble.classList.toggle('tail-to-right', Math.abs(offsetX) > Math.abs(offsetY) && offsetX > 0);
+        bubble.classList.toggle('tail-to-left', Math.abs(offsetX) > Math.abs(offsetY) && offsetX < 0);
       },
 
       clampPanPosition: function(x, y) {
@@ -19917,16 +19974,17 @@
       },
 
       stepChannel: function(delta) {
-        const len = this.CHANNELS.length;
-        const next = (this.activeIdx + delta + len) % len;
+        const lastIdx = this.CHANNELS.length - 1;
+        const next = Math.max(0, Math.min(lastIdx, this.activeIdx + delta));
+        if (next === this.activeIdx) return;
         this.selectChannel(next, true);
       },
 
       updateReadoutOnly: function(idx) {
         const len = this.CHANNELS.length;
         const curIdx = ((idx % len) + len) % len;
-        const prevIdx = (curIdx - 1 + len) % len;
-        const nextIdx = (curIdx + 1) % len;
+        const prevIdx = Math.max(0, curIdx - 1);
+        const nextIdx = Math.min(len - 1, curIdx + 1);
         const cur = this.CHANNELS[curIdx] || this.CHANNELS[0];
         const prv = this.CHANNELS[prevIdx] || this.CHANNELS[0];
         const nxt = this.CHANNELS[nextIdx] || this.CHANNELS[0];
@@ -19947,8 +20005,16 @@
         if (curlNextTitle) curlNextTitle.textContent = nxt.short;
         const curlPrevBtn = document.getElementById('pageCurlPrevBtn');
         const curlNextBtn = document.getElementById('pageCurlNextBtn');
-        if (curlPrevBtn) curlPrevBtn.setAttribute('aria-label', '이전 장: ' + prv.label);
-        if (curlNextBtn) curlNextBtn.setAttribute('aria-label', '다음 장: ' + nxt.label);
+        if (curlPrevBtn) {
+          curlPrevBtn.setAttribute('aria-label', '이전 장: ' + prv.label);
+          curlPrevBtn.classList.toggle('is-disabled', curIdx === 0);
+          curlPrevBtn.setAttribute('aria-hidden', curIdx === 0 ? 'true' : 'false');
+        }
+        if (curlNextBtn) {
+          curlNextBtn.setAttribute('aria-label', '다음 장: ' + nxt.label);
+          curlNextBtn.classList.toggle('is-disabled', curIdx === len - 1);
+          curlNextBtn.setAttribute('aria-hidden', curIdx === len - 1 ? 'true' : 'false');
+        }
 
         const tabs = document.querySelectorAll('.ticket-stub-tab');
         tabs.forEach((btn, i) => {
