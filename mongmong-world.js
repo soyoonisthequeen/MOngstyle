@@ -3713,7 +3713,7 @@
       worldEl.style.pointerEvents = 'none';
       worldEl.style.clipPath = `circle(0px at ${ox}px ${oy}px)`;
 
-      if (ringEl) {
+      if (ringEl && typeof ringEl.animate === 'function') {
         ringEl.style.left = ox + 'px';
         ringEl.style.top = oy + 'px';
         ringEl.animate([
@@ -3722,20 +3722,27 @@
         ], { duration: 680, easing: 'cubic-bezier(0.22, 1, 0.36, 1)', fill: 'forwards' });
       }
 
-      const anim = worldEl.animate([
-        { clipPath: `circle(0px at ${ox}px ${oy}px)` },
-        { clipPath: `circle(${maxR}px at ${ox}px ${oy}px)` }
-      ], { duration: 680, easing: 'cubic-bezier(0.22, 1, 0.36, 1)', fill: 'forwards' });
-
       const finish = () => {
-        try { anim.cancel(); } catch (e) {}
         worldEl.style.clipPath = 'none';
         worldEl.style.pointerEvents = 'auto';
         this.isTransitioning = false;
         if (global.GlobalChannelDial) global.GlobalChannelDial.syncFromCurrentState();
       };
-      anim.onfinish = finish;
-      setTimeout(() => { if (this.isTransitioning) finish(); }, 760);
+
+      if (typeof worldEl.animate === 'function') {
+        const anim = worldEl.animate([
+          { clipPath: `circle(0px at ${ox}px ${oy}px)` },
+          { clipPath: `circle(${maxR}px at ${ox}px ${oy}px)` }
+        ], { duration: 680, easing: 'cubic-bezier(0.22, 1, 0.36, 1)', fill: 'forwards' });
+        const safeFinish = () => {
+          try { anim.cancel(); } catch (e) {}
+          finish();
+        };
+        anim.onfinish = safeFinish;
+        setTimeout(() => { if (this.isTransitioning) safeFinish(); }, 760);
+      } else {
+        finish();
+      }
     },
 
     openDirectMode: function (modeName) {
@@ -3775,13 +3782,7 @@
       const maxR = Math.ceil(Math.hypot(Math.max(ox, vw - ox), Math.max(oy, vh - oy))) + 48;
 
       worldEl.style.pointerEvents = 'none';
-      const anim = worldEl.animate([
-        { clipPath: `circle(${maxR}px at ${ox}px ${oy}px)` },
-        { clipPath: `circle(0px at ${ox}px ${oy}px)` }
-      ], { duration: 460, easing: 'cubic-bezier(0.4, 0, 0.2, 1)', fill: 'forwards' });
-
       const finish = () => {
-        try { anim.cancel(); } catch (e) {}
         worldEl.classList.remove('active');
         worldEl.style.clipPath = '';
         worldEl.style.pointerEvents = '';
@@ -3790,8 +3791,21 @@
         if (typeof threeEngine !== 'undefined') threeEngine.onResize();
         if (global.GlobalChannelDial) global.GlobalChannelDial.syncFromCurrentState();
       };
-      anim.onfinish = finish;
-      setTimeout(() => { if (this.isTransitioning) finish(); }, 540);
+
+      if (typeof worldEl.animate === 'function') {
+        const anim = worldEl.animate([
+          { clipPath: `circle(${maxR}px at ${ox}px ${oy}px)` },
+          { clipPath: `circle(0px at ${ox}px ${oy}px)` }
+        ], { duration: 460, easing: 'cubic-bezier(0.4, 0, 0.2, 1)', fill: 'forwards' });
+        const safeFinish = () => {
+          try { anim.cancel(); } catch (e) {}
+          finish();
+        };
+        anim.onfinish = safeFinish;
+        setTimeout(() => { if (this.isTransitioning) safeFinish(); }, 540);
+      } else {
+        finish();
+      }
     },
 
     resetStylingPose: function (reRenderNow) {
@@ -4622,7 +4636,7 @@
 
         paper.innerHTML = `
           <div class="photo-news-masthead">
-            <div class="photo-news-kicker">SPECIAL EXTRA EDITION // NO. 03 · SCENE STEALER 호외</div>
+            <div class="photo-news-kicker">1970 ORIGINAL PRINT · RESTORED 3026 // NO. 03 · SCENE STEALER 호외</div>
             <div class="photo-news-logo">MONGMONG ART DAILY</div>
           </div>
           <div class="photo-news-headline">${headline}</div>
@@ -4638,9 +4652,9 @@
             </div>
           </div>
           <div style="display:flex;gap:10px;flex-wrap:wrap;justify-content:center;padding-top:4px;">
-            <button type="button" class="world-btn primary" onclick="MongmongWorld.setMode('exhibition')">🏆 교수님 시상식 가기</button>
-            <button type="button" class="world-btn mint" onclick="MongmongWorld.Battle.initMatch(MongmongWorld.Battle.state.playerArt, MongmongWorld.Battle.state.rivalArt)">⚡ 다시 시선강탈</button>
-            <button type="button" class="world-btn" onclick="MongmongWorld.setMode('hub')">🏠 광장으로</button>
+            <button type="button" class="world-btn primary" onclick="MongmongWorld.setMode('exhibition')">교수님 시상식 가기</button>
+            <button type="button" class="world-btn mint" onclick="MongmongWorld.Battle.initMatch(MongmongWorld.Battle.state.playerArt, MongmongWorld.Battle.state.rivalArt)">다시 시선강탈</button>
+            <button type="button" class="world-btn" onclick="MongmongWorld.setMode('hub')">광장으로</button>
           </div>
         `;
         modal.classList.add('visible');
@@ -5053,7 +5067,7 @@
           floater.className = 'mag-floating-tear-scrap';
           floater.innerHTML = `
             <div class="mag-floating-tear-inner" style="background:${look.coverBg || '#E88AB0'};width:100%;height:100%;justify-content:space-between;">
-              <div style="font-family:var(--font-display);font-size:13px;color:#C82838;-webkit-text-stroke:2px #FFFDF7;paint-order:stroke fill;text-shadow:1.5px 1.5px 0 #18141C;">${look.masthead || look.index}</div>
+              <div style="font-family:var(--font-display);font-size:13px;color:#C82838;paint-order:stroke fill;-webkit-text-stroke:1.2px #18141C;text-shadow:2px 2px 0 #18141C;letter-spacing:0.04em;word-spacing:0.12em;line-height:1.28;transform:none;">${look.masthead || look.index}</div>
               ${look.scrapSvg}
               <strong style="font-family:var(--font-display);font-size:12px;color:#18141C;background:#FFFDF7;padding:2px 6px;border:1.5px solid #18141C;line-height:1.15;">${look.title}</strong>
               <span style="font-family:var(--font-mono);font-size:8.5px;color:#18141C;background:#EFC438;padding:1px 5px;border:1.5px solid #18141C;font-weight:700;">DROP ON MODEL!</span>
@@ -5151,7 +5165,7 @@
             <div class="mag-studio-caption-bar">
               <div style="display:flex;align-items:center;gap:8px;flex-wrap:wrap;">
                 <span class="mag-pose-pill">${activePose.label}</span>
-                <span style="font-family:var(--font-display);font-size:16px;color:#FFFDF7;paint-order:stroke fill;-webkit-text-stroke:3.5px #18141C;text-shadow:3px 3px 0 #18141C;">
+                <span style="font-family:var(--font-display);font-size:16px;color:#FFFDF7;paint-order:stroke fill;-webkit-text-stroke:2px #18141C;text-shadow:2px 2px 0 #18141C;letter-spacing:0.02em;">
                   ${activeLook ? `${activeLook.masthead} · ${activeLook.title}` : 'ORIGINAL FORM · 스타일 미착용'}
                 </span>
               </div>
@@ -5691,7 +5705,7 @@
             <div class="vn-topbar">
               <div class="vn-topbar-group">
                 <button type="button" class="world-btn" onclick="MongmongWorld.setMode('hub')">← 메인 광장</button>
-                <button type="button" class="world-btn mint" onclick="MongmongWorld.Date.switchUserCharacter()">🎭 내 몽몽 변경</button>
+                <button type="button" class="world-btn mint" onclick="MongmongWorld.Date.switchUserCharacter()">내 몽몽 변경</button>
               </div>
               <div class="vn-topbar-group">
                 <div class="vn-step-pill">
@@ -5761,17 +5775,17 @@
               <div class="vn-result-overlay" id="vnResultOverlay">
                 <div class="vn-result-card">
                   <span class="world-mode-kicker" style="background:${verdict.color};color:#FFFFFF;font-size:13px;padding:5px 14px;">5단계 대화 결과 리포트</span>
-                  <h2 style="font-size:26px;font-weight:900;color:#322942;margin:2px 0;">${verdict.label}</h2>
-                  <div style="font-size:44px;font-weight:900;color:${verdict.color};line-height:1;">${pct >= 100 ? '👑 ' : '♥ '}${pct}%</div>
+                  <h2 style="font-size:26px;font-weight:900;color:#18141C;margin:2px 0;">${verdict.label}</h2>
+                  <div style="font-size:44px;font-weight:900;color:${verdict.color};line-height:1;">${pct}%</div>
                   <div class="vn-affection-track" style="width:240px;height:16px;">
                     <div class="vn-affection-fill" style="width:${pct}%;"></div>
                   </div>
                   <p style="font-size:15px;font-weight:700;color:#4A3E5C;line-height:1.5;max-width:390px;">${verdict.desc}</p>
                   <div style="display:flex;gap:10px;flex-wrap:wrap;justify-content:center;margin-top:6px;">
-                    <button type="button" class="world-btn primary" onclick="MongmongWorld.Date.startNewDate(MongmongWorld.Date.state.char.art)">🔄 다시 대화하기</button>
-                    <button type="button" class="world-btn blue" onclick="MongmongWorld.setMode('exhibition')">🏆 전시회 심사받기</button>
-                    <button type="button" class="world-btn mint" onclick="MongmongWorld.Date.switchUserCharacter()">🎭 다른 내 몽몽 불러오기</button>
-                    <button type="button" class="world-btn" onclick="MongmongWorld.setMode('hub')">🏠 메인 광장으로 돌아가기</button>
+                    <button type="button" class="world-btn primary" onclick="MongmongWorld.Date.startNewDate(MongmongWorld.Date.state.char.art)">다시 대화하기</button>
+                    <button type="button" class="world-btn blue" onclick="MongmongWorld.setMode('exhibition')">전시회 심사받기</button>
+                    <button type="button" class="world-btn mint" onclick="MongmongWorld.Date.switchUserCharacter()">다른 내 몽몽 불러오기</button>
+                    <button type="button" class="world-btn" onclick="MongmongWorld.setMode('hub')">메인 광장으로 돌아가기</button>
                   </div>
                 </div>
               </div>
@@ -6023,15 +6037,15 @@
           ? { bg: res.badgeBg, col: res.badgeColor, label: res.rankLabel }
           : {
               bg: '#FFFDF9',
-              col: '#322942',
+              col: '#18141C',
               label: isJudging
-                ? `${PROFESSORS_PANEL[Math.max(0, Math.min(2, stepIdx))]?.name || '교수진'} 심사 중…`
-                : '🏛️ 전시회 출품 대기'
+                ? `${(PROFESSORS_PANEL[Math.max(0, Math.min(2, stepIdx))] && PROFESSORS_PANEL[Math.max(0, Math.min(2, stepIdx))].name) || '교수진'} 심사 중…`
+                : '전시회 출품 대기'
             };
 
         const trophyIcon = res
-          ? (res.rank === 'first' ? '🏆' : (res.rank === 'second' ? '🥈' : (res.rank === 'third' ? '🥉' : '🌱')))
-          : '🏆';
+          ? (res.rank === 'first' ? '1ST' : (res.rank === 'second' ? '2ND' : (res.rank === 'third' ? '3RD' : 'PASS')))
+          : '1970';
 
         let beamClass = 'is-idle';
         if (isJudging && stepIdx >= 0 && stepIdx <= 2) beamClass = `beam-pos-${stepIdx}`;
@@ -6049,7 +6063,7 @@
         if (isJudging && activeProf) {
           charStageQuote = `${activeProf.name}님이 저를 꼼꼼히 살펴보고 계세요… 두근두근!`;
         } else if (isAwarding && res) {
-          charStageQuote = `와아!! '${res.awardTitle}' 상을 직접 건네받고 있어요! 🎉`;
+          charStageQuote = `'${res.awardTitle}' 상을 직접 건네받고 있어요!`;
         } else if (isCeremony && res) {
           charStageQuote = res.charQuote;
         }
@@ -6060,7 +6074,7 @@
 
             <div class="exh-topbar">
               <div style="display:flex;align-items:center;gap:10px;flex-wrap:wrap;">
-                <span class="sculpt-tag-pill"><span class="tag-dot" style="background:#8F1346;"></span>MONGMONG EXHIBITION · 교수님 시상식</span>
+                <span class="sculpt-tag-pill"><span class="tag-dot" style="background:#B82935;"></span>MONGMONG EXHIBITION · 교수님 시상식</span>
                 <span style="font-size:14px;font-weight:800;color:#4A3E5C;">${art.title || '몽몽이'} · 작가 ${art.artist || 'MY STUDIO'}</span>
               </div>
               <button type="button" class="world-btn" onclick="MongmongWorld.setMode('hub')">← 놀이터에서 더 키우기</button>
@@ -6077,7 +6091,7 @@
                   <span class="exh-rank-crown" style="background:${rankTone.bg};color:${rankTone.col};">${rankTone.label}</span>
                   <div class="exh-wall-banner">FINAL CRITIQUE · JURY PANEL</div>
                   ${(isJudging || isAwarding) ? `
-                    <button type="button" class="world-btn" style="padding:5px 11px;font-size:12px;" onclick="MongmongWorld.Exhibition.skipJudgingAnimation()">⏭️ 건너뛰기</button>
+                    <button type="button" class="world-btn" style="padding:5px 11px;font-size:12px;" onclick="MongmongWorld.Exhibition.skipJudgingAnimation()">건너뛰기</button>
                   ` : ''}
                 </div>
 
@@ -6190,24 +6204,24 @@
                 ${isPostAward ? `
                   <div class="exh-award-cert-header rank-${res.rank}">
                     <div style="min-width:0;">
-                      <span class="exh-award-cert-kicker">OFFICIAL EXHIBITION AWARD</span>
+                      <span class="exh-award-cert-kicker">OFFICIAL EXHIBITION AWARD · 1970-3026</span>
                       <h2 class="exh-award-cert-title">${res.awardTitle}</h2>
                     </div>
-                    <div style="font-size:32px;flex-shrink:0;">${trophyIcon}</div>
+                    <div style="font-family:var(--font-mono);font-size:13px;font-weight:900;padding:5px 8px;border:2px solid #18141C;background:#E2B43B;color:#18141C;flex-shrink:0;">${trophyIcon}</div>
                   </div>
                   <p class="exh-award-cert-summary">${res.summary}</p>
                 ` : `
                   <div>
                     <div class="exh-award-cert-header">
                       <div style="min-width:0;">
-                        <span class="exh-award-cert-kicker">OFFICIAL JURY CRITIQUE SHEET // NO. 2026-01</span>
+                        <span class="exh-award-cert-kicker">OFFICIAL JURY CRITIQUE SHEET // 1970-3026 ARCHIVE</span>
                         <h2 class="exh-award-cert-title">
                           ${isJudging
                             ? `${activeProf ? activeProf.name + '님이 ' : '교수진이 '}작품을 심사 중입니다…`
-                            : `'${art.title || '몽몽이'}' 공식 출품 채점표`}
+                            : `'${art.title || '몽몽이'}' 1970-3026 복원 출품 채점표`}
                         </h2>
                       </div>
-                      <div style="font-size:26px;flex-shrink:0;">📋</div>
+                      <div style="font-family:var(--font-mono);font-size:10.5px;font-weight:700;padding:3px 6px;border:2px solid #18141C;background:#E2B43B;color:#18141C;flex-shrink:0;">SHEET</div>
                     </div>
                     <p class="exh-award-cert-summary" style="margin-top:7px;">
                       ${isJudging
@@ -6261,14 +6275,14 @@
                 <!-- 우측 최하단 직각 티켓/스탬프 액션 버튼 3개 -->
                 ${isCeremony ? `
                   <div class="exh-sheet-actions">
-                    <button type="button" class="exh-ticket-btn primary" onclick="MongmongWorld.Exhibition.startJudging()">🔄 다시 심사받기</button>
-                    <button type="button" class="exh-ticket-btn mint" onclick="MongmongWorld.setMode('hub')">🏠 놀이터에서 더 키우기</button>
-                    <button type="button" class="exh-ticket-btn blue" onclick="MongmongWorld.returnToMuseum()">🖼️ 3D 미술관</button>
+                    <button type="button" class="exh-ticket-btn primary" onclick="MongmongWorld.Exhibition.startJudging()">다시 심사받기</button>
+                    <button type="button" class="exh-ticket-btn mint" onclick="MongmongWorld.setMode('hub')">놀이터에서 더 키우기</button>
+                    <button type="button" class="exh-ticket-btn blue" onclick="MongmongWorld.returnToMuseum()">3D 미술관</button>
                   </div>
                 ` : `
                   <div class="exh-sheet-actions two-cols">
                     <button type="button" class="exh-ticket-btn primary" ${(isJudging || isAwarding) ? 'disabled' : ''} onclick="MongmongWorld.Exhibition.startJudging()">
-                      ${isAwarding ? '🎉 상 수여 중...' : (isJudging ? '⏳ 심사 진행 중...' : '🎓 심사 시작 & 수여')}
+                      ${isAwarding ? '상 수여 중...' : (isJudging ? '심사 진행 중...' : '심사 시작 & 수여')}
                     </button>
                     <button type="button" class="exh-ticket-btn" ${(isJudging || isAwarding) ? 'disabled' : ''} onclick="MongmongWorld.setMode('hub')">← 놀이터로</button>
                   </div>
