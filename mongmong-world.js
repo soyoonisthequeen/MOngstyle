@@ -3477,11 +3477,11 @@
       const depthCls = slotCfg.depth === 'fore' ? 'depth-fore' : 'depth-mid';
       return `
         <div class="world-crowd-cutout ${depthCls} ${photo.polyClass}"
-             style="width:${slotCfg.w}px;height:${slotCfg.h}px;top:${slotCfg.top};left:${slotCfg.left || 'auto'};right:${slotCfg.right || 'auto'};--base-tilt:${slotCfg.tilt}deg;animation-delay:${slotCfg.delay}s;">
+             style="display:none;width:${slotCfg.w}px;height:${slotCfg.h}px;top:${slotCfg.top};left:${slotCfg.left || 'auto'};right:${slotCfg.right || 'auto'};--base-tilt:${slotCfg.tilt}deg;animation-delay:${slotCfg.delay}s;">
           <div class="world-crowd-cutout-orient ${flipCls}">
             <div class="world-crowd-cutout-paper">
               <div class="world-crowd-cutout-clip">
-                <img class="world-crowd-cutout-img" src="${photo.src}" alt="${photo.label} 실사 종이 콜라주" draggable="false" />
+                <img class="world-crowd-cutout-img" src="${photo.src}" alt="${photo.label} 실사 종이 콜라주" draggable="false" onload="var c=this.closest('.world-crowd-cutout');if(c)c.style.display='';" onerror="var c=this.closest('.world-crowd-cutout');if(c)c.style.display='none';" />
                 <div class="world-crowd-cutout-halftone" aria-hidden="true"></div>
               </div>
             </div>
@@ -3492,19 +3492,17 @@
 
     renderExhibitionCrowd: function () {
       const leftSlots = [
-        // 중경: 서서 구경/팔짱 낀 관객 (15~20% 확대 및 중앙 쪽으로 더 겹치게 배치)
-        { photoIdx: 2, depth: 'mid', w: 186, h: 240, top: '3%', left: '6px', tilt: -3.5, delay: 0.1 },
-        { photoIdx: 3, depth: 'mid', w: 200, h: 256, top: '28%', left: '24px', tilt: 2.5, delay: 0.6 },
-        // 전경: 크게 클로즈업된 옆모습/카메라 어깨너머 실루엣
-        { photoIdx: 0, depth: 'fore', w: 262, h: 326, top: '47%', left: '-12px', tilt: 2, delay: 0.3 },
-        { photoIdx: 1, depth: 'fore', w: 230, h: 288, top: '65%', left: '34px', tilt: -2.5, delay: 0.9 }
+        // 슬림 여백 폭(115~165px)에 맞춘 중경·전경 관객 배치
+        { photoIdx: 2, depth: 'mid', w: 124, h: 162, top: '4%', left: '2px', tilt: -3.0, delay: 0.1 },
+        { photoIdx: 3, depth: 'mid', w: 132, h: 170, top: '28%', left: '10px', tilt: 2.0, delay: 0.6 },
+        { photoIdx: 0, depth: 'fore', w: 158, h: 204, top: '49%', left: '-6px', tilt: 1.5, delay: 0.3 },
+        { photoIdx: 1, depth: 'fore', w: 146, h: 186, top: '68%', left: '14px', tilt: -2.0, delay: 0.9 }
       ];
       const rightSlots = [
-        // 우측 여백: 왼쪽(중앙 몽몽이 방향)을 바라보도록 scaleX(-1) 좌우 반전 적용
-        { photoIdx: 3, depth: 'mid', w: 190, h: 246, top: '4%', right: '8px', tilt: 3.5, delay: 0.25 },
-        { photoIdx: 0, depth: 'mid', w: 204, h: 260, top: '27%', right: '26px', tilt: -2.5, delay: 0.75 },
-        { photoIdx: 1, depth: 'fore', w: 262, h: 326, top: '48%', right: '-10px', tilt: -2, delay: 0.45 },
-        { photoIdx: 2, depth: 'fore', w: 238, h: 300, top: '64%', right: '30px', tilt: 2.5, delay: 1.05 }
+        { photoIdx: 3, depth: 'mid', w: 126, h: 164, top: '5%', right: '2px', tilt: 3.0, delay: 0.25 },
+        { photoIdx: 0, depth: 'mid', w: 134, h: 172, top: '27%', right: '10px', tilt: -2.0, delay: 0.75 },
+        { photoIdx: 1, depth: 'fore', w: 158, h: 204, top: '48%', right: '-6px', tilt: -1.5, delay: 0.45 },
+        { photoIdx: 2, depth: 'fore', w: 148, h: 190, top: '67%', right: '12px', tilt: 2.0, delay: 1.05 }
       ];
 
       const leftGutter = document.getElementById('worldGutterCrowdLeft');
@@ -4713,19 +4711,19 @@
             <div class="photozone-flash-overlay" id="photoFlashOverlay" aria-hidden="true"></div>
 
             <!-- 좌·우 하단 파파라치 실루엣 (실사 종이 콜라주 취재진) -->
-            <div class="photozone-paparazzi left crowd-poly-2" id="photoPaparazziLeft" aria-hidden="true">
+            <div class="photozone-paparazzi left crowd-poly-2" id="photoPaparazziLeft" style="display:none;" aria-hidden="true">
               <div class="world-crowd-cutout-paper" style="width:100%;height:100%;">
                 <div class="world-crowd-cutout-clip">
-                  <img class="world-crowd-cutout-img" src="${paparazziSrc}" alt="좌측 파파라치 취재진" draggable="false" />
+                  <img class="world-crowd-cutout-img" src="${paparazziSrc}" alt="좌측 파파라치 취재진" draggable="false" onload="var p=this.closest('.photozone-paparazzi');if(p)p.style.display='';" onerror="var p=this.closest('.photozone-paparazzi');if(p)p.style.display='none';" />
                   <div class="world-crowd-cutout-halftone"></div>
                 </div>
               </div>
               <div class="photozone-paparazzi-flash"></div>
             </div>
-            <div class="photozone-paparazzi right crowd-poly-2" id="photoPaparazziRight" aria-hidden="true">
+            <div class="photozone-paparazzi right crowd-poly-2" id="photoPaparazziRight" style="display:none;" aria-hidden="true">
               <div class="world-crowd-cutout-paper" style="width:100%;height:100%;">
                 <div class="world-crowd-cutout-clip">
-                  <img class="world-crowd-cutout-img" src="${paparazziSrc}" alt="우측 파파라치 취재진" draggable="false" />
+                  <img class="world-crowd-cutout-img" src="${paparazziSrc}" alt="우측 파파라치 취재진" draggable="false" onload="var p=this.closest('.photozone-paparazzi');if(p)p.style.display='';" onerror="var p=this.closest('.photozone-paparazzi');if(p)p.style.display='none';" />
                   <div class="world-crowd-cutout-halftone"></div>
                 </div>
               </div>
@@ -5837,10 +5835,10 @@
         const src = (this.PHOTO_SOURCES && this.PHOTO_SOURCES[profId]) || './public/images/prof1.png';
         const shapeIdx = Number(idx) % 3;
         return `
-          <div class="exh-cutout-shadow cutout-shape-${shapeIdx}">
+          <div class="exh-cutout-shadow cutout-shape-${shapeIdx}" style="display:none;">
             <div class="exh-cutout-paper">
               <div class="exh-cutout-photo-clip">
-                <img class="exh-cutout-img" src="${src}" alt="${profName || '심사위원 교수'} 실사 종이 콜라주" draggable="false"/>
+                <img class="exh-cutout-img" src="${src}" alt="${profName || '심사위원 교수'} 실사 종이 콜라주" draggable="false" onload="var c=this.closest('.exh-cutout-shadow');if(c)c.style.display='';" onerror="var c=this.closest('.exh-cutout-shadow');if(c)c.style.display='none';"/>
                 <div class="exh-cutout-print-fx" aria-hidden="true"></div>
               </div>
             </div>
