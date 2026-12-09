@@ -10,6 +10,7 @@
 
   const WORLD_STORAGE_KEY = 'mongmong_world_state_v4';
   const PALETTE_5 = ['#8F1346', '#E7BEAC', '#1FAB95', '#322942', '#117EAD'];
+  const imageAssetPath = (name) => (global.location && global.location.protocol === 'file:' ? './public/images/' : './images/') + name;
 
   // ── 폴백 상대/소개팅 몽몽이 (7규칙 원본 생성기로 생성) ──
   const FALLBACK_CHALLENGERS = [
@@ -382,10 +383,10 @@
   }
 
   const CROWD_PHOTO_SOURCES = [
-    { id: 'crowd1', src: './public/images/crowd1.png', label: '옆모습 갤러리 관람객', polyClass: 'crowd-poly-1' },
-    { id: 'crowd2', src: './public/images/crowd2.png', label: '카메라/폰 촬영 관람객', polyClass: 'crowd-poly-2' },
-    { id: 'crowd3', src: './public/images/crowd3.png', label: '팔짱 낀 미대 관람객', polyClass: 'crowd-poly-3' },
-    { id: 'crowd4', src: './public/images/crowd4.png', label: '리플렛 든 환호 관람객', polyClass: 'crowd-poly-4' }
+    { id: 'crowd1', src: imageAssetPath('crowd1.png'), label: '옆모습 갤러리 관람객', polyClass: 'crowd-poly-1' },
+    { id: 'crowd2', src: imageAssetPath('crowd2.png'), label: '카메라/폰 촬영 관람객', polyClass: 'crowd-poly-2' },
+    { id: 'crowd3', src: imageAssetPath('crowd3.png'), label: '팔짱 낀 미대 관람객', polyClass: 'crowd-poly-3' },
+    { id: 'crowd4', src: imageAssetPath('crowd4.png'), label: '리플렛 든 환호 관람객', polyClass: 'crowd-poly-4' }
   ];
 
   const PHOTOZONE_RIVAL_LINES = [
@@ -4739,7 +4740,7 @@
         if (!root || !st) return;
 
         const rivals = getPartnerCandidates(st.playerArt.id);
-        const paparazziSrc = (CROWD_PHOTO_SOURCES[1] && CROWD_PHOTO_SOURCES[1].src) || './public/images/crowd2.png';
+        const paparazziSrc = (CROWD_PHOTO_SOURCES[1] && CROWD_PHOTO_SOURCES[1].src) || imageAssetPath('crowd2.png');
         const sp = st.sculptProfile || getSculptSystemProfile(st.playerArt);
         const sweetWidthPct = Math.round(18 + sp.stability * 22);
 
@@ -5972,9 +5973,9 @@
       judgeTimers: [],
       // 추후 원하는 실사 인물 사진(/public/images/prof1.png 등)으로 바로 교체할 수 있는 경로 설정
       PHOTO_SOURCES: {
-        prof_kim: './public/images/prof1.png',
-        prof_park: './public/images/prof2.png',
-        prof_lee: './public/images/prof3.png'
+        prof_kim: imageAssetPath('prof1.png'),
+        prof_park: imageAssetPath('prof2.png'),
+        prof_lee: imageAssetPath('prof3.png')
       },
 
       clearJudgingTimers: function () {
@@ -5994,7 +5995,7 @@
       },
 
       buildProfessorCutoutHTML: function (profId, idx, profName) {
-        const src = (this.PHOTO_SOURCES && this.PHOTO_SOURCES[profId]) || './public/images/prof1.png';
+        const src = (this.PHOTO_SOURCES && this.PHOTO_SOURCES[profId]) || imageAssetPath('prof1.png');
         const shapeIdx = Number(idx) % 3;
         return `
           <div class="exh-cutout-shadow cutout-shape-${shapeIdx}" style="display:none;">
