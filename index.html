@@ -20478,8 +20478,25 @@
       const world = document.getElementById('viewMongmongWorld');
       if (world && world.classList.contains('active')) {
         const mode = world.dataset.worldMode || 'hub';
-        if (mode !== 'hub' && window.MongmongWorld) window.MongmongWorld.setMode('hub');
-        else switchView('studio');
+        if (mode !== 'hub' && window.MongmongWorld) {
+          window.MongmongWorld.setMode('hub');
+        } else {
+          if (window.MongmongWorld) {
+            window.MongmongWorld.isTransitioning = false;
+            if (window.MongmongWorld.Battle && window.MongmongWorld.Battle.cleanup) window.MongmongWorld.Battle.cleanup();
+            if (window.MongmongWorld.MagazineStyling && window.MongmongWorld.MagazineStyling.stopGhostTutorial) window.MongmongWorld.MagazineStyling.stopGhostTutorial();
+            if (window.MongmongWorld.Exhibition && window.MongmongWorld.Exhibition.clearJudgingTimers) window.MongmongWorld.Exhibition.clearJudgingTimers();
+            if (window.MongmongWorld.stopLoop) window.MongmongWorld.stopLoop();
+          }
+          if (window.GlobalChannelDial && typeof window.GlobalChannelDial.selectChannel === 'function') {
+            window.GlobalChannelDial.selectChannel(0, true);
+          } else {
+            world.classList.remove('active');
+            world.style.clipPath = '';
+            world.style.pointerEvents = '';
+            switchView('studio');
+          }
+        }
         return;
       }
       const museum = document.getElementById('view3DMuseum');
