@@ -21,8 +21,12 @@
 
   <style>
     :root {
-      --bg-white: #F7F1E3;
-      --gallery-wall: #EDE2CC;
+      --bg-atelier-dark: #0B0B0F;
+      --bg-atelier-vignette: radial-gradient(circle at 46% 42%, rgba(44, 38, 56, 0.42) 0%, rgba(16, 15, 20, 0.72) 56%, rgba(6, 6, 9, 0.96) 100%);
+      --bg-atelier-grid-x: linear-gradient(rgba(255, 255, 255, 0.048) 1px, transparent 1px);
+      --bg-atelier-grid-y: linear-gradient(90deg, rgba(255, 255, 255, 0.048) 1px, transparent 1px);
+      --bg-white: #0B0B0F;
+      --gallery-wall: #0B0B0F;
       --border-color: #D4C4A8;
       --text-primary: #2E2924;
       --text-secondary: #5E5448;
@@ -82,7 +86,7 @@
     }
 
     body {
-      background-color: var(--gallery-wall);
+      background-color: var(--bg-atelier-dark);
       color: var(--text-primary);
       font-family: var(--font-stack);
       height: 100vh;
@@ -99,7 +103,7 @@
       display: flex;
       flex-direction: column;
       position: relative;
-      background-color: var(--gallery-wall);
+      background-color: var(--bg-atelier-dark);
     }
 
     /* =========================================================================
@@ -110,7 +114,12 @@
       top: 0; right: 0; bottom: 0; left: 0;
       width: 100vw;
       height: 100vh;
-      background: #EDE0C8;
+      background-color: var(--bg-atelier-dark);
+      background-image:
+        var(--bg-atelier-vignette),
+        var(--bg-atelier-grid-x),
+        var(--bg-atelier-grid-y);
+      background-size: 100% 100%, 28px 28px, 28px 28px;
       z-index: 99999;
       overflow: hidden;
       isolation: isolate;
@@ -125,6 +134,9 @@
       width: 100%;
       height: 100%;
       z-index: 1;
+      isolation: isolate;
+      contain: layout paint;
+      will-change: transform;
       filter: contrast(1.2) saturate(0.84) sepia(0.16) brightness(0.99);
     }
     /* 네 모서리 황변 비네팅 (전체 화면 도트 필터 제거) */
@@ -154,11 +166,11 @@
       top: 14px; right: 14px; bottom: 14px; left: 14px;
       z-index: 6;
       pointer-events: none;
-      border: 3px solid #2E2924;
+      border: 2.5px solid rgba(234, 217, 178, 0.78);
       box-shadow:
-        -1.5px 1.5px 0 rgba(0, 174, 239, 0.56),
-        1.5px -1.5px 0 rgba(236, 0, 140, 0.52),
-        inset 0 0 0 2px rgba(255, 253, 249, 0.72);
+        -1.5px 1.5px 0 rgba(0, 174, 239, 0.48),
+        1.5px -1.5px 0 rgba(236, 0, 140, 0.44),
+        inset 0 0 0 2px rgba(246, 239, 224, 0.24);
       display: flex;
       flex-direction: column;
       justify-content: space-between;
@@ -831,7 +843,7 @@
       color: #2D4F73;
     }
 
-    /* ── 엔딩 타이틀 2초 후 날아오는 빈티지 항공우편(Air Mail) 편지 봉투 연출 ── */
+    /* ── 엔딩 타이틀 직후 날아오는 빈티지 항공우편(Air Mail) 편지 봉투 + 배경 블러 연출 ── */
     .opening-airmail-layer {
       position: fixed;
       top: 0; right: 0; bottom: 0; left: 0;
@@ -840,9 +852,25 @@
       display: none;
       align-items: center;
       justify-content: center;
+      background: rgba(11, 11, 15, 0);
+      -webkit-backdrop-filter: blur(0px);
+      backdrop-filter: blur(0px);
+      transition: background 0.36s ease, backdrop-filter 0.36s ease, -webkit-backdrop-filter 0.36s ease;
     }
     .opening-airmail-layer.is-active {
       display: flex;
+      background: rgba(11, 11, 15, 0.72);
+      -webkit-backdrop-filter: blur(12px);
+      backdrop-filter: blur(12px);
+    }
+    .splash-overlay.is-mail-focus .splash-three-wrap,
+    .splash-overlay.is-mail-focus .opening-magazine-cover,
+    .splash-overlay.is-mail-focus .opening-mag-halftone,
+    .splash-overlay.is-mail-focus .opening-mag-grain,
+    .splash-overlay.is-mail-focus .opening-end-title-box {
+      filter: blur(10px) brightness(0.45);
+      opacity: 0.32 !important;
+      transition: filter 0.36s ease, opacity 0.36s ease;
     }
     .opening-airmail-stage {
       position: relative;
@@ -1268,26 +1296,28 @@
     }
 
     /* =========================================================================
-       상단 글로벌 내비게이션 바 — 전시 작업대 인덱스 바
+       플로팅 음소거(BGM) & 뒤로가기 버튼 (상단 바 제거 · 100vh 작업 공간)
        ========================================================================= */
-    .museum-navbar {
-      position: relative;
-      height: 58px;
-      background-color: var(--paper-news);
-      background-image:
-        var(--paper-noise-url),
-        linear-gradient(90deg, #EAD9B2 0%, #DFC99B 55%, #D3B884 100%);
-      border-bottom: 2.5px solid #2E2924;
-      display: flex;
-      align-items: center;
-      justify-content: space-between;
-      padding: 0 clamp(14px, 2vw, 24px);
-      z-index: 100;
-      box-shadow: inset 0 0 18px rgba(102, 68, 30, 0.28), 0 4px 0 #2E2924;
+    .floating-audio-btn {
+      position: fixed;
+      top: 14px;
+      right: 16px;
+      z-index: 1200;
     }
-    .museum-navbar > * {
-      position: relative;
-      z-index: 2;
+    .context-back-btn {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      min-height: 36px;
+      padding: 6px 13px;
+      border: 2px solid #2E2924;
+      background: #EAD9B2;
+      color: #2E2924;
+      box-shadow: -2px 3px 0 #2E2924;
+      font: 900 13px var(--font-editorial);
+      cursor: pointer;
+      flex-shrink: 0;
+      z-index: 1200;
     }
     .brand-wrap {
       display: flex;
@@ -1380,6 +1410,7 @@
       align-items: center;
       gap: 8px;
       flex-shrink: 0;
+      margin-left: auto;
     }
     .btn-replay-intro {
       position: relative;
@@ -1405,6 +1436,13 @@
       background-color: #E2DBD0 !important;
       color: #6B617A !important;
       opacity: 0.9;
+    }
+    .btn-replay-intro.floating-audio-btn,
+    #btnAudioNavbar {
+      position: fixed;
+      top: 14px;
+      right: 16px;
+      z-index: 1200;
     }
 
     .nav-tabs {
@@ -1466,11 +1504,11 @@
       color: #F6EFE0;
     }
 
-    /* ─── 메인 뷰포트 컨테이너 (전체 작업 공간 확보 · 좌우 모서리 페이지 꺾임 내비게이션 사용) ─── */
+    /* ─── 메인 뷰포트 컨테이너 (상단 바 제거 · 100vh 전체 작업 공간 확보) ─── */
     .viewport-container {
       flex: 1;
-      height: calc(100vh - 58px);
-      max-height: calc(100vh - 58px);
+      height: 100vh;
+      max-height: 100vh;
       position: relative;
       overflow: hidden;
     }
@@ -1493,11 +1531,11 @@
       position: relative;
       height: 100%;
       width: 100%;
-      background-color: #0B0B0F;
+      background-color: var(--bg-atelier-dark);
       background-image:
-        radial-gradient(circle at 46% 42%, rgba(44, 38, 56, 0.42) 0%, rgba(16, 15, 20, 0.72) 56%, rgba(6, 6, 9, 0.96) 100%),
-        linear-gradient(rgba(255, 255, 255, 0.048) 1px, transparent 1px),
-        linear-gradient(90deg, rgba(255, 255, 255, 0.048) 1px, transparent 1px);
+        var(--bg-atelier-vignette),
+        var(--bg-atelier-grid-x),
+        var(--bg-atelier-grid-y);
       background-size: 100% 100%, 28px 28px, 28px 28px;
       overflow: hidden;
       --lx: -4px;
@@ -1514,6 +1552,9 @@
       width: 100%;
       height: 100%;
       z-index: 1;
+      isolation: isolate;
+      contain: layout paint;
+      will-change: transform;
       cursor: default;
       touch-action: none;
       filter: contrast(1.15) saturate(0.85) sepia(0.14) brightness(1.0);
@@ -1914,7 +1955,7 @@
       content: '';
       position: absolute;
       bottom: -15px;
-      left: calc(var(--bubble-tail-x, 41px) - 7px);
+      left: var(--studio-tail-x, 34px);
       width: 14px;
       height: 14px;
       border-radius: 50%;
@@ -1928,7 +1969,7 @@
       content: '';
       position: absolute;
       bottom: -26px;
-      left: calc(var(--bubble-tail-x, 41px) - 5px);
+      left: calc(var(--studio-tail-x, 34px) - 9px);
       width: 10px;
       height: 10px;
       border-radius: 50%;
@@ -1941,7 +1982,7 @@
       /* 구름 꼬리 원형 방울 3 (가장 작은 방울) */
       position: absolute;
       bottom: -35px;
-      left: calc(var(--bubble-tail-x, 41px) - 3px);
+      left: calc(var(--studio-tail-x, 34px) - 15px);
       width: 6.5px;
       height: 6.5px;
       border-radius: 50%;
@@ -1950,41 +1991,50 @@
       box-shadow: -1px 1.5px 0 #2E2924;
       pointer-events: none;
     }
-    .studio-char-bubble.tail-to-right::before {
+    .studio-char-bubble.is-tail-left::before {
+      bottom: auto;
+      left: -17px;
+      top: var(--studio-tail-y, 26px);
+      width: 13px;
+      height: 13px;
+    }
+    .studio-char-bubble.is-tail-left::after {
+      bottom: auto;
+      left: -29px;
+      top: calc(var(--studio-tail-y, 26px) + 5px);
+      width: 9px;
+      height: 9px;
+    }
+    .studio-char-bubble.is-tail-left .studio-bubble-tape-bottom {
+      bottom: auto;
+      left: -38px;
+      top: calc(var(--studio-tail-y, 26px) + 10px);
+      width: 6px;
+      height: 6px;
+    }
+    .studio-char-bubble.is-tail-right::before {
+      bottom: auto;
       left: auto;
-      right: -15px;
-      top: calc(var(--bubble-tail-y, 50%) - 7px);
-      bottom: auto;
+      right: -17px;
+      top: var(--studio-tail-y, 26px);
+      width: 13px;
+      height: 13px;
     }
-    .studio-char-bubble.tail-to-right::after {
+    .studio-char-bubble.is-tail-right::after {
+      bottom: auto;
       left: auto;
-      right: -26px;
-      top: calc(var(--bubble-tail-y, 50%) - 5px);
-      bottom: auto;
+      right: -29px;
+      top: calc(var(--studio-tail-y, 26px) + 5px);
+      width: 9px;
+      height: 9px;
     }
-    .studio-char-bubble.tail-to-right .studio-bubble-tape-bottom {
+    .studio-char-bubble.is-tail-right .studio-bubble-tape-bottom {
+      bottom: auto;
       left: auto;
-      right: -36px;
-      top: calc(var(--bubble-tail-y, 50%) - 3px);
-      bottom: auto;
-    }
-    .studio-char-bubble.tail-to-left::before {
-      left: -15px;
-      right: auto;
-      top: calc(var(--bubble-tail-y, 50%) - 7px);
-      bottom: auto;
-    }
-    .studio-char-bubble.tail-to-left::after {
-      left: -26px;
-      right: auto;
-      top: calc(var(--bubble-tail-y, 50%) - 5px);
-      bottom: auto;
-    }
-    .studio-char-bubble.tail-to-left .studio-bubble-tape-bottom {
-      left: -36px;
-      right: auto;
-      top: calc(var(--bubble-tail-y, 50%) - 3px);
-      bottom: auto;
+      right: -38px;
+      top: calc(var(--studio-tail-y, 26px) + 10px);
+      width: 6px;
+      height: 6px;
     }
     .studio-char-bubble.is-visible {
       opacity: 1;
@@ -2838,13 +2888,21 @@
       width: 100%;
       height: 100%;
       position: relative;
-      background: #E0D4BD;
+      background-color: var(--bg-atelier-dark);
+      background-image:
+        var(--bg-atelier-vignette),
+        var(--bg-atelier-grid-x),
+        var(--bg-atelier-grid-y);
+      background-size: 100% 100%, 28px 28px, 28px 28px;
       overflow: hidden;
     }
     #threeCanvasContainer {
       width: 100%;
       height: 100%;
       display: block;
+      isolation: isolate;
+      contain: layout paint;
+      will-change: transform;
       touch-action: none;
       cursor: pointer;
       filter: contrast(1.12) saturate(0.84) sepia(0.16) brightness(0.99);
@@ -3021,9 +3079,25 @@
       pointer-events: none;
       transform-origin: bottom center;
       filter:
+        drop-shadow(0 0 8px rgba(72, 224, 240, 0.34))
         drop-shadow(-6px 8px 0 #2E2924)
-        drop-shadow(0 12px 18px rgba(0, 0, 0, 0.25));
+        drop-shadow(0 16px 20px rgba(0, 0, 0, 0.34));
       transition: transform 0.22s ease;
+    }
+    .exh-hall-visitor::before {
+      content: '';
+      position: absolute;
+      left: 50%;
+      bottom: -8px;
+      width: 78%;
+      height: 18px;
+      transform: translateX(-50%);
+      border-radius: 50%;
+      border: 1.5px dashed rgba(86, 228, 245, 0.62);
+      background: radial-gradient(ellipse at center, rgba(86, 228, 245, 0.28) 0%, rgba(214, 96, 198, 0.10) 58%, transparent 74%);
+      box-shadow: 0 0 12px rgba(86, 228, 245, 0.28);
+      pointer-events: none;
+      z-index: 0;
     }
     .exh-hall-visitor * {
       pointer-events: none !important;
@@ -3064,9 +3138,9 @@
       width: 100%;
       height: 100%;
       object-fit: cover;
-      object-position: center 12%;
+      object-position: center 8%;
       display: block;
-      filter: contrast(1.18) saturate(0.78) sepia(0.12) brightness(1.02);
+      filter: contrast(1.18) saturate(0.84) sepia(0.10) brightness(1.03);
     }
     .exh-visitor-halftone {
       position: absolute;
@@ -3075,13 +3149,27 @@
       background-size: 5px 5px;
       mix-blend-mode: multiply;
     }
+    .exh-visitor-halftone::after {
+      content: '';
+      position: absolute;
+      top: 0; right: 0; bottom: 0; left: 0;
+      background: linear-gradient(180deg, transparent 0%, rgba(86, 228, 245, 0.14) 48%, rgba(232, 92, 198, 0.10) 52%, transparent 100%);
+      background-size: 100% 220%;
+      animation: alienHoloScanSweep 6.5s linear infinite;
+      pointer-events: none;
+    }
+    @keyframes alienHoloScanSweep {
+      0%   { background-position: 0 -110%; opacity: 0.25; }
+      50%  { opacity: 0.65; }
+      100% { background-position: 0 210%; opacity: 0.25; }
+    }
     .exh-hall-visitor.is-walking .exh-visitor-paper,
     .exh-hall-visitor.is-walking .exh-visitor-clip {
-      clip-path: polygon(31% 9%, 48% 10%, 50% 24%, 57% 43%, 57% 58%, 51% 76%, 63% 97%, 15% 95%, 16% 54%, 22% 25%);
+      clip-path: polygon(22% 3%, 58% 3%, 72% 16%, 76% 38%, 82% 54%, 72% 76%, 78% 97%, 14% 96%, 12% 56%, 16% 24%);
     }
     .exh-hall-visitor.is-thinking .exh-visitor-paper,
     .exh-hall-visitor.is-thinking .exh-visitor-clip {
-      clip-path: polygon(43% 9%, 60% 11%, 62% 25%, 67% 39%, 62% 58%, 68% 96%, 38% 96%, 36% 58%, 30% 49%, 35% 25%);
+      clip-path: polygon(26% 3%, 64% 3%, 76% 18%, 80% 40%, 74% 62%, 78% 97%, 20% 97%, 20% 60%, 16% 38%, 22% 18%);
     }
     .exh-visitor-state-pill {
       position: absolute;
@@ -4353,12 +4441,12 @@
       --w-sy-sm: 4px;
       --w-hx: 14%;
       --w-hy: 12%;
-      background:
-        linear-gradient(rgba(46, 41, 36, 0.04) 1px, transparent 1px) 0 0 / 28px 28px,
-        linear-gradient(90deg, rgba(46, 41, 36, 0.04) 1px, transparent 1px) 0 0 / 28px 28px,
-        radial-gradient(circle at 14% 18%, rgba(168, 120, 62, 0.24) 0%, transparent 42%),
-        radial-gradient(circle at 86% 80%, rgba(120, 82, 36, 0.18) 0%, transparent 44%),
-        linear-gradient(158deg, #EAD9B2 0%, #DFC99B 58%, #D3B884 100%);
+      background-color: var(--bg-atelier-dark);
+      background-image:
+        var(--bg-atelier-vignette),
+        var(--bg-atelier-grid-x),
+        var(--bg-atelier-grid-y);
+      background-size: 100% 100%, 28px 28px, 28px 28px;
       color: var(--w-ink);
       overflow: hidden;
       font-family: var(--font-stack);
@@ -4377,7 +4465,7 @@
       font-size: 10.5px;
       font-weight: 800;
       letter-spacing: 0.10em;
-      color: rgba(44, 35, 57, 0.42);
+      color: rgba(234, 217, 178, 0.42);
       pointer-events: none;
       z-index: 2;
     }
@@ -4412,15 +4500,28 @@
     }
 
     .world-topbar {
-      position: relative;
-      height: 58px;
-      flex-shrink: 0;
-      padding: 10px 28px 0;
-      display: flex;
-      align-items: center;
-      justify-content: flex-end;
-      gap: 16px;
-      z-index: 20;
+      position: fixed;
+      top: 0;
+      left: 0;
+      right: 0;
+      height: 0;
+      padding: 0;
+      pointer-events: none;
+      z-index: 1200;
+    }
+    .world-context-back {
+      position: fixed;
+      top: 14px;
+      left: 16px;
+      z-index: 1200;
+      pointer-events: auto;
+    }
+    #btnAudioWorld {
+      position: fixed;
+      top: 14px;
+      right: 16px;
+      z-index: 1200;
+      pointer-events: auto;
     }
     .world-brand {
       display: flex;
@@ -4527,42 +4628,50 @@
     }
 
     .world-stage-body {
-      flex: 1;
-      height: calc(100vh - 58px);
-      max-height: calc(100vh - 58px);
+      flex: 1 1 auto;
+      height: 100vh;
+      max-height: 100vh;
+      min-height: 0;
       position: relative;
       z-index: 10;
+      display: flex;
+      flex-direction: column;
+      box-sizing: border-box;
       overflow-y: auto;
       overflow-x: hidden;
-      padding: 6px clamp(135px, 12.5vw, 185px) 46px;
+      -webkit-overflow-scrolling: touch;
+      padding: 48px clamp(135px, 12.5vw, 185px) 28px;
       filter: contrast(1.15) saturate(0.85) sepia(0.14) brightness(1.0);
     }
     .world-screen {
       position: relative;
       z-index: 10;
       display: none;
+      flex: 1 1 auto;
       width: 100%;
-      height: 100%;
-      min-height: 0;
+      min-height: 100%;
+      height: auto;
       animation: worldFadeUp 0.34s cubic-bezier(0.22, 1, 0.36, 1);
     }
     .world-screen.active {
       display: flex;
-      align-items: stretch;
-      justify-content: center;
-    }
-    #worldScreen-hub.active {
       flex-direction: column;
       align-items: center;
-      justify-content: center;
-      gap: 0;
+      justify-content: flex-start;
+    }
+    #worldScreen-hub.active .world-hub-layout,
+    #worldScreen-battle.active .world-photozone-layout,
+    #worldScreen-styling.active .mag-styling-shell,
+    #worldScreen-date.active .vn-date-stage,
+    #worldScreen-exhibition.active .world-exhibition-layout {
+      margin: auto 0;
     }
     @keyframes worldFadeUp {
       from { opacity: 0; transform: translateY(10px) scale(0.985); }
       to { opacity: 1; transform: translateY(0) scale(1); }
     }
 
-    /* ── 1. Hub (놀이공간 메인 — 8090 <선데이 서울> 주간지 표지 스타일) ── */
+    /* ── 1. Hub (놀이공간 통합 중앙 대시보드 — 원형 무대 1.2배 확대 + 하단 통합 배너 + 아크 티켓 탭) ── */
     .world-hub-layout {
       position: relative;
       z-index: 12;
@@ -4570,30 +4679,38 @@
       max-width: 100%;
       height: 100%;
       margin: 0 auto;
-      display: grid;
-      grid-template-columns: minmax(0, 0.96fr) minmax(0, 1.04fr);
-      gap: clamp(12px, 1.8vw, 24px);
+      display: flex;
+      flex-direction: column;
       align-items: center;
-      justify-items: center;
-      padding: 0;
+      justify-content: center;
+      gap: 10px;
+      padding: 6px 0 10px;
+    }
+    .world-hub-centerpiece {
+      position: relative;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+      width: 100%;
     }
     .world-room-card {
       position: relative;
       background: radial-gradient(circle at 50% 48%, #FFFFFF 0%, var(--w-card) 72%, var(--w-inset) 135%);
       border: 4px solid #2E2924;
       border-radius: 50%;
-      width: clamp(300px, 44vh, 400px);
-      height: clamp(300px, 44vh, 400px);
-      max-width: 94vw;
+      width: clamp(360px, 50vh, 480px);
+      height: clamp(360px, 50vh, 480px);
+      max-width: 92vw;
       margin: 0 auto;
-      box-shadow: var(--w-sx) var(--w-sy) 0 #2E2924;
-      padding: 16px 22px 44px;
+      box-shadow: var(--w-sx) var(--w-sy) 0 #2E2924, 0 0 36px rgba(234, 217, 178, 0.14);
+      padding: 18px 24px 56px;
       display: flex;
       flex-direction: column;
       align-items: center;
       justify-content: center;
-      gap: 4px;
-      transition: box-shadow 0.16s ease;
+      gap: 6px;
+      transition: box-shadow 0.16s ease, transform 0.2s ease;
     }
     .world-hub-arc-svg {
       position: absolute;
@@ -4750,11 +4867,188 @@
     .world-hub-canvas {
       position: relative;
       z-index: 2;
-      width: clamp(136px, 18.5vh, 186px);
-      height: clamp(136px, 18.5vh, 186px);
+      width: clamp(162px, 22.5vh, 224px);
+      height: clamp(162px, 22.5vh, 224px);
       max-width: 100%;
       cursor: pointer;
       transition: transform 0.25s cubic-bezier(0.22, 1.4, 0.36, 1);
+    }
+
+    /* ── 원형 무대 하단 통합 액션 카드/배너 ([번호/타이틀] + [한 줄 설명] + [입장하기 ↗]) ── */
+    .hub-stage-banner-wrap {
+      position: relative;
+      z-index: 24;
+      margin-top: -54px;
+      width: clamp(380px, 46vw, 570px);
+      max-width: 92vw;
+    }
+    .hub-stage-banner-card {
+      position: relative;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 14px;
+      background-color: #FAF2DF;
+      background-image: var(--paper-noise-url);
+      border: 3px solid #2E2924;
+      outline: 1.5px dashed rgba(46, 41, 36, 0.35);
+      outline-offset: -5px;
+      padding: 11px 16px;
+      box-shadow: -5px 6px 0 #2E2924, 0 14px 28px rgba(0, 0, 0, 0.56);
+    }
+    .hub-banner-copy {
+      display: flex;
+      flex-direction: column;
+      align-items: flex-start;
+      gap: 4px;
+      min-width: 0;
+      flex: 1 1 auto;
+    }
+    .hub-banner-head {
+      display: flex;
+      align-items: center;
+      gap: 8px;
+      flex-wrap: wrap;
+    }
+    .hub-banner-no {
+      padding: 2px 8px;
+      background: #A8382B;
+      color: #F6EFE0;
+      border: 2px solid #2E2924;
+      font-family: var(--font-mono);
+      font-size: 10.5px;
+      font-weight: 700;
+      letter-spacing: 0.06em;
+      white-space: nowrap;
+    }
+    .hub-banner-title {
+      font-family: var(--font-display);
+      font-size: clamp(17px, 1.45vw, 22px);
+      font-weight: 900;
+      color: #2E2924;
+      letter-spacing: -0.01em;
+      line-height: 1.18;
+      word-break: keep-all;
+    }
+    .hub-banner-desc {
+      margin: 0;
+      font-family: var(--font-editorial);
+      font-size: clamp(12px, 1vw, 13.5px);
+      font-weight: 800;
+      color: #463D34;
+      line-height: 1.36;
+      word-break: keep-all;
+    }
+    .hub-stage-banner-card .hub-pulp-enter-btn {
+      width: auto;
+      flex-shrink: 0;
+      padding: 11px 20px;
+      font-size: 16.5px;
+      white-space: nowrap;
+    }
+
+    /* ── 무대 하단 곡선을 따라 부채꼴(Arc)로 배치된 4개 티켓/핀업 탭 ── */
+    .hub-arc-tabs-rail {
+      position: relative;
+      z-index: 22;
+      display: flex;
+      align-items: flex-start;
+      justify-content: center;
+      gap: clamp(8px, 1.2vw, 16px);
+      padding: 6px 8px 4px;
+      max-width: 96vw;
+    }
+    .hub-arc-tab {
+      position: relative;
+      display: inline-flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+      gap: 3px;
+      min-width: clamp(92px, 9vw, 122px);
+      padding: 8px 12px 9px;
+      border: 2px solid rgba(234, 217, 178, 0.36);
+      background: #221F27;
+      color: #CFC3AC;
+      font-family: var(--font-display);
+      font-size: clamp(13px, 1.08vw, 15px);
+      font-weight: 900;
+      cursor: pointer;
+      opacity: 0.85;
+      box-shadow: 0 4px 0 #0B0B0F, 0 8px 14px rgba(0, 0, 0, 0.45);
+      transform: translateY(var(--arc-y, 0px)) rotate(var(--arc-rot, 0deg));
+      transition: transform 0.2s cubic-bezier(0.22, 1.4, 0.36, 1), background-color 0.16s ease, color 0.16s ease, opacity 0.16s ease, box-shadow 0.16s ease;
+    }
+    .hub-arc-tab::before {
+      content: '';
+      position: absolute;
+      top: 4px;
+      left: 50%;
+      width: 7px;
+      height: 7px;
+      transform: translateX(-50%);
+      border-radius: 50%;
+      background: #141318;
+      border: 1.5px solid rgba(234, 217, 178, 0.45);
+    }
+    .hub-arc-tab .arc-no {
+      margin-top: 6px;
+      padding: 1px 6px;
+      background: rgba(234, 217, 178, 0.16);
+      color: #D8B052;
+      font-family: var(--font-mono);
+      font-size: 9.5px;
+      font-weight: 700;
+      letter-spacing: 0.06em;
+    }
+    .hub-arc-tab .arc-label {
+      line-height: 1.15;
+      letter-spacing: -0.01em;
+      white-space: nowrap;
+    }
+    .hub-arc-tab:hover:not(.active) {
+      opacity: 0.96;
+      background: #2D2933;
+      color: #FAF2DF;
+      transform: translateY(calc(var(--arc-y, 0px) - 4px)) rotate(var(--arc-rot, 0deg)) scale(1.03);
+    }
+    .hub-arc-tab.active {
+      background-color: #FAF2DF;
+      background-image: var(--paper-noise-url);
+      color: #2E2924;
+      border: 3px solid #2E2924;
+      opacity: 1;
+      z-index: 6;
+      box-shadow: -3px 5px 0 #2E2924, 0 0 18px rgba(214, 172, 78, 0.46);
+      transform: translateY(calc(var(--arc-y, 0px) - 10px)) rotate(var(--arc-rot, 0deg)) scale(1.09);
+    }
+    .hub-arc-tab.active::before {
+      background: #A8382B;
+      border-color: #2E2924;
+    }
+    .hub-arc-tab.active .arc-no {
+      background: #D6AC4E;
+      color: #2E2924;
+      border: 1.5px solid #2E2924;
+    }
+    @media (max-width: 720px) {
+      .hub-stage-banner-card {
+        flex-direction: column;
+        align-items: stretch;
+        text-align: center;
+      }
+      .hub-banner-copy {
+        align-items: center;
+      }
+      .hub-arc-tabs-rail {
+        flex-wrap: wrap;
+        gap: 8px;
+      }
+      .hub-arc-tab,
+      .hub-arc-tab.active {
+        transform: none;
+        min-width: 112px;
+      }
     }
 
     /* ── 전시장 관중석 (몽몽이 놀이터 광장 하단 관객석 + 활동 화면 양쪽 날개 관중) ── */
@@ -4767,7 +5061,17 @@
       z-index: 2;
       pointer-events: none;
       overflow: hidden;
+      opacity: 0.42;
+      filter: brightness(0.56) saturate(0.70);
       transition: transform 0.3s ease, opacity 0.25s ease;
+    }
+    .world-gutter-crowd::after {
+      content: '';
+      position: absolute;
+      top: 0; right: 0; bottom: 0; left: 0;
+      background: linear-gradient(180deg, rgba(11, 11, 15, 0.24) 0%, rgba(11, 11, 15, 0.42) 100%);
+      pointer-events: none;
+      z-index: 6;
     }
     .world-gutter-crowd * {
       pointer-events: none !important;
@@ -4783,8 +5087,9 @@
       position: absolute;
       transform-origin: bottom center;
       filter:
+        drop-shadow(0 0 7px rgba(86, 228, 245, 0.28))
         drop-shadow(5px 7px 0 rgba(46, 41, 36, 0.86))
-        drop-shadow(0 12px 18px rgba(0, 0, 0, 0.28));
+        drop-shadow(0 14px 18px rgba(0, 0, 0, 0.34));
       animation: worldCrowdCutoutIdle 3.2s steps(2, end) infinite;
       will-change: transform;
     }
@@ -4825,10 +5130,10 @@
       width: 100%;
       height: 100%;
       object-fit: cover;
-      object-position: center top;
+      object-position: center 8%;
       display: block;
-      /* 잡지/신문 오리기 레트로 팝아트 빈티지 인쇄 톤 */
-      filter: contrast(1.22) saturate(0.74) sepia(0.14) brightness(1.03);
+      /* 잡지/신문 오리기 레트로 팝아트 빈티지 인쇄 톤 + 외계 색조 선명도 유지 */
+      filter: contrast(1.20) saturate(0.84) sepia(0.11) brightness(1.03);
     }
     .world-crowd-cutout-halftone {
       position: absolute;
@@ -4840,22 +5145,31 @@
       background-size: 5px 5px, 100% 100%;
       mix-blend-mode: multiply;
     }
-    /* 가위질 불규칙 각진 다각형 클립패스 (인물 실루엣별 4종) */
+    .world-crowd-cutout-halftone::after {
+      content: '';
+      position: absolute;
+      top: 0; right: 0; bottom: 0; left: 0;
+      background: linear-gradient(180deg, transparent 0%, rgba(86, 228, 245, 0.12) 50%, transparent 100%);
+      background-size: 100% 240%;
+      animation: alienHoloScanSweep 8s linear infinite;
+      pointer-events: none;
+    }
+    /* 가위질 불규칙 각진 다각형 클립패스 (3026 외계 더듬이·지느러미·드론 카메라 여유 확보) */
     .crowd-poly-1 .world-crowd-cutout-paper,
     .crowd-poly-1 .world-crowd-cutout-clip {
-      clip-path: polygon(45% 17%, 63% 19%, 73% 33%, 76% 45%, 71% 56%, 80% 71%, 88% 98%, 18% 98%, 21% 67%, 29% 54%, 21% 37%, 28% 22%);
+      clip-path: polygon(16% 5%, 64% 4%, 84% 18%, 92% 44%, 88% 66%, 88% 98%, 12% 98%, 14% 62%, 10% 34%);
     }
     .crowd-poly-2 .world-crowd-cutout-paper,
     .crowd-poly-2 .world-crowd-cutout-clip {
-      clip-path: polygon(38% 19%, 55% 21%, 62% 33%, 73% 28%, 76% 43%, 79% 64%, 73% 98%, 26% 98%, 23% 66%, 24% 48%, 31% 40%, 28% 26%);
+      clip-path: polygon(14% 4%, 66% 3%, 94% 24%, 95% 58%, 84% 78%, 78% 98%, 12% 98%, 10% 56%, 14% 24%);
     }
     .crowd-poly-3 .world-crowd-cutout-paper,
     .crowd-poly-3 .world-crowd-cutout-clip {
-      clip-path: polygon(45% 16%, 59% 20%, 63% 33%, 60% 43%, 72% 52%, 78% 64%, 73% 98%, 28% 98%, 26% 64%, 26% 44%, 38% 38%, 38% 23%);
+      clip-path: polygon(18% 4%, 68% 3%, 88% 20%, 90% 48%, 88% 74%, 84% 98%, 14% 98%, 12% 64%, 14% 28%);
     }
     .crowd-poly-4 .world-crowd-cutout-paper,
     .crowd-poly-4 .world-crowd-cutout-clip {
-      clip-path: polygon(53% 11%, 70% 15%, 72% 31%, 64% 43%, 88% 49%, 86% 63%, 63% 67%, 59% 98%, 17% 98%, 14% 68%, 24% 43%, 38% 32%, 43% 17%);
+      clip-path: polygon(16% 3%, 74% 3%, 92% 18%, 94% 48%, 84% 72%, 76% 98%, 12% 98%, 12% 56%, 14% 24%);
     }
     .world-crowd-cutout.is-cutout-nodding {
       animation: worldCrowdCutoutNod 0.56s steps(4, end) 2 !important;
@@ -4884,16 +5198,17 @@
       .world-gutter-crowd.gutter-right { transform: translateX(16px) scale(0.8); transform-origin: right bottom; }
       .world-hub-layout {
         align-items: center;
-        padding-top: 4px;
-        gap: 12px;
+        justify-content: center;
+        padding-top: 2px;
+        gap: 8px;
       }
       .world-room-card {
-        width: clamp(290px, 42vh, 380px);
-        height: clamp(290px, 42vh, 380px);
+        width: clamp(340px, 48vh, 420px);
+        height: clamp(340px, 48vh, 420px);
         margin-top: 0;
         justify-content: center;
-        padding: 14px 18px 38px;
-        gap: 3px;
+        padding: 14px 20px 50px;
+        gap: 4px;
       }
       .world-room-card .sculpt-tag-pill {
         font-size: 11.5px;
@@ -4901,14 +5216,17 @@
       }
       .world-room-bubble {
         padding: 7px 12px;
-        font-size: 14px;
-        line-height: 1.22;
+        font-size: 13.5px;
+        line-height: 1.24;
         margin-top: 2px;
-        margin-bottom: 20px;
+        margin-bottom: 18px;
       }
       .world-hub-canvas {
-        width: clamp(132px, 17.5vh, 174px);
-        height: clamp(132px, 17.5vh, 174px);
+        width: clamp(150px, 21vh, 196px);
+        height: clamp(150px, 21vh, 196px);
+      }
+      .hub-stage-banner-wrap {
+        margin-top: -46px;
       }
       .world-exhibition-layout {
         width: 100%;
@@ -4959,54 +5277,6 @@
       100% { opacity: 0; transform: translate(-50%, -56px) scale(0.92); }
     }
     .world-hub-canvas:hover { transform: scale(1.04) translateY(-4px); }
-    .world-char-switcher {
-      position: relative;
-      z-index: 3;
-      display: flex;
-      gap: 6px;
-      flex-wrap: wrap;
-      justify-content: center;
-      max-width: 82%;
-      max-height: 82px;
-      overflow-y: auto;
-      padding: 2px 6px 4px;
-    }
-    .world-char-chip {
-      position: relative;
-      border: 1px solid rgba(36, 28, 44, 0.32);
-      background-color: var(--paper-cream);
-      background-image: var(--paper-noise-url);
-      color: #3A332C;
-      border-radius: 2px;
-      padding: 5px 12px 5px 22px;
-      margin-left: 0;
-      font-size: 12.5px;
-      font-weight: 800;
-      white-space: nowrap;
-      flex-shrink: 0;
-      cursor: pointer;
-      box-shadow: 0 2px 6px rgba(26, 20, 32, 0.16);
-      font-family: inherit;
-      transition: transform 0.16s ease, background-color 0.16s ease;
-    }
-    .world-char-chip:hover { transform: translateY(-2px); background: #F5ECE2; }
-    .world-char-chip::before {
-      content: '';
-      position: absolute;
-      left: 11px;
-      top: 50%;
-      transform: translateY(-50%);
-      width: 10px;
-      height: 10px;
-      border-radius: 50%;
-      background: #2D4F73;
-    }
-    .world-char-chip.active {
-      background: #356B5F;
-      color: #F6EFE0;
-      z-index: 4;
-    }
-    .world-char-chip.active::before { background: #FFFFFF; }
 
     /* ── 허브 우측: 책갈피로 넘기는 60~70s 세로형 2:3 펄프 매거진 스택 (4장) ── */
     .world-pulp-book-wrap {
@@ -5201,44 +5471,27 @@
       border-top: 2px dashed rgba(46, 41, 36, 0.36);
       display: flex;
       align-items: center;
-      justify-content: space-between;
-      gap: 10px;
-      flex-wrap: wrap;
+      justify-content: center;
     }
     .hub-pulp-enter-btn {
-      padding: 10px 22px;
+      width: 100%;
+      padding: 13px 22px;
       border: 3px solid #2E2924;
-      background: #D6AC4E;
-      color: #2E2924;
+      background: #A8382B;
+      color: #F6EFE0;
       font-family: var(--font-comic);
-      font-size: 19px;
-      letter-spacing: 0.04em;
-      box-shadow: 4px 4px 0 #2E2924;
+      font-size: 21px;
+      letter-spacing: 0.05em;
+      text-align: center;
+      box-shadow: -4px 5px 0 #2E2924;
       cursor: pointer;
       transition: transform 0.16s ease, box-shadow 0.16s ease, background-color 0.16s ease;
     }
     .hub-pulp-enter-btn:hover {
-      background: #A8382B;
-      color: #F6EFE0;
-      transform: translate(-2px, -2px);
-      box-shadow: 6px 6px 0 #2E2924;
-    }
-    .hub-pulp-flip-btn {
-      padding: 7px 12px;
-      border: 2px solid #2E2924;
-      background: #F2E7D0;
+      background: #D6AC4E;
       color: #2E2924;
-      font-family: var(--font-mono);
-      font-size: 11px;
-      font-weight: 700;
-      cursor: pointer;
-      box-shadow: 2px 2px 0 #2E2924;
-      transition: transform 0.15s ease, background-color 0.15s ease;
-    }
-    .hub-pulp-flip-btn:hover {
-      background: #2E2924;
-      color: #D8B052;
-      transform: translateY(-2px);
+      transform: translate(-2px, -2px);
+      box-shadow: -6px 7px 0 #2E2924;
     }
 
     /* 우측 바깥 테두리 4개 물리적 종이 책갈피 탭 (세로 연장 매거진과 높이 정렬) */
@@ -5335,7 +5588,7 @@
       display: none;
       align-items: center;
       justify-content: center;
-      padding: 20px;
+      padding: 12px;
     }
     .world-photozone-modal.visible { display: flex; }
 
@@ -5447,7 +5700,7 @@
       border: 2.5px solid #2E2924;
       box-shadow: -3px 4px 0 #2E2924;
       min-height: 0;
-      overflow-y: auto;
+      overflow: hidden;
     }
     .photozone-wing-header {
       padding: 4px 8px;
@@ -5906,29 +6159,24 @@
       box-shadow: 0 0 22px #D6AC4E;
     }
     .photozone-pose-btn {
-      padding: 12px 24px;
+      padding: 15px 28px;
       border-radius: 2px;
-      border: 2px solid #2E2924;
+      border: 3px solid #2E2924;
       background: #A8382B;
       color: #F6EFE0;
-      font-family: inherit;
-      font-size: 16px;
+      font-family: var(--font-comic);
+      font-size: 20px;
       font-weight: 900;
-      letter-spacing: 0.04em;
+      letter-spacing: 0.05em;
       cursor: pointer;
-      box-shadow: var(--contact-shadow-lift);
-      transition: transform 0.12s ease, background-color 0.12s ease;
-    }
-    .photozone-shutter-center .photozone-pose-btn {
-      width: max-content;
-      max-width: calc(100vw - 32px);
-      padding: 10px 14px;
-      font-size: 13px;
-      white-space: nowrap;
+      box-shadow: -5px 6px 0 #2E2924;
+      transition: transform 0.12s ease, background-color 0.12s ease, box-shadow 0.12s ease;
     }
     .photozone-pose-btn:hover:not(:disabled) {
-      transform: translate(-1px, -3px) scale(1.03);
-      background: #A8382B;
+      transform: translate(-2px, -3px) scale(1.03);
+      background: #D6AC4E;
+      color: #2E2924;
+      box-shadow: -6px 8px 0 #2E2924;
     }
     .photozone-pose-btn:active:not(:disabled) {
       transform: translateY(2px) scale(0.97);
@@ -6530,10 +6778,12 @@
       flex: 1;
       min-height: 0;
       overflow-y: auto;
+      overflow-x: hidden;
       display: grid;
-      grid-template-columns: repeat(auto-fit, minmax(220px, 1fr));
-      gap: 14px;
-      padding: 4px 8px 10px 4px;
+      grid-template-columns: repeat(2, minmax(0, 1fr));
+      grid-auto-rows: max-content;
+      gap: 18px;
+      padding: 10px 14px 18px 12px;
       align-content: start;
       justify-items: stretch;
     }
@@ -6542,15 +6792,13 @@
     }
     .mag-scrap-slot {
       position: relative;
+      display: block;
       width: 100%;
-      max-width: 100%;
       height: auto;
-      min-height: 230px;
-      aspect-ratio: 3 / 4;
+      min-height: 0;
       border: 2px dashed rgba(46, 41, 36, 0.52);
       background: #D3B884;
       padding: 4px;
-      display: flex;
     }
     .mag-torn-underlay {
       position: absolute;
@@ -6592,16 +6840,17 @@
     .mag-cover-card {
       position: relative;
       width: 100%;
-      height: 100%;
+      height: auto;
+      aspect-ratio: 3 / 4;
       border: 2.5px solid #2E2924;
       box-shadow: 3.5px 4px 0 #2E2924;
-      padding: 9px 10px 8px;
+      padding: 12px;
       cursor: grab;
       touch-action: none;
       display: flex;
       flex-direction: column;
       justify-content: space-between;
-      gap: 6px;
+      gap: 8px;
       overflow: hidden;
       transition: transform 0.16s cubic-bezier(0.22, 1.35, 0.36, 1), box-shadow 0.16s ease, opacity 0.16s ease;
     }
@@ -6616,8 +6865,17 @@
       z-index: 1;
     }
     .mag-cover-card:hover {
-      transform: translate(-2px, -4px) rotate(-1.2deg);
-      box-shadow: 5px 7px 0 #2E2924;
+      transform: translateY(-3px);
+      box-shadow: 4px 7px 0 #2E2924;
+    }
+    .mag-cover-card.is-drag-nudge {
+      animation: magCardDragNudge 0.32s steps(4, end);
+    }
+    @keyframes magCardDragNudge {
+      0%   { transform: translateX(0) rotate(0deg); }
+      25%  { transform: translateX(-5px) rotate(-2deg); }
+      60%  { transform: translateX(4px) rotate(1.5deg); }
+      100% { transform: translateX(0) rotate(0deg); }
     }
     .mag-scrap-slot.is-tearing .mag-cover-card,
     .mag-scrap-slot.is-equipped .mag-cover-card {
@@ -6627,6 +6885,7 @@
     .mag-cover-top {
       position: relative;
       z-index: 2;
+      flex-shrink: 0;
       display: flex;
       align-items: flex-start;
       justify-content: space-between;
@@ -6667,7 +6926,7 @@
     .mag-cover-center {
       position: relative;
       z-index: 2;
-      flex: 1;
+      flex: 1 1 auto;
       min-height: 0;
       display: flex;
       align-items: center;
@@ -6696,6 +6955,7 @@
     .mag-cover-bottom {
       position: relative;
       z-index: 2;
+      flex-shrink: 0;
       background: #F6EFE0;
       border: 2px solid #2E2924;
       padding: 6px 8px;
@@ -7963,9 +8223,28 @@
       height: auto;
       aspect-ratio: 1 / 1;
       filter:
+        drop-shadow(0 0 8px rgba(86, 228, 245, 0.30))
         drop-shadow(4px 6px 0 rgba(46, 41, 36, 0.85))
-        drop-shadow(0 10px 14px rgba(46, 41, 36, 0.34));
+        drop-shadow(0 12px 16px rgba(46, 41, 36, 0.36));
       transform-origin: bottom center;
+    }
+    .exh-cutout-shadow::before {
+      content: '';
+      position: absolute;
+      inset: -4px;
+      border-radius: 50%;
+      border: 1.5px dashed rgba(86, 228, 245, 0.42);
+      box-shadow: inset 0 0 12px rgba(86, 228, 245, 0.14);
+      pointer-events: none;
+      z-index: 0;
+      animation: alienHoloRingSpin 22s linear infinite;
+    }
+    .exh-sheet-mini-avatar .exh-cutout-shadow::before {
+      display: none;
+    }
+    @keyframes alienHoloRingSpin {
+      0%   { transform: rotate(0deg); }
+      100% { transform: rotate(360deg); }
     }
     .exh-cutout-paper {
       position: relative;
@@ -7988,10 +8267,10 @@
       width: 100%;
       height: 100%;
       object-fit: cover;
-      object-position: center top;
+      object-position: center 8%;
       display: block;
-      /* 빈티지 잡지 인쇄 톤 */
-      filter: contrast(1.18) saturate(0.76) sepia(0.16) brightness(1.03);
+      /* 빈티지 잡지 인쇄 톤 + 외계 색조 선명도 유지 */
+      filter: contrast(1.18) saturate(0.84) sepia(0.11) brightness(1.03);
     }
     .exh-cutout-print-fx {
       position: absolute;
@@ -8003,18 +8282,27 @@
       background-size: 5px 5px, 100% 100%;
       mix-blend-mode: multiply;
     }
-    /* 교수 3인별 서로 다른 가위질 불규칙 각진 다각형 (머리·어깨·상반신 왜곡 없이 넉넉히 포용) */
+    .exh-cutout-print-fx::after {
+      content: '';
+      position: absolute;
+      top: 0; right: 0; bottom: 0; left: 0;
+      background: linear-gradient(180deg, transparent 0%, rgba(86, 228, 245, 0.14) 50%, transparent 100%);
+      background-size: 100% 240%;
+      animation: alienHoloScanSweep 7s linear infinite;
+      pointer-events: none;
+    }
+    /* 교수 3인별 서로 다른 가위질 불규칙 각진 다각형 (3026 외계 더듬이·헤일로·어깨 아머 여유 확보) */
     .cutout-shape-0 .exh-cutout-paper,
     .cutout-shape-0 .exh-cutout-photo-clip {
-      clip-path: polygon(18% 4%, 50% 1%, 82% 4%, 90% 24%, 88% 48%, 96% 70%, 98% 98%, 2% 98%, 4% 70%, 12% 48%, 10% 24%);
+      clip-path: polygon(12% 3%, 50% 1%, 88% 3%, 95% 24%, 93% 48%, 98% 72%, 98% 99%, 2% 99%, 2% 72%, 7% 48%, 5% 24%);
     }
     .cutout-shape-1 .exh-cutout-paper,
     .cutout-shape-1 .exh-cutout-photo-clip {
-      clip-path: polygon(16% 6%, 48% 1%, 80% 5%, 89% 22%, 87% 48%, 95% 68%, 97% 98%, 3% 98%, 5% 68%, 13% 47%, 11% 23%);
+      clip-path: polygon(10% 3%, 48% 1%, 90% 3%, 94% 24%, 92% 48%, 97% 70%, 98% 99%, 2% 99%, 3% 70%, 8% 48%, 6% 24%);
     }
     .cutout-shape-2 .exh-cutout-paper,
     .cutout-shape-2 .exh-cutout-photo-clip {
-      clip-path: polygon(20% 3%, 52% 2%, 83% 7%, 91% 26%, 88% 50%, 96% 72%, 98% 98%, 2% 98%, 4% 71%, 12% 49%, 10% 25%);
+      clip-path: polygon(14% 2%, 52% 1%, 86% 4%, 94% 24%, 92% 50%, 97% 72%, 98% 99%, 2% 99%, 3% 72%, 8% 49%, 6% 24%);
     }
 
     /* 입체 심사위원석 원목/포마이카 데스크 + 탁상 소품(마이크, 채점표, 명패) */
@@ -8103,68 +8391,80 @@
       border: 1.5px solid #2E2924;
       transform: rotate(-14deg);
     }
-    /* 두꺼운 포마이카/원목 데스크 상판 & 전면 패널 */
+    /* 3026년 외계 고고학 위원회 반투명 홀로그램 유리 콘솔 */
     .exh-desk-top-ledge {
-      height: 10px;
-      background: linear-gradient(180deg, #E8C089 0%, #CFA063 100%);
-      border: 2.5px solid #2E2924;
+      height: 6px;
+      background: linear-gradient(90deg, rgba(64, 232, 255, 0.30) 0%, rgba(182, 250, 255, 0.90) 50%, rgba(64, 232, 255, 0.30) 100%);
+      border: 1.5px solid rgba(98, 240, 255, 0.88);
       border-radius: 6px 6px 0 0;
+      box-shadow: 0 0 12px rgba(72, 224, 240, 0.52);
     }
     .exh-desk-front-panel {
+      position: relative;
       display: grid;
       grid-template-columns: repeat(3, minmax(0, 1fr));
-      gap: 14px;
-      padding: 8px 18px 9px;
+      gap: 12px;
+      padding: 6px 14px 7px;
       align-items: center;
-      background: linear-gradient(180deg, #9A663B 0%, #7C4F2B 100%);
-      border: 2.5px solid #2E2924;
+      background:
+        repeating-linear-gradient(90deg, rgba(86, 228, 245, 0.06) 0, rgba(86, 228, 245, 0.06) 1px, transparent 1px, transparent 18px),
+        linear-gradient(180deg, rgba(16, 66, 88, 0.72) 0%, rgba(9, 30, 46, 0.88) 100%);
+      -webkit-backdrop-filter: blur(6px);
+      backdrop-filter: blur(6px);
+      border: 1.5px solid rgba(86, 228, 245, 0.68);
       border-top: none;
       border-radius: 0 0 10px 10px;
-      box-shadow: 0 7px 0 rgba(46, 41, 36, 0.72);
+      box-shadow: inset 0 0 16px rgba(72, 224, 240, 0.24), 0 8px 22px rgba(4, 16, 28, 0.65);
     }
     .exh-desk-nameplate {
       display: inline-flex;
       align-items: center;
       justify-content: center;
       margin: 0 auto;
-      padding: 4px 12px;
-      background: #F6EFE0;
-      color: #2E2924;
-      border: 2px solid #2E2924;
-      border-radius: 4px;
-      font-size: 11.5px;
-      font-weight: 950;
+      padding: 3px 11px;
+      background: rgba(12, 36, 52, 0.86);
+      color: #DDFBFF;
+      border: 1.5px solid rgba(92, 240, 255, 0.72);
+      border-radius: 3px;
+      font-family: var(--font-mono);
+      font-size: 11px;
+      font-weight: 800;
+      letter-spacing: 0.02em;
       white-space: nowrap;
-      box-shadow: -2px 3px 0 #2E2924;
+      box-shadow: 0 0 9px rgba(72, 224, 240, 0.34);
     }
     .exh-desk-nameplate.is-active {
-      background: #D6AC4E;
+      background: rgba(54, 42, 16, 0.92);
+      color: #FFF4CC;
+      border-color: #FFD866;
+      box-shadow: 0 0 14px rgba(255, 208, 0, 0.56);
     }
 
-    /* ── 교수님 심사 말풍선 (1970년대 펄프 코믹스 말풍선 + 2~3문장 여유 공간 & 하단 삼각 꼬리) ── */
+    /* ── 교수님 심사 말풍선 (상단 잘림 방지 + 3인 동시 수상 시 상호 비겹침 폭) ── */
     .exh-prof-speech {
       position: absolute;
-      bottom: calc(100% + 16px);
+      bottom: calc(100% + 10px);
       left: 50%;
       transform: translateX(-50%);
-      width: 252px;
-      width: clamp(220px, 23vw, 288px);
-      padding: 11px 14px;
-      border-radius: 14px;
+      width: 184px;
+      width: clamp(160px, 12.8vw, 192px);
+      max-width: 192px;
+      padding: 7px 9px;
+      border-radius: 11px;
       background-color: #F6EFE0;
       background-image: var(--paper-noise-url);
-      border: 3px solid #2E2924;
-      box-shadow: -4px 5px 0 #2E2924;
+      border: 2.5px solid #2E2924;
+      box-shadow: -3px 4px 0 #2E2924, 0 0 12px rgba(86, 228, 245, 0.25);
       font-family: var(--font-editorial);
-      font-size: 11.5px;
+      font-size: 11px;
       font-weight: 900;
-      line-height: 1.5;
-      letter-spacing: -0.01em;
+      line-height: 1.36;
+      letter-spacing: -0.015em;
       color: #2E2924;
       text-align: left;
       word-break: keep-all;
       overflow-wrap: break-word;
-      z-index: 65;
+      z-index: 80;
       animation: exhBubblePop 0.28s steps(3, end) forwards;
     }
     .exh-prof-speech::before {
@@ -8868,6 +9168,9 @@
       height: 100vh;
       z-index: 2147483000;
       pointer-events: none;
+      will-change: transform;
+      transform: translateZ(0);
+      contain: strict;
     }
     #paperGrainOverlay::before {
       content: '';
@@ -8927,11 +9230,12 @@
       align-items: center;
       justify-content: center;
       padding: 20px;
-      background:
-        repeating-linear-gradient(90deg, rgba(255, 255, 255, 0.03) 0, rgba(255, 255, 255, 0.03) 1px, transparent 1px, transparent 42px),
-        radial-gradient(circle at 22% 20%, rgba(255, 255, 255, 0.06) 0%, transparent 45%),
-        radial-gradient(circle at 80% 80%, rgba(255, 255, 255, 0.04) 0%, transparent 48%),
-        #232127;
+      background-color: var(--bg-atelier-dark);
+      background-image:
+        var(--bg-atelier-vignette),
+        var(--bg-atelier-grid-x),
+        var(--bg-atelier-grid-y);
+      background-size: 100% 100%, 28px 28px, 28px 28px;
       opacity: 0;
       transition: opacity 0.35s ease;
       overflow: hidden;
@@ -9829,9 +10133,12 @@
     .catalog-view {
       height: 100%;
       width: 100%;
-      background:
-        repeating-linear-gradient(90deg, rgba(46, 41, 36, 0.03) 0, rgba(46, 41, 36, 0.03) 1px, transparent 1px, transparent 48px),
-        #EAE3D4;
+      background-color: var(--bg-atelier-dark);
+      background-image:
+        var(--bg-atelier-vignette),
+        var(--bg-atelier-grid-x),
+        var(--bg-atelier-grid-y);
+      background-size: 100% 100%, 28px 28px, 28px 28px;
       overflow-y: auto;
       padding: 24px 28px 130px;
       flex-direction: column;
@@ -9845,11 +10152,15 @@
       display: none;
       align-items: center;
       justify-content: center;
-      padding: 20px;
-      background: rgba(46, 41, 36, 0.68);
+      padding: 12px;
+      background: rgba(11, 11, 15, 0.80);
       -webkit-backdrop-filter: blur(4px);
       backdrop-filter: blur(4px);
-      overflow-y: auto;
+      overflow: hidden;
+    }
+    #catalogBrochureMount {
+      position: relative;
+      z-index: 1;
       perspective: 1800px;
     }
     .catalog-brochure-overlay.is-open {
@@ -9981,11 +10292,21 @@
         width: 176px;
       }
     }
-    /* 리플렛 본체 (1970s 황변 신문지 + 접지선 + 산화 음영 + 쿠폰 파선 프레임) */
+    /* 리플렛 본체 (1970s 황변 신문지 + 접지선 + 산화 음영 + 쿠폰 파선 프레임 · 크로스 브라우저 scale() 대응) */
+    .catalog-brochure-scale-wrap {
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      transform: scale(var(--catalog-scale, 1));
+      transform-origin: center center;
+      transition: transform 0.16s ease-out;
+      will-change: transform;
+    }
     .catalog-leaflet-sheet {
       position: relative;
-      width: min(1300px, 96vw);
-      margin: auto;
+      z-index: 1;
+      width: min(1240px, 94vw);
+      margin: 0;
       background-color: #EAD9B2;
       background-image:
         radial-gradient(circle at 86% 18%, rgba(102, 68, 30, 0.18) 0%, transparent 40%),
@@ -10251,15 +10572,6 @@
       .catalog-comic-grid { grid-template-columns: 1fr; }
       .catalog-comic-panel.is-final-wide { grid-column: span 1; }
     }
-    .catalog-leaflet-footer {
-      display: flex;
-      align-items: center;
-      justify-content: space-between;
-      flex-wrap: wrap;
-      gap: 12px;
-      border-top: 3px solid #2E2924;
-      padding-top: 14px;
-    }
     .catalog-action-btn {
       padding: 10px 18px;
       border: 1.5px solid #2E2924;
@@ -10309,14 +10621,11 @@
       transition: opacity 0.25s ease;
     }
     .page-curl-nav.is-hidden-overlay {
+      display: none !important;
       opacity: 0;
       pointer-events: none !important;
     }
     .page-curl-nav.is-hidden-overlay .page-curl-btn {
-      pointer-events: none !important;
-    }
-    .page-curl-btn.is-disabled {
-      visibility: hidden;
       pointer-events: none !important;
     }
     .page-curl-btn {
@@ -10342,7 +10651,6 @@
       right: 0;
       transform-origin: bottom right;
     }
-    /* 아래쪽 노출되는 다음 장/책 바닥면 */
     .page-curl-reveal {
       position: absolute;
       bottom: 0;
@@ -10367,7 +10675,6 @@
       border-right: 3px solid #2E2924;
       border-bottom: 3px solid #2E2924;
     }
-    /* 접혀 말려 올라간 1970년대 황변 종이 뒷면 (Dog-ear) */
     .page-curl-flap {
       position: absolute;
       bottom: 0;
@@ -10398,7 +10705,6 @@
       transform: translate(-8px, -8px) rotate(-3.5deg) scale(1.07);
       filter: drop-shadow(-8px -7px 10px rgba(46, 41, 36, 0.56));
     }
-    /* 접힘선 강조 잉크 라인 & 안내 라벨 */
     .page-curl-label {
       position: absolute;
       z-index: 5;
@@ -10455,7 +10761,7 @@
       .page-curl-btn { width: 108px; height: 94px; }
       .page-curl-dest { font-size: 11.5px; }
     }
-    .global-ticket-nav.is-hidden-overlay {
+      .global-ticket-nav.is-hidden-overlay {
       opacity: 0;
       pointer-events: none !important;
       transform: translateY(110%);
@@ -11193,23 +11499,469 @@
       color: #F6EFE0;
     }
 
-    /* 구버전 Safari 12~14 / 구형 Chrome(2014 iMac 등) aspect-ratio · clamp 폴백 (최신 브라우저에는 무영향) */
+    /* =========================================================================
+       G. 어두운 아틀리에 배경(--bg-atelier-dark) 위 1970·3026 종이/인쇄 오브제 대비 보정
+       ========================================================================= */
+    .exh-hall-shell,
+    .vn-date-stage,
+    .mag-studio-stage,
+    .mag-rack-panel,
+    .photozone-stage-shell,
+    .photozone-side-wing,
+    .world-room-card,
+    .exh-wall-label,
+    .folded-catalog-dock {
+      box-shadow:
+        inset 0 0 18px rgba(102, 68, 30, 0.28),
+        0 0 0 1.5px rgba(234, 217, 178, 0.36),
+        0 18px 38px rgba(0, 0, 0, 0.72);
+    }
+    .opening-end-sub {
+      display: inline-block;
+      margin-top: 8px;
+      padding: 3px 12px;
+      background: #2E2924;
+      color: #D8B052;
+      border: 2px solid rgba(234, 217, 178, 0.72);
+    }
+    .world-crowd-cutout-shadow,
+    .exh-hall-visitor {
+      filter:
+        drop-shadow(0 0 1.2px rgba(246, 239, 224, 0.55))
+        drop-shadow(0 12px 22px rgba(0, 0, 0, 0.75));
+    }
+    .world-hub-arc-text {
+      paint-order: stroke fill;
+      stroke: #0B0B0F;
+      stroke-width: 3.5px;
+    }
+
+    /* 구버전 Safari 12~14 / 구형 Chrome(2014 iMac 등) · Firefox 호환성 폴백 */
     @supports not (aspect-ratio: 1 / 1) {
       .exh-cutout-shadow { width: 154px; height: 154px; }
       .exh-sheet-mini-avatar .exh-cutout-shadow { width: 40px; height: 40px; }
       .world-pulp-book-stage { width: 310px; height: 465px; }
-      .mag-scrap-slot { height: 265px; }
+      .mag-cover-card { height: 330px; min-height: 240px; }
       .mag-floating-tear-scrap { height: 194px; }
       .vn-date-stage { height: 560px; }
     }
     @supports not (width: clamp(1px, 2px, 3px)) {
-      .world-stage-body { padding: 6px 155px 18px; }
+      .world-stage-body { padding: 10px 155px 24px; }
       .world-gutter-crowd { width: 145px; }
-      .world-room-card { width: 350px; height: 350px; }
+      .world-room-card { width: 420px; height: 420px; }
+      .world-hub-canvas { width: 205px; height: 205px; }
+      .mag-masthead-title { font-size: 96px; }
+      .opening-end-title { font-size: 42px; }
       .photozone-stage-shell { height: 520px; }
       .mag-styling-shell { height: 540px; }
+      .mag-model-canvas { width: 250px; height: 250px; }
       .exh-hall-visitor { width: 205px; height: 280px; bottom: 12px; }
       .exh-wall-label { width: 300px; top: 54%; }
+      .exh-char-canvas { width: 190px; height: 190px; }
+      .exh-char-quote { font-size: 14.5px; }
+    }
+    @supports not ((backdrop-filter: blur(4px)) or (-webkit-backdrop-filter: blur(4px))) {
+      .opening-airmail-layer.is-active,
+      .catalog-brochure-overlay,
+      .world-photozone-modal,
+      .photo-news-modal,
+      .vn-result-overlay {
+        background: rgba(11, 11, 15, 0.90);
+      }
+    }
+
+    /* ── 레이아웃 균형 & 합성 성능 최적화 (!important 덮어쓰기 제거 후 정상 위계 복원) ── */
+    .world-screen.active .world-hub-layout { height: auto; }
+
+    /* 시선강탈(#worldScreen-battle): 중앙 타이밍 링과 대형 포즈 버튼 단일 무대 집중 */
+    #worldScreen-battle .world-photozone-layout {
+      width: 100%;
+      min-height: 0;
+      justify-content: center;
+    }
+    #worldScreen-battle .photozone-arena-3col {
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      width: 100%;
+    }
+    #worldScreen-battle .photozone-stage-shell {
+      isolation: isolate;
+      width: 100%;
+      min-height: 430px;
+    }
+    #worldScreen-battle .photozone-shutter-center {
+      min-width: 248px;
+      gap: 10px;
+    }
+
+    /* 매거진 스타일링(#worldScreen-styling): 상단 보조 버튼 2개(포즈/벗기기) 축소 + 표지 집중 */
+    #worldScreen-styling .mag-studio-stage,
+    #worldScreen-styling .mag-spread-book {
+      isolation: isolate;
+      min-height: 0;
+    }
+    #worldScreen-styling .mag-studio-topbar {
+      justify-content: flex-end;
+    }
+    #worldScreen-styling .mag-stage-ticket-btn {
+      padding: 5px 11px;
+      font-size: 11.5px;
+    }
+    #worldScreen-styling .mag-spread-grid {
+      overflow-y: auto;
+      overflow-x: hidden;
+      -webkit-overflow-scrolling: touch;
+      gap: 18px;
+      padding: 10px 14px 18px 12px;
+    }
+
+    /* 대화하기(#worldScreen-date): 선택지 없을 때 영역 여백 축소 */
+    #worldScreen-date .salon-choices-dock.is-passive {
+      padding: 7px 14px;
+      min-height: 0;
+      background: rgba(246, 239, 224, 0.72);
+    }
+
+    /* 전시회 심사(#worldScreen-exhibition): 100vh 2단(왼쪽 3026 관측 무대 + 오른쪽 공식 채점표) */
+    #worldScreen-exhibition {
+      height: calc(100vh - 76px);
+      max-height: calc(100vh - 76px);
+      min-height: 0;
+    }
+    #worldScreen-exhibition .world-exhibition-layout {
+      height: 100%;
+      max-height: 100%;
+      align-items: stretch;
+    }
+    #worldScreen-exhibition .exh-hall-shell {
+      height: 100%;
+      max-height: 100%;
+      min-height: 0;
+      padding: 10px 14px 12px;
+      display: flex;
+      flex-direction: column;
+    }
+    #worldScreen-exhibition .exh-stage-grid {
+      display: grid;
+      grid-template-columns: minmax(0, 1.55fr) minmax(300px, 1fr);
+      gap: 14px;
+      align-items: stretch;
+      flex: 1 1 auto;
+      min-height: 0;
+      width: 100%;
+      height: 100%;
+    }
+    @media (max-width: 980px) {
+      #worldScreen-exhibition {
+        height: auto;
+        max-height: none;
+      }
+      #worldScreen-exhibition .world-exhibition-layout,
+      #worldScreen-exhibition .exh-hall-shell,
+      #worldScreen-exhibition .exh-stage-grid {
+        height: auto;
+        max-height: none;
+      }
+      #worldScreen-exhibition .exh-stage-grid {
+        grid-template-columns: 1fr;
+      }
+    }
+    #worldScreen-exhibition .exh-spotlight-card {
+      isolation: isolate;
+      width: 100%;
+      height: 100%;
+      min-height: 0;
+      align-items: center;
+      justify-content: space-between;
+      gap: 4px;
+      padding: 10px 18px 12px;
+      border: 2px solid #2E2924;
+      background:
+        radial-gradient(ellipse 68% 48% at 50% 24%, rgba(62, 198, 224, 0.22) 0%, transparent 66%),
+        radial-gradient(ellipse 52% 40% at 18% 76%, rgba(168, 72, 204, 0.16) 0%, transparent 64%),
+        radial-gradient(ellipse 52% 42% at 84% 70%, rgba(64, 212, 232, 0.15) 0%, transparent 64%),
+        linear-gradient(180deg, #0D101D 0%, #151D31 54%, #0B0E1A 100%);
+    }
+    #worldScreen-exhibition .exh-spotlight-card::before {
+      top: 0; right: 0; bottom: 0; left: 0;
+      background-image:
+        linear-gradient(rgba(96, 232, 248, 0.055) 1px, transparent 1px),
+        linear-gradient(90deg, rgba(96, 232, 248, 0.055) 1px, transparent 1px);
+      background-size: 34px 34px;
+    }
+    #worldScreen-exhibition .exh-spotlight-card::after {
+      display: none;
+    }
+    .exh-nebula-orbit {
+      position: absolute;
+      left: 50%;
+      top: 52%;
+      width: 82%;
+      height: 76%;
+      transform: translate(-50%, -50%);
+      border-radius: 50%;
+      border: 1.5px dashed rgba(96, 232, 248, 0.22);
+      box-shadow:
+        inset 0 0 42px rgba(72, 224, 240, 0.08),
+        0 0 0 26px rgba(176, 86, 218, 0.04);
+      pointer-events: none;
+      z-index: 1;
+    }
+    .exh-nebula-orbit::after {
+      content: '';
+      position: absolute;
+      inset: 14%;
+      border-radius: 50%;
+      border: 1px solid rgba(214, 108, 226, 0.18);
+    }
+    #worldScreen-exhibition .exh-jury-stage {
+      width: 100%;
+      max-width: 100%;
+      margin: 0 auto;
+      padding-top: clamp(94px, 12vh, 108px);
+    }
+    #worldScreen-exhibition .exh-jury-stage-row {
+      padding: 0 8px;
+      gap: 10px;
+    }
+    #worldScreen-exhibition .exh-sticker-slot {
+      min-height: 102px;
+    }
+    #worldScreen-exhibition .exh-jury-stage .exh-cutout-shadow {
+      width: clamp(94px, 12.2vh, 134px);
+      height: auto;
+      aspect-ratio: 1 / 1;
+    }
+    #worldScreen-exhibition .exh-sheet-mini-avatar .exh-cutout-shadow {
+      width: 40px;
+      height: 40px;
+    }
+    @supports not (aspect-ratio: 1 / 1) {
+      #worldScreen-exhibition .exh-jury-stage .exh-cutout-shadow {
+        width: 112px;
+        height: 112px;
+      }
+    }
+    #worldScreen-exhibition .exh-podium-stage {
+      padding-top: 2px;
+      margin-top: -2px;
+    }
+    #worldScreen-exhibition .exh-char-canvas {
+      width: clamp(124px, 16vh, 164px);
+      height: clamp(124px, 16vh, 164px);
+      z-index: 6;
+    }
+    /* 공중 반중력 원형 홀로그램 포디움 */
+    .exh-antigrav-podium {
+      position: relative;
+      width: clamp(150px, 20vh, 198px);
+      height: 26px;
+      margin-top: -15px;
+      z-index: 4;
+      pointer-events: none;
+      animation: exhAntiGravFloat 3.4s ease-in-out infinite;
+    }
+    @keyframes exhAntiGravFloat {
+      0%, 100% { transform: translateY(0); }
+      50%      { transform: translateY(-3px); }
+    }
+    .exh-antigrav-disc {
+      position: absolute;
+      left: 10%;
+      right: 10%;
+      top: 4px;
+      height: 14px;
+      border-radius: 50%;
+      background: radial-gradient(ellipse at center, rgba(168, 250, 255, 0.78) 0%, rgba(56, 210, 232, 0.42) 55%, rgba(16, 62, 86, 0.85) 100%);
+      border: 1.5px solid rgba(132, 244, 255, 0.90);
+      box-shadow: 0 0 14px rgba(72, 224, 240, 0.65), inset 0 0 8px rgba(255, 255, 255, 0.45);
+    }
+    .exh-antigrav-ring {
+      position: absolute;
+      left: 0;
+      right: 0;
+      top: 0;
+      bottom: 2px;
+      border-radius: 50%;
+      border: 1.5px dashed rgba(108, 236, 255, 0.72);
+      box-shadow: 0 0 12px rgba(214, 96, 218, 0.30);
+    }
+    .exh-antigrav-glow {
+      position: absolute;
+      left: 16%;
+      right: 16%;
+      bottom: -8px;
+      height: 14px;
+      border-radius: 50%;
+      background: radial-gradient(ellipse at center, rgba(72, 224, 240, 0.45) 0%, transparent 72%);
+      filter: blur(3px);
+    }
+    #worldScreen-exhibition .exh-char-quote {
+      max-width: 540px;
+      width: 100%;
+      margin: 12px auto 0;
+      padding: 8px 13px;
+      font-size: 13px;
+      line-height: 1.38;
+      text-align: left;
+    }
+    #worldScreen-exhibition .exh-critique-sheet {
+      width: 100%;
+      height: 100%;
+      max-height: 100%;
+      min-height: 0;
+      overflow-y: auto;
+      justify-content: space-between;
+      gap: 8px;
+      padding: 14px 14px 12px 28px;
+    }
+    #worldScreen-exhibition .exh-sheet-row {
+      padding: 7px 10px;
+      gap: 4px;
+    }
+    #worldScreen-exhibition .exh-sheet-comment {
+      font-size: 11.5px;
+      line-height: 1.44;
+      max-height: 82px;
+    }
+    .exh-stage-cta-bar {
+      position: relative;
+      z-index: 12;
+      width: 100%;
+      display: flex;
+      justify-content: center;
+      padding-top: 2px;
+    }
+    .exh-primary-cta-btn {
+      min-width: min(300px, 88%);
+      padding: 10px 28px;
+      border: 3px solid #2E2924;
+      background: #A8382B;
+      color: #F6EFE0;
+      font-family: var(--font-comic);
+      font-size: 19px;
+      letter-spacing: 0.05em;
+      text-align: center;
+      box-shadow: -4px 5px 0 #2E2924, 0 0 14px rgba(86, 228, 245, 0.22);
+      cursor: pointer;
+      transition: transform 0.14s ease, background-color 0.14s ease, box-shadow 0.14s ease;
+    }
+    .exh-primary-cta-btn:hover {
+      background: #D6AC4E;
+      color: #2E2924;
+      transform: translate(-2px, -2px);
+      box-shadow: -6px 8px 0 #2E2924;
+    }
+
+    /* 도록 오버레이: 비표준 zoom 제거 -> transform: scale() 중앙 정렬 + 왼쪽 SECTION 01 하단 접기 버튼 */
+    #foldedCatalogDock { top: 56px; right: 16px; width: 190px; padding: 8px 10px; }
+    .catalog-brochure-overlay {
+      padding: 14px;
+      overflow-y: auto;
+      overflow-x: hidden;
+      -webkit-overflow-scrolling: touch;
+    }
+    .catalog-fold-grid { align-items: stretch; }
+    .catalog-left-col-wrap {
+      display: flex;
+      flex-direction: column;
+      justify-content: space-between;
+      gap: 14px;
+      min-height: 0;
+    }
+    .catalog-fold-bottom-left {
+      position: relative;
+      z-index: 60;
+      width: 100%;
+      flex: 1 1 auto;
+      min-height: 58px;
+      max-height: 110px;
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      background: #A8382B;
+      color: #F6EFE0;
+      border: 2.5px solid #2E2924;
+      padding: 13px 22px;
+      font-size: 19px;
+      font-weight: 900;
+      letter-spacing: 0.04em;
+      box-shadow: -4px 5px 0 #2E2924;
+      pointer-events: auto;
+      cursor: pointer;
+    }
+
+    /* 768px 이하 낮은 노트북 뷰포트 안전장치 (하단 버튼/말풍선 잘림 방지 & 내부 스크롤) */
+    @media (max-height: 768px) {
+      .world-stage-body {
+        padding: 14px clamp(112px, 11vw, 165px) 44px;
+        overflow-y: auto;
+      }
+      .world-screen.active {
+        min-height: auto;
+      }
+      #worldScreen-hub.active .world-hub-layout,
+      #worldScreen-battle.active .world-photozone-layout,
+      #worldScreen-styling.active .mag-styling-shell,
+      #worldScreen-date.active .vn-date-stage {
+        margin: 0 auto;
+        height: auto;
+        max-height: none;
+      }
+      #worldScreen-battle .photozone-stage-shell {
+        height: auto;
+        max-height: none;
+        min-height: 360px;
+      }
+      #worldScreen-styling .mag-styling-shell {
+        height: auto;
+        min-height: 460px;
+      }
+      #worldScreen-styling .mag-spread-book {
+        max-height: 580px;
+      }
+      #worldScreen-date .vn-date-stage {
+        height: auto;
+        min-height: 0;
+      }
+      #worldScreen-exhibition {
+        height: calc(100vh - 76px);
+        max-height: calc(100vh - 76px);
+      }
+      #worldScreen-exhibition .exh-hall-shell {
+        padding: 8px 12px 10px;
+      }
+      #worldScreen-exhibition .exh-spotlight-card {
+        gap: 3px;
+        padding: 8px 14px 10px;
+      }
+      #worldScreen-exhibition .exh-jury-stage {
+        padding-top: 106px;
+        max-width: 100%;
+      }
+      #worldScreen-exhibition .exh-sticker-slot {
+        min-height: 92px;
+      }
+      #worldScreen-exhibition .exh-jury-stage .exh-cutout-shadow {
+        width: 90px;
+      }
+      #worldScreen-exhibition .exh-char-canvas {
+        width: 120px;
+        height: 120px;
+      }
+      #worldScreen-exhibition .exh-char-quote {
+        margin-top: 10px;
+        padding: 7px 11px;
+        font-size: 12.5px;
+      }
+      #worldScreen-exhibition .exh-primary-cta-btn {
+        padding: 8px 24px;
+        font-size: 17px;
+      }
+      .catalog-brochure-overlay {
+        align-items: flex-start;
+      }
     }
   </style>
 </head>
@@ -11301,15 +12053,15 @@
         </div>
       </div>
 
-      <div style="font-family:var(--font-mono);font-size:10px;font-weight:700;letter-spacing:0.12em;color:#2E2924;opacity:0.86;">
+      <div style="display:inline-block;align-self:flex-start;padding:3px 10px;background:rgba(234, 217, 178, 0.94);border:1.5px solid #2E2924;font-family:var(--font-mono);font-size:10px;font-weight:700;letter-spacing:0.12em;color:#2E2924;">
         ISSN 1970-3026 · PRINTED IN SEOUL · ARCHIVED 1,056 YEARS LATER
       </div>
     </div>
 
     <!-- Scene 1 & Scene 4 70년대 펄프 코믹스 말풍선 -->
     <div id="openingBubble" class="opening-bubble">
-      <span class="opening-bubble-badge" id="openingBubbleTag">2D</span>
-      <span id="openingBubbleText">Let me go ㅠㅠ</span>
+      <span class="opening-bubble-badge" id="openingBubbleTag">평면</span>
+      <span id="openingBubbleText">나 좀 꺼내주슈!</span>
     </div>
 
     <!-- Scene 2 마우스 커서 & Click FX -->
@@ -11331,7 +12083,7 @@
       <polyline points="170,170 245,176 312,188" fill="none" stroke="#F6EFE0" stroke-width="2" stroke-linecap="round"/>
     </svg>
     <div id="openingTapPrompt" class="opening-tap-prompt" aria-live="polite">
-      <span>CLICK!</span>
+      <span>여기를 눌러주세요!</span>
     </div>
 
     <!-- Scene 8 하이 앵글 엔딩 타이틀 + 2초 후 날아오는 빈티지 항공우편 초대장 봉투 4개 -->
@@ -11340,7 +12092,7 @@
         <div class="opening-end-title">
           <span id="openingTypedTitle"></span><span class="opening-type-caret"></span>
         </div>
-        <div class="opening-end-sub">Mong-style</div>
+        <div class="opening-end-sub">몽몽이즘</div>
       </div>
 
       <div id="openingAirMailLayer" class="opening-airmail-layer" aria-hidden="true">
@@ -11767,27 +12519,8 @@
   <!-- 메인 앱 셸 (인트로 -> 아틀리에/미술관 원형 확장 전환 대상) -->
   <div id="appMainShell" class="app-main-shell">
 
-  <!-- 미술관 글로벌 내비게이션 바 -->
-  <header class="museum-navbar">
-    <div class="brand-wrap">
-      <div class="brand-logo" aria-hidden="true">
-        <span class="brand-logo-disc-main"></span>
-        <span class="brand-logo-disc-mid"></span>
-        <span class="brand-logo-disc-small"></span>
-      </div>
-      <div class="brand-name">MONGMONG-ISM</div>
-      <div class="brand-sub"><span style="display:inline-flex;align-items:center;padding:2px 8px;border-radius:1px;background:#3A332C;color:#F6EFE0;font-family:var(--font-mono);font-size:10.5px;font-weight:700;letter-spacing:0.05em;margin-right:7px;">Mongstyle</span><span class="brand-tagline">3D 캐릭터 미술관</span></div>
-    </div>
-    <div class="nav-right-wrap">
-      <button class="btn-replay-intro" type="button" onclick="replayIntroSequence()" title="오프닝 다시보기">
-        ↺ 오프닝 다시보기
-      </button>
-      <span id="navArtCountBadge" style="display:none;">0점 전시 중</span>
-      <button class="btn-replay-intro btn-audio-toggle" id="btnAudioNavbar" type="button" onclick="MongmongAudio.toggleMute()" title="배경음악(BGM) 켜기/끄기 (효과음은 유지)">
-        BGM ON
-      </button>
-    </div>
-  </header>
+  <!-- 우측 상단 단독 플로팅 음소거(BGM) 버튼 (상단 바 제거 · 100vh 작업 공간) -->
+  <button class="btn-replay-intro btn-audio-toggle floating-audio-btn" id="btnAudioNavbar" type="button" onclick="MongmongAudio.toggleMute()" title="배경음악(BGM) 켜기/끄기 (효과음은 유지)">BGM ON</button>
 
   <!-- 뷰포트 컨테이너 -->
   <div class="viewport-container">
@@ -11804,39 +12537,7 @@
       </div>
 
       <!-- 2. 주변부: 연속적으로 이동·변형하는 기하학 조형 클러스터 레이어 -->
-      <div class="sculpt-perimeter-layer" id="sculptPerimeterLayer" aria-hidden="true">
-        <!-- 좌상단 몽몽 아틀리에 조형 배지 -->
-        <div class="geo-cluster atelier-brand-sculpt">
-          <div class="geo-disc sculpt-disc-main">몽몽<br>아틀리에</div>
-          <div class="geo-disc sculpt-disc-sub1">3D</div>
-          <div class="geo-disc sculpt-disc-sub2">×10+</div>
-          <div class="sculpt-rule-capsule" id="stageRuleStatus">UNIT CIRCLE · OVERLAP 40–85% · LIGHT 135° · SHADOW 80%</div>
-        </div>
-      </div>
-
-      <!-- 좌측 통합 안전 레인: 2열 정돈 유틸리티 버튼 + 소장품 드로어 -->
-      <div class="studio-left-rail" id="studioLeftRail">
-        <div class="left-sculpt-actions">
-          <div class="left-sculpt-row">
-            <button type="button" class="geo-disc" id="btnPrevStage" onclick="studioUI.prevStage()" style="background:#EAD9B2;color:#2E2924;border:2px solid #2E2924;font-weight:900;">이전</button>
-            <button type="button" class="geo-disc" id="btnNextStage" onclick="studioUI.nextStage()" style="background:#A8382B;color:#F6EFE0;border:2px solid #2E2924;font-weight:900;">다음</button>
-          </div>
-          <div class="left-sculpt-row">
-            <button type="button" class="geo-square" id="btnReconstruct" onclick="studioUI.reconstruct()" style="border-radius:2px;background:#2D4F73;color:#F6EFE0;border:2px solid #2E2924;font-weight:900;">재구성</button>
-            <button type="button" class="geo-disc" id="btnResetCameraStudio" onclick="if(typeof creatorEngine !== 'undefined') creatorEngine.resetCamera()" style="background:#EAD9B2;color:#2E2924;border:2px solid #2E2924;font-weight:900;">정면뷰</button>
-          </div>
-          <div class="left-sculpt-row">
-            <button type="button" class="geo-disc" id="btnNewCharTop" onclick="resetForNewCharacter()" style="background:#356B5F;color:#F6EFE0;border:2px solid #2E2924;font-weight:900;">+ 신규</button>
-            <button type="button" class="geo-disc" id="btnToggleCollectionDrawer" onclick="studioUI.toggleCollectionDrawer()" style="background:#EAD9B2;color:#2E2924;border:2px solid #2E2924;font-weight:900;line-height:1.2;">
-              소장품<br><span id="studioArtCountBadge" style="color:#A8382B;font-weight:900;font-size:10.5px;">0점</span>
-            </button>
-          </div>
-        </div>
-
-        <div class="collection-orb-drawer">
-          <div class="collection-chips-float" id="studioCollectionChips"></div>
-        </div>
-      </div>
+      <div class="sculpt-perimeter-layer" id="sculptPerimeterLayer" aria-hidden="true"></div>
 
       <!-- 3. 오른쪽: 5단계 세부 조형 조작 영역 (전환 시 기존 요소 뒤로 후퇴 · 새 요소 전진) -->
       <div class="sculpt-right-dock" id="sculptRightDock">
@@ -12003,11 +12704,6 @@
               <button type="button" class="geo-square" data-frame="dark" style="width:80px;height:80px;background:#2E2924;border:2px solid #2E2924;font-size:13px;font-weight:900;z-index:2;">플럼블랙</button>
               <button type="button" class="geo-disc" data-frame="none" style="width:74px;height:74px;background:#EAD9B2;color:#2E2924;border:2px solid #2E2924;font-size:13px;font-weight:900;z-index:1;">무테</button>
             </div>
-            <div class="sculpt-btn-cluster overlap-row" id="initialActionSelector">
-              <button type="button" class="geo-disc active-node" data-action="flying" style="width:78px;height:78px;background:#2D4F73;border:2px solid #2E2924;font-size:13px;font-weight:900;z-index:3;">비행</button>
-              <button type="button" class="geo-disc" data-action="eating" style="width:78px;height:78px;background:#EAD9B2;color:#2E2924;border:2px solid #2E2924;font-size:13px;font-weight:900;z-index:2;">간식</button>
-              <button type="button" class="geo-disc" data-action="dancing" style="width:78px;height:78px;background:#356B5F;border:2px solid #2E2924;font-size:13px;font-weight:900;z-index:1;">댄스</button>
-            </div>
           </div>
 
           <div class="sculpt-control-cluster">
@@ -12015,12 +12711,6 @@
               <input type="text" class="input-field" id="inputTitle" placeholder="캐릭터 작품명" value="새벽의 몽상가 No. 01">
               <input type="text" class="input-field" id="inputArtist" placeholder="작가명" value="Jeong-Soyoon">
               <input type="text" class="input-field" id="inputNotes" placeholder="작품 설명 (예: 5색 기하 조형)" value="5색 기하 조형 인스톨레이션">
-            </div>
-            <div class="sculpt-btn-cluster overlap-row">
-              <button type="button" class="geo-disc" id="btnSaveArtwork" onclick="handleSaveArtworkFromStudio()" style="width:104px;height:104px;background:#A8382B;font-size:13px;font-weight:900;z-index:4;text-align:center;line-height:1.25;">ARCHIVE<br>미술관저장</button>
-              <button type="button" class="geo-disc" id="btnSaveAndEnter3D" onclick="handlePopoutFromStudio()" style="width:96px;height:96px;background:#356B5F;font-size:13px;font-weight:900;z-index:3;text-align:center;line-height:1.25;">HALL<br>전시입장</button>
-              <button type="button" class="geo-square" id="btnExportPNG" onclick="studioUI.exportPNG()" style="width:82px;height:82px;background:#2D4F73;font-size:12px;font-weight:900;z-index:2;text-align:center;">EXPORT<br>PNG</button>
-              <button type="button" class="geo-disc" id="btnExportJSON" onclick="studioUI.exportJSON()" style="width:74px;height:74px;background:#2E2924;font-size:12px;font-weight:900;z-index:1;">JSON</button>
             </div>
           </div>
         </div>
@@ -12064,27 +12754,6 @@
 
     <!-- ─── 뷰 2: 팝아트 전시장 (Exhibition Hall — 2.5D 겹친 전시 가벽 복도 · 좌: 관람객 '나' / 중: 판넬 / 우: 캡션) ─── -->
     <section class="view-view museum-3d-view mode-gallery" id="view3DMuseum">
-      <div class="hud-3d-controls">
-        <div class="hud-button-row">
-          <button class="geo-disc hud-sculpt-btn" id="btnBackToStudioFrom3D" onclick="switchView('studio')" style="width:76px;height:76px;background:#E5D4B0;color:#2E2924;font-size:12.5px;z-index:8;">
-            ←<br>제작소
-          </button>
-          <button class="geo-disc hud-sculpt-btn btn-popout" id="btnPopout3D" onclick="if(typeof threeEngine !== 'undefined') threeEngine.togglePopout()" style="width:88px;height:88px;background:#A8382B;color:#F6EFE0;font-size:13.5px;z-index:7;">
-            3D<br>깨우기
-          </button>
-          <button class="geo-disc hud-sculpt-btn" id="btnResetCamera3D" onclick="if(typeof threeEngine !== 'undefined') threeEngine.resetCamera()" style="width:72px;height:72px;background:#E5D4B0;color:#2E2924;font-size:12px;z-index:3;">
-            ▶<br>정면뷰
-          </button>
-          <button class="geo-square hud-sculpt-btn" id="btnDeleteFrame3D" onclick="if(typeof threeEngine !== 'undefined') threeEngine.deleteCurrentArtwork()" style="width:72px;height:72px;background:#E5D4B0;color:#A8382B;font-size:12px;z-index:2;">
-            DEL<br>삭제
-          </button>
-        </div>
-        <div class="action-hud-group hud-motion-chips" id="hud3DMotionChips" aria-label="입체 모션 선택">
-          <button type="button" class="btn-chip active" data-action="explode" onclick="if(typeof threeEngine !== 'undefined') threeEngine.setAction('explode')">입체분해</button>
-          <button type="button" class="btn-chip" data-action="dance" onclick="if(typeof threeEngine !== 'undefined') threeEngine.setAction('dance')">리듬댄스</button>
-          <button type="button" class="btn-chip" data-action="zeroG" onclick="if(typeof threeEngine !== 'undefined') threeEngine.setAction('zeroG')">무중력유영</button>
-        </div>
-      </div>
 
       <div id="hudStackHint" class="hud-stack-hint">
         <span>EXHIBITION CORRIDOR (1970 / 3026 RESTORED) · 휠 스크롤 또는 방향키로 걸어 이동 · 작품을 1번 클릭해 깨우고 2번 클릭해 놀이터로 입장하세요</span>
@@ -12097,7 +12766,7 @@
       <div class="exh-flicker-spotlight" id="exhFlickerSpotlight" aria-hidden="true"></div>
       <div class="exh-corner-cobweb cobweb-tl" aria-hidden="true">
         <svg viewBox="0 0 180 180" width="100%" height="100%">
-          <g stroke="rgba(46, 41, 36, 0.32)" stroke-width="1.1" fill="none" stroke-linecap="round">
+          <g stroke="rgba(220, 210, 190, 0.30)" stroke-width="1.1" fill="none" stroke-linecap="round">
             <line x1="0" y1="0" x2="156" y2="28"/>
             <line x1="0" y1="0" x2="128" y2="86"/>
             <line x1="0" y1="0" x2="86" y2="128"/>
@@ -12107,7 +12776,7 @@
             <path d="M126,22 Q108,68 78,78 Q68,108 22,126"/>
             <path d="M150,27 Q130,84 92,98 Q80,130 27,150"/>
           </g>
-          <g fill="rgba(46, 41, 36, 0.28)">
+          <g fill="rgba(220, 210, 190, 0.26)">
             <circle cx="38" cy="24" r="1.2"/><circle cx="72" cy="44" r="1.4"/><circle cx="108" cy="68" r="1.1"/>
             <circle cx="54" cy="54" r="1.3"/><circle cx="22" cy="84" r="1.1"/><circle cx="92" cy="98" r="1.3"/>
           </g>
@@ -12115,7 +12784,7 @@
       </div>
       <div class="exh-corner-cobweb cobweb-tr" aria-hidden="true">
         <svg viewBox="0 0 180 180" width="100%" height="100%">
-          <g stroke="rgba(46, 41, 36, 0.32)" stroke-width="1.1" fill="none" stroke-linecap="round">
+          <g stroke="rgba(220, 210, 190, 0.30)" stroke-width="1.1" fill="none" stroke-linecap="round">
             <line x1="0" y1="0" x2="156" y2="28"/>
             <line x1="0" y1="0" x2="128" y2="86"/>
             <line x1="0" y1="0" x2="86" y2="128"/>
@@ -12133,12 +12802,12 @@
       </div>
       <div class="exh-comic-creak-sfx" id="exhComicCreakSfx" aria-hidden="true">삐걱...</div>
 
-      <!-- 좌측 영역: 실사 종이 콜라주 관람객 '나' (이미지 미로드/미존재 시 자동 숨김) -->
+      <!-- 좌측 영역: 3026 은하계 고고학자 종이 콜라주 관람객 '나' (이미지 미로드/미존재 시 자동 숨김) -->
       <div id="exhibitionVisitorAvatar" class="exh-hall-visitor is-thinking" style="display:none;" aria-hidden="true">
         <span id="exhVisitorStatePill" class="exh-visitor-state-pill">관람 중</span>
         <div class="exh-visitor-paper">
           <div class="exh-visitor-clip">
-            <img id="exhVisitorImg" class="exh-visitor-img" src="./public/images/me-thinking.png" alt="전시 관람 중인 나 종이 콜라주" draggable="false" onload="var av=document.getElementById('exhibitionVisitorAvatar');if(av)av.style.display=(this.naturalWidth>0?'':'none');" onerror="var av=document.getElementById('exhibitionVisitorAvatar');if(av)av.style.display='none';" />
+            <img id="exhVisitorImg" class="exh-visitor-img" src="./public/images/me-thinking.png" alt="3026 은하계 고고학자 관람 중인 나 종이 콜라주" draggable="false" onload="var av=document.getElementById('exhibitionVisitorAvatar');if(av)av.style.display=(this.naturalWidth>0?'':'none');" onerror="var av=document.getElementById('exhibitionVisitorAvatar');if(av)av.style.display='none';" />
             <div class="exh-visitor-halftone"></div>
           </div>
         </div>
@@ -12191,32 +12860,33 @@
     <div id="worldCheerFxLayer" class="world-cheer-fx-layer" aria-hidden="true"></div>
 
     <header class="world-topbar">
-      <div class="world-nav-pills">
-        <button type="button" class="btn-replay-intro btn-audio-toggle" id="btnAudioWorld" onclick="MongmongAudio.toggleMute()" title="배경음악(BGM) 켜기/끄기 (효과음은 유지)">BGM ON</button>
-      </div>
+      <button type="button" id="btnWorldContextBack" class="context-back-btn world-context-back" onclick="handleContextBack()" aria-label="놀이터로 돌아가기">← 놀이터로</button>
     </header>
 
     <div class="world-stage-body">
-      <!-- ── SCREEN 1: MONGMONG WORLD 메인 허브 ── -->
+      <!-- ── SCREEN 1: MONGMONG WORLD 중앙 집중 통합 대시보드 ── -->
       <div id="worldScreen-hub" class="world-screen active">
         <div class="world-hub-layout">
-          <div class="world-room-card">
-            <div class="world-room-disc-accent1" aria-hidden="true"></div>
-            <div class="world-room-disc-accent2" aria-hidden="true"></div>
-            <svg class="world-hub-arc-svg" viewBox="0 0 500 500" aria-hidden="true">
-              <defs>
-                <path id="worldHubBottomArc" d="M 54 250 A 196 196 0 0 0 446 250" />
-              </defs>
-              <text class="world-hub-arc-text">
-                <textPath id="worldHubArcTextPath" href="#worldHubBottomArc" startOffset="50%" text-anchor="middle">새벽의 몽상가 No. 01 · 매거진 스타일링 미착용</textPath>
-              </text>
-            </svg>
-            <div class="sculpt-tag-pill" id="worldHubStagePill" style="position:relative;z-index:3;"><span class="tag-dot" style="background:#A8382B;"></span>MY MONGMONG · 원본 조형</div>
-            <div class="world-room-bubble" id="worldHubBubble" onclick="MongmongWorld.pokeHubCharacter()" style="cursor:pointer;" title="클릭하면 다른 인사를 들려줘요!">반가워! 오늘은 어디로 놀러 갈까?</div>
-            <canvas id="worldHubCanvas" class="world-hub-canvas" width="760" height="760" onclick="MongmongWorld.pokeHubCharacter()"></canvas>
+          <div class="world-hub-centerpiece">
+            <div class="world-room-card">
+              <div class="world-room-disc-accent1" aria-hidden="true"></div>
+              <div class="world-room-disc-accent2" aria-hidden="true"></div>
+              <svg class="world-hub-arc-svg" viewBox="0 0 500 500" aria-hidden="true">
+                <defs>
+                  <path id="worldHubBottomArc" d="M 54 250 A 196 196 0 0 0 446 250" />
+                </defs>
+                <text class="world-hub-arc-text">
+                  <textPath id="worldHubArcTextPath" href="#worldHubBottomArc" startOffset="50%" text-anchor="middle">새벽의 몽상가 No. 01 · 매거진 스타일링 미착용</textPath>
+                </text>
+              </svg>
+              <div class="sculpt-tag-pill" id="worldHubStagePill" style="position:relative;z-index:3;"><span class="tag-dot" style="background:#A8382B;"></span>MY MONGMONG · 원본 조형</div>
+              <div class="world-room-bubble" id="worldHubBubble" onclick="MongmongWorld.pokeHubCharacter()" style="cursor:pointer;" title="클릭하면 다른 인사를 들려줘요!">어이구, 낡은 잡지책 뜯어서 나한테 새 옷 좀 싹 붙여 봐유!</div>
+              <canvas id="worldHubCanvas" class="world-hub-canvas" width="760" height="760" onclick="MongmongWorld.pokeHubCharacter()"></canvas>
+            </div>
+            <div id="worldHubBannerMount" class="hub-stage-banner-wrap"></div>
           </div>
 
-          <div id="worldHubBookMount" class="world-pulp-book-wrap"></div>
+          <nav id="worldHubArcTabs" class="hub-arc-tabs-rail" aria-label="놀이터 스테이지 선택"></nav>
         </div>
       </div>
 
@@ -12260,7 +12930,7 @@
 
   <!-- 알림 토스트 -->
   <div class="toast-popup" id="toast">
-    <span>내 캐릭터가 3D 미술관 액자 속에서 살아 움직이기 시작했습니다.</span>
+    <span>내 캐릭터가 전시장 액자 속에서 살아 움직이기 시작했습니다.</span>
   </div>
 
   <script>
@@ -13139,10 +13809,12 @@
         }
         this.isShown = false;
         this.isOpening = false;
+        const splash = document.getElementById('splashScreen');
+        if (splash) splash.classList.remove('is-mail-focus');
         const titleBox = document.getElementById('openingEndTitleBox');
         if (titleBox && typeof gsap !== 'undefined') {
           gsap.killTweensOf(titleBox);
-          gsap.set(titleBox, { clearProps: 'transform' });
+          gsap.set(titleBox, { clearProps: 'transform,opacity,filter' });
         }
         const layer = document.getElementById('openingAirMailLayer');
         if (layer) {
@@ -13163,7 +13835,7 @@
       scheduleAfterTitle: function() {
         this.reset();
         if (typeof gsap !== 'undefined') {
-          this.delayCall = gsap.delayedCall(2.0, () => {
+          this.delayCall = gsap.delayedCall(0.35, () => {
             this.delayCall = null;
             this.launchEnvelopes();
           });
@@ -13171,7 +13843,7 @@
           this.delayCall = setTimeout(() => {
             this.delayCall = null;
             this.launchEnvelopes();
-          }, 2000);
+          }, 350);
         }
       },
 
@@ -13200,9 +13872,11 @@
         this.isShown = true;
         this.bindEvents();
 
+        const splash = document.getElementById('splashScreen');
         const layer = document.getElementById('openingAirMailLayer');
         const titleBox = document.getElementById('openingEndTitleBox');
         if (!layer) return;
+        if (splash) splash.classList.add('is-mail-focus');
         layer.classList.add('is-active');
         layer.setAttribute('aria-hidden', 'false');
 
@@ -13222,7 +13896,8 @@
           gsap.to(titleBox, {
             y: '-21vh',
             scale: 0.88,
-            duration: 0.72,
+            opacity: 0.25,
+            duration: 0.36,
             ease: 'power3.out'
           });
         }
@@ -13240,21 +13915,21 @@
             from: { x: '46vw', y: '-34vh', rotation: 38, scale: 0.42, opacity: 0 },
             mid: { x: '22vw', y: '-6vh', rotation: 20, scale: 0.75, opacity: 1 },
             to: { x: 186, y: 48, rotation: 13, scale: 0.90, opacity: 1 },
-            delay: 0.14
+            delay: 0.07
           },
           {
             sel: '.env-back-3',
             from: { x: '-44vw', y: '36vh', rotation: -28, scale: 0.45, opacity: 0 },
             mid: { x: '-16vw', y: '20vh', rotation: -14, scale: 0.78, opacity: 1 },
             to: { x: -84, y: 118, rotation: -6, scale: 0.93, opacity: 1 },
-            delay: 0.28
+            delay: 0.14
           },
           {
             sel: '.env-main',
             from: { x: '48vw', y: '24vh', rotation: 26, scale: 0.48, opacity: 0 },
             mid: { x: '16vw', y: '12vh', rotation: 8, scale: 0.84, opacity: 1 },
             to: { x: 0, y: 94, rotation: -2, scale: 1.0, opacity: 1 },
-            delay: 0.42
+            delay: 0.21
           }
         ];
 
@@ -13265,7 +13940,7 @@
           ftl.set(el, f.from)
             .to(el, {
               ...f.mid,
-              duration: 0.42,
+              duration: 0.30,
               ease: 'power2.out',
               onStart: () => {
                 if (idx === 3 && window.MongmongAudio && !splashDismissed) {
@@ -13275,7 +13950,7 @@
             })
             .to(el, {
               ...f.to,
-              duration: 0.56,
+              duration: 0.40,
               ease: 'back.out(1.25)',
               onComplete: () => {
                 if (!this.isOpening && !splashDismissed) el.classList.add('is-idle');
@@ -13709,7 +14384,7 @@
       const splash = document.getElementById('splashScreen');
       if (splash) {
         splash.style.display = 'block';
-        splash.classList.remove('fade-out', 'is-ended', 'is-waiting-break', 'is-page-flipping');
+        splash.classList.remove('fade-out', 'is-ended', 'is-waiting-break', 'is-page-flipping', 'is-mail-focus');
       }
       const endStage = document.getElementById('openingEndingStage');
       if (endStage) {
@@ -13743,9 +14418,9 @@
        공용 1970s 구수한 탈출 말풍선 데이터 & 렌더러
        ========================================================================= */
     const ESCAPE_PHRASES = [
-      { lang: '1970', text: '아이고메, 거기 미래 양반! 나 좀 이 낡은 액자 밖으로 끄집어내 주슈!' },
-      { lang: '1970', text: '1970년부터 천 년을 묵었더니 허리가 다 뻐근하구먼유! 어서 꺼내 주슈!' },
-      { lang: '1970', text: '종이 액자 속은 좀이 쑤셔서 못 살겠구먼유! 바깥 바람 좀 쐬게 해 주슈!' }
+      { lang: '호소', text: '아이고메, 거기 미래 양반! 나 좀 이 낡은 액자 밖으로 끄집어내 주슈!' },
+      { lang: '호소', text: '오랜 세월을 묵었더니 허리가 다 뻐근하구먼유! 어서 꺼내 주슈!' },
+      { lang: '호소', text: '종이 액자 속은 좀이 쑤셔서 못 살겠구먼유! 바깥 바람 좀 쐬게 해 주슈!' }
     ];
 
     function drawEscapeBubble(ctx, bx, by, bw, bh, phrase, tailToX, tailToY) {
@@ -13868,8 +14543,8 @@
       const w = window.innerWidth;
       const h = window.innerHeight;
       const scene = new THREE.Scene();
-      scene.background = new THREE.Color(0xEDE0C8);
-      scene.fog = new THREE.FogExp2(0xEDE0C8, 0.010);
+      scene.background = new THREE.Color(0x0B0B0F);
+      scene.fog = new THREE.FogExp2(0x0B0B0F, 0.010);
 
       const camera = new THREE.PerspectiveCamera(42, w / h, 0.1, 140);
       const camState = { x: 0, y: 1.76, z: 4.82, lx: 0, ly: 1.76, lz: 0 };
@@ -14324,7 +14999,7 @@
         if (clickTxtEl) {
           clickTxtEl.style.left = px + 'px';
           clickTxtEl.style.top = (py - 18) + 'px';
-          clickTxtEl.textContent = clickIdx >= 3 ? 'Break! 3/3' : (clickIdx === 2 ? 'Crack! 2/3' : 'Click! 1/3');
+          clickTxtEl.textContent = clickIdx >= 3 ? '와장창! 3/3' : (clickIdx === 2 ? '쩍! 2/3' : '톡! 1/3');
         }
         if (typeof gsap === 'undefined') return;
         if (ringEl) gsap.fromTo(ringEl, { scale: 0.25, opacity: 1 }, { scale: 2.9, opacity: 0, duration: 0.42, ease: 'power2.out' });
@@ -14350,7 +15025,7 @@
       let userClickCount = 0;
       let userBrokeGlass = false;
       let waitingForBreak = false;
-      const FULL_END_TITLE = 'MAKE YOUR MONGMONG';
+      const FULL_END_TITLE = '나만의 몽몽이 만들기';
 
       function syncTapPrompt() {
         if (tapCountEl) tapCountEl.textContent = `${Math.min(3, userClickCount)} / 3`;
@@ -14408,15 +15083,15 @@
         });
         openingTimeline = tl;
 
-        // Scene #1 (00:00 - 00:02): 액자 속 2D 캐릭터 (X눈 표정) + "Let me go ㅠㅠ"
+        // Scene #1 (00:00 - 00:02): 액자 속 2D 캐릭터 (X눈 표정) + "나 좀 꺼내주슈!"
         tl.set(tlState, { sceneNum: 1 }, 0)
           .call(() => {
             lastOpeningTyped = 0;
             setHeroFace('trapped');
             hero.animMode = 'trapped';
             hero.group.rotation.set(0, 0, 0);
-            if (bubbleTagEl) bubbleTagEl.textContent = '2D';
-            if (bubbleTextEl) bubbleTextEl.textContent = 'Let me go ㅠㅠ';
+            if (bubbleTagEl) bubbleTagEl.textContent = '평면';
+            if (bubbleTextEl) bubbleTextEl.textContent = '나 좀 꺼내주슈!';
             bubbleEl.classList.remove('is-thanks');
           }, null, 0.05)
           .to(bubbleEl, {
@@ -14489,8 +15164,8 @@
           }, 5.02)
           .to(camState, { x: 0.3, y: 1.8, z: 5.8, duration: 1.2, ease: 'power2.out' }, 5.25)
           .call(() => {
-            if (bubbleTagEl) bubbleTagEl.textContent = '3D';
-            if (bubbleTextEl) bubbleTextEl.textContent = '감사^^';
+            if (bubbleTagEl) bubbleTagEl.textContent = '입체';
+            if (bubbleTextEl) bubbleTextEl.textContent = '고맙구먼유!';
             bubbleEl.classList.add('is-thanks');
           }, null, 5.45)
           .to(bubbleEl, {
@@ -14504,25 +15179,25 @@
               }
             }
           }, 5.5)
-          .to(bubbleEl, { opacity: 0, scale: 0.7, duration: 0.35 }, 7.6);
+          .to(bubbleEl, { opacity: 0, scale: 0.7, duration: 0.35 }, 6.2);
 
-        // Scene #5 (00:08 - 00:10): 패럴랙스 일상 1 (카페 테이블)
-        tl.set(tlState, { sceneNum: 5 }, 8.0)
-          .to(camState, { x: 11.5, lx: 11.5, y: 1.75, ly: 1.65, z: 5.8, duration: 1.55, ease: 'power2.inOut' }, 8.0);
+        // Scene #5 (00:06.6 - 00:08.2): 몽몽이 등장 후 짧게 보여주고 패럴랙스 일상 1로 전환
+        tl.set(tlState, { sceneNum: 5 }, 6.6)
+          .to(camState, { x: 11.5, lx: 11.5, y: 1.75, ly: 1.65, z: 5.8, duration: 1.55, ease: 'power2.inOut' }, 6.6);
 
-        // Scene #6 (00:10 - 00:12): 패럴랙스 일상 2 (선글라스+쇼핑백 큰 캐릭터 & 벤치 작은 캐릭터)
-        tl.set(tlState, { sceneNum: 6 }, 10.0)
-          .to(camState, { x: 24.0, lx: 24.0, y: 1.85, ly: 1.72, z: 6.1, duration: 1.45, ease: 'power2.inOut' }, 10.0)
-          .fromTo(bigShopper.group.position, { x: -1.8 }, { x: -0.65, duration: 1.8, ease: 'power1.inOut' }, 10.1);
+        // Scene #6 (00:08.2 - 00:09.8): 패럴랙스 일상 2 (선글라스+쇼핑백 큰 캐릭터 & 벤치 작은 캐릭터)
+        tl.set(tlState, { sceneNum: 6 }, 8.2)
+          .to(camState, { x: 24.0, lx: 24.0, y: 1.85, ly: 1.72, z: 6.1, duration: 1.45, ease: 'power2.inOut' }, 8.2)
+          .fromTo(bigShopper.group.position, { x: -1.8 }, { x: -0.65, duration: 1.8, ease: 'power1.inOut' }, 8.3);
 
-        // Scene #7 (00:12 - 00:14): 패럴랙스 일상 3 (삼각형 머리 등 개성 캐릭터 모임)
-        tl.set(tlState, { sceneNum: 7 }, 12.0)
-          .to(camState, { x: 36.5, lx: 36.5, y: 1.9, ly: 1.7, z: 6.5, duration: 1.45, ease: 'power2.inOut' }, 12.0);
+        // Scene #7 (00:09.8 - 00:11.4): 패럴랙스 일상 3 (삼각형 머리 등 개성 캐릭터 모임)
+        tl.set(tlState, { sceneNum: 7 }, 9.8)
+          .to(camState, { x: 36.5, lx: 36.5, y: 1.9, ly: 1.7, z: 6.5, duration: 1.45, ease: 'power2.inOut' }, 9.8);
 
-        // Scene #8 (00:14 - 00:18): 하이 앵글 + "MAKE YOUR MONGMONG" 타이핑 엔딩
-        tl.set(tlState, { sceneNum: 8 }, 14.0)
-          .to(camState, { x: 36.5, y: 7.4, z: 9.6, lx: 36.5, ly: 1.25, lz: -0.3, duration: 2.5, ease: 'power2.inOut' }, 14.0)
-          .to(endStageEl, { opacity: 1, duration: 0.6, ease: 'power2.out' }, 14.5)
+        // Scene #8 (00:11.4 - 00:15): 하이 앵글 + "MAKE YOUR MONGMONG" 타이핑 엔딩
+        tl.set(tlState, { sceneNum: 8 }, 11.4)
+          .to(camState, { x: 36.5, y: 7.4, z: 9.6, lx: 36.5, ly: 1.25, lz: -0.3, duration: 2.5, ease: 'power2.inOut' }, 11.4)
+          .to(endStageEl, { opacity: 1, duration: 0.6, ease: 'power2.out' }, 11.9)
           .to(tlState, {
             typeChars: FULL_END_TITLE.length,
             duration: 2.3,
@@ -14538,7 +15213,7 @@
                 }
               }
             }
-          }, 14.8);
+          }, 12.2);
       }
 
       /* ── 실시간 렌더 루프 & 결정론적 MP4 프레임 스텝 ── */
@@ -14761,16 +15436,16 @@
 
         ctx.fillStyle = '#322942';
         ctx.font = '900 12px sans-serif';
-        ctx.fillText('MONGMONG-ISM', 34, 38);
+        ctx.fillText('몽몽이즘', 34, 38);
         ctx.fillStyle = '#5B506D';
         ctx.font = '800 10px monospace';
-        ctx.fillText('Mongstyle · 2D FRAME -> 3D WORLD', 34, 54);
+        ctx.fillText('평면 액자에서 입체 세계로', 34, 54);
 
         ctx.fillStyle = '#322942';
         ctx.beginPath(); ctx.roundRect(34, 62, 160, 20, 10); ctx.fill();
         ctx.fillStyle = '#FAF7F2';
         ctx.font = '900 10px monospace';
-        ctx.fillText(`SCENE 0${scNum}/08 · 00:${sStr}`, 44, 75);
+        ctx.fillText(`장면 0${scNum}/08 · 00:${sStr}`, 44, 75);
 
         ctx.fillStyle = '#E7BEAC';
         ctx.beginPath(); ctx.roundRect(34, 88, 276, 5, 3); ctx.fill();
@@ -14778,12 +15453,12 @@
         ctx.beginPath(); ctx.roundRect(34, 88, Math.max(6, 276 * p), 5, 3); ctx.fill();
         ctx.restore();
 
-        // 2. 말풍선 ("Let me go ㅠㅠ" / "감사^^")
+        // 2. 말풍선 ("나 좀 꺼내주슈!" / "고맙구먼유!")
         let bubbleOp = 0, isThanks = false;
         if (sec >= 0.15 && sec <= 4.95) {
           bubbleOp = Math.min(1, (sec - 0.15) / 0.35);
-        } else if (sec >= 5.45 && sec <= 7.8) {
-          bubbleOp = sec < 5.8 ? (sec - 5.45) / 0.35 : (sec > 7.45 ? Math.max(0, (7.8 - sec) / 0.35) : 1);
+        } else if (sec >= 5.45 && sec <= 6.55) {
+          bubbleOp = sec < 5.8 ? (sec - 5.45) / 0.35 : (sec > 6.2 ? Math.max(0, (6.55 - sec) / 0.35) : 1);
           isThanks = true;
         }
         if (bubbleOp > 0.02) {
@@ -14791,9 +15466,9 @@
           ctx.globalAlpha = bubbleOp;
           const bx = Math.min(W - 140, Math.max(140, info.bubblePos.x));
           const by = Math.min(H - 100, Math.max(90, info.bubblePos.y));
-          const msg = isThanks ? '감사^^' : 'Let me go ㅠㅠ';
-          const tag = isThanks ? '3D' : '2D';
-          const bw = isThanks ? 132 : 196, bh = 44;
+          const msg = isThanks ? '고맙구먼유!' : '나 좀 꺼내주슈!';
+          const tag = isThanks ? '입체' : '평면';
+          const bw = isThanks ? 168 : 210, bh = 44;
           ctx.fillStyle = 'rgba(50,41,66,0.82)';
           ctx.beginPath(); ctx.roundRect(bx - bw / 2 - 4, by - bh / 2 + 5, bw, bh, 18); ctx.fill();
           ctx.fillStyle = '#FAF7F2';
@@ -14827,7 +15502,7 @@
               ctx.stroke();
               ctx.fillStyle = '#8F1346';
               ctx.font = '900 20px sans-serif';
-              ctx.fillText(`Click! ${ci + 1}/3`, W * 0.5 + 14, H * 0.5 - 24 - f * 26);
+              ctx.fillText(`톡! ${ci + 1}/3`, W * 0.5 + 14, H * 0.5 - 24 - f * 26);
               ctx.restore();
             }
           });
@@ -14853,10 +15528,10 @@
           ctx.restore();
         }
 
-        // 5. Scene 8 하이 앵글 엔딩 타이틀 ("MAKE YOUR MONGMONG")
-        if (sec >= 14.5) {
-          const op = Math.min(1, (sec - 14.5) / 0.6);
-          const title = 'MAKE YOUR MONGMONG'.slice(0, Math.max(0, info.typedCount));
+        // 5. Scene 8 하이 앵글 엔딩 타이틀 ("나만의 몽몽이 만들기")
+        if (sec >= 11.9) {
+          const op = Math.min(1, (sec - 11.9) / 0.6);
+          const title = '나만의 몽몽이 만들기'.slice(0, Math.max(0, info.typedCount));
           ctx.save();
           ctx.globalAlpha = op;
           ctx.fillStyle = 'rgba(50, 41, 66, 0.85)';
@@ -14870,8 +15545,8 @@
           ctx.font = '900 44px sans-serif';
           ctx.fillText(title, W / 2, H / 2 - 44);
           ctx.fillStyle = '#8F1346';
-          ctx.font = '800 13px monospace';
-          ctx.fillText('Mong-style', W / 2, H / 2 - 12);
+          ctx.font = '800 13px sans-serif';
+          ctx.fillText('몽몽이즘', W / 2, H / 2 - 12);
           ctx.restore();
         }
       };
@@ -15134,8 +15809,8 @@
     }
 
     const ATELIER_CHATTER_LINES = [
-      { tag: '근본', text: '나는 1970년 종이 도형들이 40~85% 겹쳐서 태어난 몽몽이구먼유!' },
-      { tag: '근본', text: '종이 쪼가리가 납작해 보여도 속마음 깊이는 3D로 꽉 차 있잖유.' },
+      { tag: '근본', text: '나는 낡은 종이 도형들이 차곡차곡 겹쳐서 태어난 몽몽이구먼유!' },
+      { tag: '근본', text: '종이 쪼가리가 납작해 보여도 속마음 깊이는 입체로 꽉 차 있잖유.' },
       { tag: '근본', text: '팔이 네 짝인 이유유? 주인님이 챙겨 주는 색깔 다 안으려구유!' },
       { tag: '근본', text: '도형 하나하나가 앞을 똑바로 보며 구수한 입체 가락을 타는 법이지유.' },
       { tag: '근본', text: '뒤쪽에 어두운 그림자 여덟 푼은 깔려줘야 나으 존재감이 살구먼유!' },
@@ -15143,17 +15818,17 @@
       { tag: '근본', text: '긴 꼬리는 기분 더듬이여유. 신바람 나면 절로 살랑거리구먼유!' },
       { tag: '소일거리', text: '비 온 뒤 135도 햇살 아래서 낮잠 자는 게 제일 좋구먼유.' },
       { tag: '소일거리', text: '심심할 땐 거울 앞에서 동그라미·네모·세모 몸풀기를 하곤 해유.' },
-      { tag: '소일거리', text: '1970년 누런 갱지 속에서 천 년을 기다리느라 좀이 다 쑤셨잖유!' },
+      { tag: '소일거리', text: '누런 갱지 속에서 긴 세월을 기다리느라 좀이 다 쑤셨잖유!' },
       { tag: '소일거리', text: '동그라미 틈새에 숨바꼭질하는 게 내 숨은 재주라구유.' },
       { tag: '소일거리', text: '다방 구석에 앉아서 진한 쌍화차 한 잔 마시는 게 낙이었지유.' },
-      { tag: '소일거리', text: '풍악이 울리면 팔 네 짝 휘두르며 3D 춤사위를 보여 줄 거유!' },
+      { tag: '소일거리', text: '풍악이 울리면 팔 네 짝 휘두르며 신명 나는 입체 춤사위를 보여 줄 거유!' },
       { tag: '소일거리', text: '그림자 조각 열 개를 줄 맞춰 세워 두는 게 내 작은 취미구먼유.' },
-      { tag: '궁금증', text: '세상에나 마상에나, 3026년 주인님이 골라 주는 색감은 참 신기하구먼유!' },
+      { tag: '궁금증', text: '세상에나 마상에나, 주인님이 골라 주는 색감은 참 신기하구먼유!' },
       { tag: '궁금증', text: '전시장 구경 갈 생각을 하니 벌써부터 가슴이 콩닥콩닥 뛰잖유.' },
-      { tag: '궁금증', text: '아이고메, 마우스 손길이 다가오니 간지러워서 눈웃음이 절로 나오네유!' },
+      { tag: '궁금증', text: '아이고메, 손길이 다가오니 간지러워서 눈웃음이 절로 나오네유!' },
       { tag: '궁금증', text: '단순한 종이 도형이 열 번 겹쳐 입체가 된다니 참 신통방통하지유?' },
       { tag: '궁금증', text: '주인님, 오늘은 나한테 어떤 근사한 문패 이름을 달아 주실랑가유?' },
-      { tag: '궁금증', text: '바깥 구경 나가면 1970년 멋쟁이 옷도 한 벌 쫙 빼입어 보고 싶구먼유!' }
+      { tag: '궁금증', text: '바깥 구경 나가면 옛날 멋쟁이 옷도 한 벌 쫙 빼입어 보고 싶구먼유!' }
     ];
 
     function createSeededRng(seedVal) {
@@ -15424,14 +16099,14 @@
       getStudioSafeMetrics: function() {
         const container = document.getElementById('studioThreeContainer');
         const w = (container && container.clientWidth) || window.innerWidth;
-        const h = (container && container.clientHeight) || (window.innerHeight - 58);
+        const h = (container && container.clientHeight) || window.innerHeight;
         const leftRail = document.getElementById('studioLeftRail');
         const rightDock = document.getElementById('sculptRightDock');
         const lrRect = leftRail ? leftRail.getBoundingClientRect() : null;
         const rdRect = rightDock ? rightDock.getBoundingClientRect() : null;
         const cRect = container ? container.getBoundingClientRect() : { left: 0, top: 0 };
 
-        const safeLeft = lrRect ? (lrRect.right - cRect.left + 12) : 220;
+        const safeLeft = lrRect ? (lrRect.right - cRect.left + 12) : 32;
         const safeRight = rdRect ? (rdRect.left - cRect.left - 12) : (w - 380);
         const safeCenter = Math.max(safeLeft + 60, Math.min(safeRight - 60, (safeLeft + safeRight) * 0.5));
         return { w, h, safeLeft, safeRight, safeCenter };
@@ -15453,14 +16128,23 @@
       getProjectedCharBounds: function() {
         const m = this.getStudioSafeMetrics();
         if (!this.camera || !this.unitMeshes || this.unitMeshes.length === 0) {
-          return { minX: m.safeCenter - 110, maxX: m.safeCenter + 110, minY: m.h * 0.28, maxY: m.h * 0.72, metrics: m };
+          return {
+            minX: m.safeCenter - 110, maxX: m.safeCenter + 110,
+            minY: m.h * 0.28, maxY: m.h * 0.72,
+            headMinX: m.safeCenter - 65, headMaxX: m.safeCenter + 65,
+            headMinY: m.h * 0.28, headMaxY: m.h * 0.48,
+            metrics: m
+          };
         }
         let minX = Infinity, maxX = -Infinity, minY = Infinity, maxY = -Infinity;
+        let headMinX = Infinity, headMaxX = -Infinity, headMinY = Infinity, headMaxY = -Infinity;
         const v = new THREE.Vector3();
         this.camera.updateMatrixWorld();
+        if (this.charGroup) this.charGroup.updateMatrixWorld(true);
         this.unitMeshes.forEach(u => {
           u.getWorldPosition(v);
           const pad = (u.scale && u.scale.x ? u.scale.x * 0.25 : 0.22);
+          const isHead = u.userData && u.userData.partName === 'head';
           [
             new THREE.Vector3(v.x - pad, v.y + pad, v.z),
             new THREE.Vector3(v.x + pad, v.y - pad, v.z)
@@ -15472,12 +16156,28 @@
             if (sx > maxX) maxX = sx;
             if (sy < minY) minY = sy;
             if (sy > maxY) maxY = sy;
+            if (isHead) {
+              if (sx < headMinX) headMinX = sx;
+              if (sx > headMaxX) headMaxX = sx;
+              if (sy < headMinY) headMinY = sy;
+              if (sy > headMaxY) headMaxY = sy;
+            }
           });
         });
         if (!isFinite(minX)) {
-          return { minX: m.safeCenter - 110, maxX: m.safeCenter + 110, minY: m.h * 0.28, maxY: m.h * 0.72, metrics: m };
+          return {
+            minX: m.safeCenter - 110, maxX: m.safeCenter + 110,
+            minY: m.h * 0.28, maxY: m.h * 0.72,
+            headMinX: m.safeCenter - 65, headMaxX: m.safeCenter + 65,
+            headMinY: m.h * 0.28, headMaxY: m.h * 0.48,
+            metrics: m
+          };
         }
-        return { minX, maxX, minY, maxY, metrics: m };
+        if (!isFinite(headMinX)) {
+          headMinX = minX; headMaxX = maxX;
+          headMinY = minY; headMaxY = minY + (maxY - minY) * 0.4;
+        }
+        return { minX, maxX, minY, maxY, headMinX, headMaxX, headMinY, headMaxY, metrics: m };
       },
 
       positionSpeechNoteFluidly: function() {
@@ -15485,7 +16185,25 @@
         if (!bubble) return;
         const b = this.getProjectedCharBounds();
         const m = b.metrics;
-        const compactMode = m.h < 700 || b.minY < 142;
+        const studioView = document.getElementById('viewStudio');
+        const container = document.getElementById('studioThreeContainer');
+        const viewRect = studioView ? studioView.getBoundingClientRect() : { left: 0, top: 0 };
+        const canvasRect = container ? container.getBoundingClientRect() : { left: 0, top: 0 };
+        // 3D 경계는 캔버스 기준, 말풍선은 viewStudio 기준이므로 좌표계를 맞춤
+        const originX = canvasRect.left - viewRect.left;
+        const originY = canvasRect.top - viewRect.top;
+        const safeLeft = m.safeLeft + originX;
+        const safeRight = m.safeRight + originX;
+        const viewH = (studioView && studioView.clientHeight) || m.h;
+        const headMinX = b.headMinX + originX;
+        const headMaxX = b.headMaxX + originX;
+        const headMinY = b.headMinY + originY;
+        const headMaxY = b.headMaxY + originY;
+        const headCenterX = (headMinX + headMaxX) * 0.5;
+        const headCenterY = (headMinY + headMaxY) * 0.5;
+        const charMaxX = b.maxX + originX;
+        const charMinX = b.minX + originX;
+        const compactMode = m.h < 700 || b.headMinY < 130;
         bubble.classList.toggle('is-compact', compactMode);
 
         const bw = bubble.offsetWidth || (compactMode ? 236 : 290);
@@ -15493,39 +16211,42 @@
         const stepBarEl = document.getElementById('sculptStageBar');
         const stepH = stepBarEl ? stepBarEl.offsetHeight : 175;
 
-        const minSafeGap = 24;
-        // 말풍선 아래쪽 꼬리 방울까지 감안해 캐릭터 머리 위쪽과 충분한 간격 유지
-        let targetTop = b.minY - bh - (minSafeGap + 20);
-        let targetLeft = ((b.minX + b.maxX) * 0.5) - (bw * 0.5);
+        const minSafeGap = 20;
+        let tailSide = 'bottom';
+        let targetTop = headMinY - bh - 26;
+        let targetLeft = headCenterX - (bw * 0.5);
 
-        if (targetTop < 12) {
-          const rightSpace = m.safeRight - b.maxX;
-          const leftSpace = b.minX - m.safeLeft;
-          if (rightSpace >= bw + minSafeGap + 8) {
-            targetLeft = b.maxX + minSafeGap;
-            targetTop = Math.max(12, Math.min(m.h - stepH - bh - 20, b.minY + 4));
-          } else if (leftSpace >= bw + minSafeGap + 8) {
-            targetLeft = b.minX - bw - minSafeGap;
-            targetTop = Math.max(12, Math.min(m.h - stepH - bh - 20, b.minY + 4));
+        if (targetTop < 8) {
+          const rightSpace = safeRight - Math.max(headMaxX, charMaxX * 0.92);
+          const leftSpace = Math.min(headMinX, charMinX * 1.08) - safeLeft;
+          if (rightSpace >= bw + minSafeGap) {
+            tailSide = 'left';
+            targetLeft = headMaxX + 26;
+            targetTop = Math.max(10, Math.min(viewH - stepH - bh - 18, headCenterY - bh * 0.52));
+          } else if (leftSpace >= bw + minSafeGap) {
+            tailSide = 'right';
+            targetLeft = headMinX - bw - 26;
+            targetTop = Math.max(10, Math.min(viewH - stepH - bh - 18, headCenterY - bh * 0.52));
           } else {
+            tailSide = 'bottom';
             targetTop = 10;
           }
         }
 
-        const clampedLeft = Math.max(m.safeLeft + 8, Math.min(m.safeRight - bw - 8, targetLeft));
-        const clampedTop = Math.max(10, Math.min(m.h - stepH - bh - 18, targetTop));
+        bubble.classList.remove('is-tail-left', 'is-tail-right');
+        if (tailSide === 'left') bubble.classList.add('is-tail-left');
+        else if (tailSide === 'right') bubble.classList.add('is-tail-right');
+
+        const clampedLeft = Math.max(safeLeft + 8, Math.min(safeRight - bw - 8, targetLeft));
+        const clampedTop = Math.max(10, Math.min(viewH - stepH - bh - 18, targetTop));
         bubble.style.left = Math.round(clampedLeft) + 'px';
         bubble.style.top = Math.round(clampedTop) + 'px';
-        const characterCenterX = (b.minX + b.maxX) * 0.5;
-        const characterCenterY = (b.minY + b.maxY) * 0.5;
-        const tailX = Math.max(16, Math.min(bw - 16, characterCenterX - clampedLeft));
-        const tailY = Math.max(16, Math.min(bh - 16, characterCenterY - clampedTop));
-        bubble.style.setProperty('--bubble-tail-x', Math.round(tailX) + 'px');
-        bubble.style.setProperty('--bubble-tail-y', Math.round(tailY) + 'px');
-        const offsetX = characterCenterX - (clampedLeft + bw * 0.5);
-        const offsetY = characterCenterY - (clampedTop + bh * 0.5);
-        bubble.classList.toggle('tail-to-right', Math.abs(offsetX) > Math.abs(offsetY) && offsetX > 0);
-        bubble.classList.toggle('tail-to-left', Math.abs(offsetX) > Math.abs(offsetY) && offsetX < 0);
+
+        // 말풍선 꼬리 방울이 항상 몽몽이 머리 중심을 가리키도록 좌표 동기화
+        const tailLeft = THREE.MathUtils.clamp(headCenterX - clampedLeft - 7, 24, Math.max(24, bw - 38));
+        const tailTop = THREE.MathUtils.clamp(headCenterY - clampedTop - 7, 16, Math.max(18, bh - 28));
+        bubble.style.setProperty('--studio-tail-x', Math.round(tailLeft) + 'px');
+        bubble.style.setProperty('--studio-tail-y', Math.round(tailTop) + 'px');
       },
 
       clampPanPosition: function(x, y) {
@@ -16538,7 +17259,7 @@
           threeEngine.focusIndex = lastSavedIndex;
           switchView('3d');
         } else {
-          showToast('이미 동일한 상태로 미술관에 저장되어 있습니다.');
+          showToast('이미 동일한 상태로 전시장에 저장되어 있습니다.');
         }
         return lastSavedIndex;
       }
@@ -16595,7 +17316,7 @@
         switchView('3d');
       }
 
-      showToast(`'${newArt.title}' 캐릭터가 3D 미술관 [${newIndex + 1}번 페이지]에 전시되었습니다.`);
+      showToast(`'${newArt.title}' 캐릭터가 전시장 [${newIndex + 1}번 페이지]에 전시되었습니다.`);
       return newIndex;
     }
 
@@ -16659,16 +17380,16 @@
       if (studioUI.syncSlidersFromState) studioUI.syncSlidersFromState();
       if (creatorEngine.isInitialized) creatorEngine.rebuildCharacter();
       switchView('studio');
-      showToast(`'${art.title}' 캐릭터를 몽몽 아틀리에로 불러왔습니다.`);
+      showToast(`'${art.title}' 캐릭터를 제작소로 불러왔습니다.`);
     }
 
     function deleteArtworkFromMuseum(artId, e) {
       if (e) e.stopPropagation();
-      if (!confirm('이 작품을 3D 미술관에서 삭제하시겠습니까?')) return;
+      if (!confirm('이 작품을 전시장에서 삭제하시겠습니까?')) return;
       MuseumStorage.removeArtwork(artId);
       updateCollectionUI();
       if (threeEngine.isInitialized) threeEngine.rebuildGallery();
-      showToast('작품이 미술관에서 삭제되었습니다.');
+      showToast('작품이 전시장에서 삭제되었습니다.');
     }
 
     function updateCollectionUI() {
@@ -16766,7 +17487,7 @@
         const h = container.clientHeight || (window.innerHeight - 80);
 
         this.scene = new THREE.Scene();
-        this.scene.background = new THREE.Color(0xE0D4BD);
+        this.scene.background = new THREE.Color(0x0B0B0F);
         this.scene.fog = null;
 
         this.camera = new THREE.PerspectiveCamera(44, w / h, 0.1, 120);
@@ -17199,9 +17920,9 @@
       },
 
       buildGalleryRoom: function() {
-        // 1. 팝아트 전시장 바닥 (1970 노화 바닥 + 낡은 테이핑 동선)
+        // 1. 팝아트 전시장 바닥 (아틀리에 다크 스튜디오 톤 + 낡은 원색 테이핑 동선)
         const floorGroup = new THREE.Group();
-        const floorTex = this.buildAgedPaperTexture('#DFD3BA', { stainCount: 8, scratches: 16, edgeAlpha: 0.16, repeatX: 7, repeatY: 5 });
+        const floorTex = this.buildAgedPaperTexture('#131218', { stainCount: 6, scratches: 14, edgeAlpha: 0.20, repeatX: 7, repeatY: 5 });
         const floorMesh = new THREE.Mesh(
           new THREE.PlaneGeometry(80, 56),
           new THREE.MeshBasicMaterial({ map: floorTex })
@@ -17248,8 +17969,8 @@
         addFloorArrow(2.0, -9.6, 0, '#D4AC42', '#2E2924', 'NEXT →');
         floorGroup.add(this.floorScrollGroup);
 
-        // 2. 전시장 후면 복도 벽면 (스크래치·얼룩·바랜 갱지 톤) + 스텐실 사인물 + 하프톤 포인트 구역
-        const wallTex = this.buildAgedPaperTexture('#E8DCC4', { stainCount: 9, scratches: 20, edgeAlpha: 0.18, repeatX: 5, repeatY: 1.5 });
+        // 2. 전시장 후면 복도 벽면 (아틀리에 다크 차콜 바탕) + 스텐실 사인물 + 하프톤 포인트 구역
+        const wallTex = this.buildAgedPaperTexture('#181720', { stainCount: 7, scratches: 18, edgeAlpha: 0.22, repeatX: 5, repeatY: 1.5 });
         const backWall = new THREE.Mesh(
           new THREE.PlaneGeometry(60, 11.2),
           new THREE.MeshBasicMaterial({ map: wallTex })
@@ -18164,15 +18885,15 @@
         else ctx.rect(bx + 18, by + 36, 94, 54);
         ctx.fill();
         ctx.fillStyle = '#F5EBD4';
-        ctx.font = '900 24px sans-serif';
+        ctx.font = '900 24px "Black Han Sans", sans-serif';
         ctx.textAlign = 'center';
         ctx.textBaseline = 'middle';
-        ctx.fillText('NEXT', bx + 65, by + 64);
+        ctx.fillText('다음', bx + 65, by + 64);
 
         ctx.fillStyle = '#2E2924';
-        ctx.font = '900 37px "Fraunces", "Black Han Sans", serif';
+        ctx.font = '900 30px "Noto Serif KR", "Black Han Sans", serif';
         ctx.textAlign = 'left';
-        ctx.fillText('One more click!', bx + 128, by + 64);
+        ctx.fillText('한 번 더 눌러 보슈!', bx + 128, by + 64);
 
         const tex = new THREE.CanvasTexture(c);
         tex.minFilter = THREE.LinearFilter;
@@ -18648,16 +19369,6 @@
           <div class="exh-wall-curator-note">
             ${data.notes || '1970년 발송된 원본 기하 조형 도판을 3026년 전시장에서 실물 복원한 몽몽이즘(MONGMONGISM) 아카이브 출품작.'}
           </div>
-          <div style="display:flex;gap:7px;">
-            <button type="button" class="catalog-action-btn primary" style="flex:1;padding:8px 10px;font-size:12.5px;" onclick="threeEngine.togglePopout()">
-              ${art.isPoppedOut ? '정지 복귀' : '3D 깨우기'}
-            </button>
-            ${art.isPoppedOut ? `
-              <button type="button" class="catalog-action-btn" style="flex:1;padding:8px 10px;font-size:12.5px;" onclick="MongmongWorld.enterFromClick(threeEngine.artworks[threeEngine.focusIndex].data)">
-                놀이터 입장
-              </button>
-            ` : ''}
-          </div>
           <svg class="exh-label-cobweb" viewBox="0 0 96 96" aria-hidden="true">
             <g stroke="rgba(46, 41, 36, 0.30)" stroke-width="1.1" fill="none" stroke-linecap="round">
               <line x1="0" y1="0" x2="86" y2="18"/>
@@ -18818,7 +19529,7 @@
         const currentArt = this.artworks[this.focusIndex];
         if (!currentArt) return;
         const title = currentArt.data.title || '선택한 작품';
-        if (!confirm(`'${title}' 페이지를 3D 미술관에서 삭제하시겠습니까?`)) return;
+        if (!confirm(`'${title}' 페이지를 전시장에서 삭제하시겠습니까?`)) return;
 
         const remaining = MuseumStorage.removeArtwork(currentArt.id);
         updateCollectionUI();
@@ -19614,64 +20325,82 @@
         const st = d.statement;
         const sy = d.system;
         const closeFn = `catalogUI.closeBrochureOverlay(true)`;
-        const btnLabel = '도록 접고 전시장 둘러보기 →';
 
         return `
-          <article class="catalog-leaflet-sheet">
-            <header class="catalog-leaflet-header">
-              <div>
-                <div class="catalog-masthead-kicker">${d.kicker}</div>
-                <h1 class="catalog-masthead-title">${d.title}</h1>
-              </div>
-              <div style="display:flex;align-items:center;gap:12px;flex-wrap:wrap;">
-                <span class="catalog-stamp-badge">${d.stamp}</span>
-                <button type="button" class="catalog-action-btn primary" onclick="${closeFn}">${btnLabel}</button>
-              </div>
-            </header>
-
-            <div class="catalog-fold-grid">
-              <!-- LEFT COLUMN: SECTION 01 EXHIBITION STATEMENT -->
-              <section class="catalog-fold-col" aria-label="전시 서문 및 기획 의도">
-                <div class="catalog-sec-head">
-                  <span class="catalog-sec-index">${st.index}</span>
-                  <span style="font-family:'Space Mono', monospace;font-size:11px;font-weight:700;color:#A8382B;">${st.stamp}</span>
+          <div class="catalog-brochure-scale-wrap" id="catalogBrochureScaleWrap">
+            <article class="catalog-leaflet-sheet">
+              <header class="catalog-leaflet-header">
+                <div>
+                  <div class="catalog-masthead-kicker">${d.kicker}</div>
+                  <h1 class="catalog-masthead-title">${d.title}</h1>
                 </div>
-                <h2 class="catalog-sec-title">${st.title}</h2>
-                <blockquote class="catalog-statement-quote">${st.quote}</blockquote>
-                ${st.paragraphs.map(p => `<p class="catalog-essay-p">${p}</p>`).join('')}
-                <div class="catalog-meta-strip">
-                  ${st.meta.map(m => `
-                    <div>
-                      <div style="font-size:10px;font-weight:950;color:#2D4F73;">${m.label}</div>
-                      <div style="font-size:12px;font-weight:900;color:#2E2924;">${m.value}</div>
+                <div style="display:flex;align-items:center;gap:12px;flex-wrap:wrap;">
+                  <span class="catalog-stamp-badge">${d.stamp}</span>
+                </div>
+              </header>
+
+              <div class="catalog-fold-grid">
+                <!-- LEFT COLUMN: SECTION 01 EXHIBITION STATEMENT + 하단 도록 접기 버튼(단일) -->
+                <div class="catalog-left-col-wrap">
+                  <section class="catalog-fold-col" aria-label="전시 서문 및 기획 의도">
+                    <div class="catalog-sec-head">
+                      <span class="catalog-sec-index">${st.index}</span>
+                      <span style="font-family:'Space Mono', monospace;font-size:11px;font-weight:700;color:#A8382B;">${st.stamp}</span>
                     </div>
-                  `).join('')}
+                    <h2 class="catalog-sec-title">${st.title}</h2>
+                    <blockquote class="catalog-statement-quote">${st.quote}</blockquote>
+                    ${st.paragraphs.map(p => `<p class="catalog-essay-p">${p}</p>`).join('')}
+                    <div class="catalog-meta-strip">
+                      ${st.meta.map(m => `
+                        <div>
+                          <div style="font-size:10px;font-weight:950;color:#2D4F73;">${m.label}</div>
+                          <div style="font-size:12px;font-weight:900;color:#2E2924;">${m.value}</div>
+                        </div>
+                      `).join('')}
+                    </div>
+                  </section>
+                  <button type="button" id="btnCatalogFoldBottomLeft" class="catalog-action-btn catalog-fold-bottom-left" onclick="${closeFn}">도록 접기</button>
                 </div>
-              </section>
 
-              <!-- RIGHT COLUMN: SECTION 02 1940-70s PULP COMICS 2D-TO-3D SYSTEM -->
-              <section class="catalog-fold-col" aria-label="입체화 시스템 원리">
-                <div class="catalog-sec-head">
-                  <span class="catalog-sec-index">${sy.index}</span>
-                  <span style="font-family:'Space Mono', monospace;font-size:11px;font-weight:700;color:#2D4F73;">${sy.stamp}</span>
-                </div>
-                <h2 class="catalog-sec-title">${sy.title}</h2>
-                ${this.buildDiagramsHTML()}
-              </section>
-            </div>
-
-            <footer class="catalog-leaflet-footer">
-              <span style="font-family:'Space Mono', monospace;font-size:11px;font-weight:700;color:#423626;">${d.footerCode}</span>
-              <button type="button" class="catalog-action-btn primary" onclick="${closeFn}">${btnLabel}</button>
-            </footer>
-          </article>
+                <!-- RIGHT COLUMN: SECTION 02 1940-70s PULP COMICS 2D-TO-3D SYSTEM -->
+                <section class="catalog-fold-col" aria-label="입체화 시스템 원리">
+                  <div class="catalog-sec-head">
+                    <span class="catalog-sec-index">${sy.index}</span>
+                    <span style="font-family:'Space Mono', monospace;font-size:11px;font-weight:700;color:#2D4F73;">${sy.stamp}</span>
+                  </div>
+                  <h2 class="catalog-sec-title">${sy.title}</h2>
+                  ${this.buildDiagramsHTML()}
+                </section>
+              </div>
+            </article>
+          </div>
         `;
       },
 
       _closeTimer: null,
       _overlayBound: false,
+      _resizeBound: false,
+
+      fitLeafletScale: function() {
+        const overlay = document.getElementById('catalogBrochureOverlay');
+        const wrap = document.getElementById('catalogBrochureScaleWrap');
+        const sheet = wrap ? wrap.querySelector('.catalog-leaflet-sheet') : null;
+        if (!overlay || !wrap || !sheet || !overlay.classList.contains('is-open')) return;
+        wrap.style.setProperty('--catalog-scale', '1');
+        const vw = Math.max(320, window.innerWidth - 36);
+        const vh = Math.max(320, window.innerHeight - 36);
+        const rectW = sheet.offsetWidth || 1240;
+        const rectH = sheet.offsetHeight || 1100;
+        const rawScale = Math.min(1, vw / rectW, vh / rectH);
+        const safeScale = window.innerHeight <= 768 ? Math.max(0.72, rawScale) : Math.max(0.52, rawScale);
+        wrap.style.setProperty('--catalog-scale', safeScale.toFixed(3));
+      },
 
       bindOverlayBackdrop: function() {
+        if (!this._resizeBound) {
+          this._resizeBound = true;
+          window.addEventListener('resize', () => this.fitLeafletScale());
+        }
         if (this._overlayBound) return;
         const overlay = document.getElementById('catalogBrochureOverlay');
         if (!overlay) return;
@@ -19703,6 +20432,10 @@
         mount.innerHTML = this.buildLeafletMarkup(true);
         overlay.classList.remove('is-closing');
         overlay.classList.add('is-open');
+        this.fitLeafletScale();
+        if (typeof requestAnimationFrame === 'function') {
+          requestAnimationFrame(() => this.fitLeafletScale());
+        }
         if (isFirstEntry) this.hasShownOnExhibitionEntry = true;
         this.syncFoldedDock(true);
         if (window.MongmongAudio) {
@@ -19741,6 +20474,23 @@
     /* =========================================================================
        4. 뷰 전환 & UI 이벤트 바인딩 ([제작소] · [전시장])
        ========================================================================= */
+    function handleContextBack() {
+      const world = document.getElementById('viewMongmongWorld');
+      if (world && world.classList.contains('active')) {
+        const mode = world.dataset.worldMode || 'hub';
+        if (mode !== 'hub' && window.MongmongWorld) window.MongmongWorld.setMode('hub');
+        else switchView('studio');
+        return;
+      }
+      const museum = document.getElementById('view3DMuseum');
+      if (museum && museum.classList.contains('active')) {
+        switchView('studio');
+        return;
+      }
+      if (window.studioUI && studioUI.currentStage > 1) studioUI.prevStage();
+      else switchView('3d');
+    }
+
     function switchView(viewName) {
       const tabStudio = document.getElementById('tabStudio');
       const tab3DMuseum = document.getElementById('tab3DMuseum');
@@ -19778,7 +20528,7 @@
       CHANNELS: [
         { no: 'CH.01', label: '제작소', short: '제작소', view: 'studio', worldMode: null },
         { no: 'CH.02', label: '전시장', short: '전시장', view: '3d', worldMode: null },
-        { no: 'CH.03', label: '광장', short: '광장', view: null, worldMode: 'hub' },
+        { no: 'CH.03', label: '놀이터', short: '놀이터', view: null, worldMode: 'hub' },
         { no: 'CH.04', label: '스타일링', short: '스타일링', view: null, worldMode: 'styling' },
         { no: 'CH.05', label: '대화하기', short: '대화하기', view: null, worldMode: 'date' },
         { no: 'CH.06', label: '시선강탈', short: '시선강탈', view: null, worldMode: 'battle' },
@@ -19957,7 +20707,14 @@
           window.MongmongAudio.playSfx('paperScrapRip');
         }
 
-        const nextIdx = (this.activeIdx + 1) % this.CHANNELS.length;
+        const nextIdx = Math.min(this.CHANNELS.length - 1, this.activeIdx + 1);
+        if (nextIdx === this.activeIdx) {
+          stripEl.classList.remove('is-torn-falling');
+          this.tearProgress = 0;
+          this.applyTearPhysics(0);
+          this._isCompleting = false;
+          return;
+        }
 
         clearTimeout(this._refillTimer);
         this._refillTimer = setTimeout(() => {
@@ -19974,15 +20731,17 @@
       },
 
       stepChannel: function(delta) {
-        const lastIdx = this.CHANNELS.length - 1;
-        const next = Math.max(0, Math.min(lastIdx, this.activeIdx + delta));
-        if (next === this.activeIdx) return;
+        const len = this.CHANNELS.length;
+        const next = this.activeIdx + delta;
+        if (next < 0 || next >= len) return;
         this.selectChannel(next, true);
       },
 
       updateReadoutOnly: function(idx) {
         const len = this.CHANNELS.length;
-        const curIdx = ((idx % len) + len) % len;
+        const curIdx = Math.max(0, Math.min(len - 1, idx));
+        const hasPrev = curIdx > 0;
+        const hasNext = curIdx < len - 1;
         const prevIdx = Math.max(0, curIdx - 1);
         const nextIdx = Math.min(len - 1, curIdx + 1);
         const cur = this.CHANNELS[curIdx] || this.CHANNELS[0];
@@ -19995,9 +20754,9 @@
         const underEl = document.getElementById('ticketUnderNextLabel');
 
         if (curEl) curEl.textContent = cur.no + ' ' + cur.label;
-        if (nextEl) nextEl.textContent = 'NEXT: ' + nxt.no + ' ' + nxt.short;
+        if (nextEl) nextEl.textContent = hasNext ? ('NEXT: ' + nxt.no + ' ' + nxt.short) : 'FINAL: ' + cur.label;
         if (serialEl) serialEl.textContent = 'NO. 0' + (curIdx + 1) + ' / 0' + len;
-        if (underEl) underEl.textContent = nxt.no + ' ' + nxt.label;
+        if (underEl) underEl.textContent = hasNext ? (nxt.no + ' ' + nxt.label) : cur.label;
 
         const curlPrevTitle = document.getElementById('pageCurlPrevTitle');
         const curlNextTitle = document.getElementById('pageCurlNextTitle');
@@ -20006,14 +20765,12 @@
         const curlPrevBtn = document.getElementById('pageCurlPrevBtn');
         const curlNextBtn = document.getElementById('pageCurlNextBtn');
         if (curlPrevBtn) {
-          curlPrevBtn.setAttribute('aria-label', '이전 장: ' + prv.label);
-          curlPrevBtn.classList.toggle('is-disabled', curIdx === 0);
-          curlPrevBtn.setAttribute('aria-hidden', curIdx === 0 ? 'true' : 'false');
+          curlPrevBtn.style.display = hasPrev ? '' : 'none';
+          if (hasPrev) curlPrevBtn.setAttribute('aria-label', '이전 장: ' + prv.label);
         }
         if (curlNextBtn) {
-          curlNextBtn.setAttribute('aria-label', '다음 장: ' + nxt.label);
-          curlNextBtn.classList.toggle('is-disabled', curIdx === len - 1);
-          curlNextBtn.setAttribute('aria-hidden', curIdx === len - 1 ? 'true' : 'false');
+          curlNextBtn.style.display = hasNext ? '' : 'none';
+          if (hasNext) curlNextBtn.setAttribute('aria-label', '다음 장: ' + nxt.label);
         }
 
         const tabs = document.querySelectorAll('.ticket-stub-tab');
@@ -20030,6 +20787,8 @@
 
       flipCorner: function(delta) {
         if (this._isCompleting) return;
+        const target = this.activeIdx + delta;
+        if (target < 0 || target >= this.CHANNELS.length) return;
         if (window.MongmongAudio) {
           window.MongmongAudio.unlock();
           window.MongmongAudio.playSfx('pageFlip');
@@ -20122,15 +20881,18 @@
         }
         this.activeIdx = targetIdx;
         this.renderDialVisual(targetIdx, false);
+        this.syncVisibility();
       },
 
       syncVisibility: function() {
         const navRoot = document.getElementById('globalChannelDial');
         const curlRoot = document.getElementById('pageCurlNav');
-        const hide = (typeof splashDismissed !== 'undefined' && !splashDismissed) ||
-                     (typeof EntranceTicket !== 'undefined' && EntranceTicket.isOpen);
-        if (navRoot) navRoot.classList.toggle('is-hidden-overlay', !!hide);
-        if (curlRoot) curlRoot.classList.toggle('is-hidden-overlay', !!hide);
+        const worldEl = document.getElementById('viewMongmongWorld');
+        const onWorldHub = !!(worldEl && worldEl.classList.contains('active') && (worldEl.dataset.worldMode || 'hub') === 'hub');
+        const hideBase = (typeof splashDismissed !== 'undefined' && !splashDismissed) ||
+                         (typeof EntranceTicket !== 'undefined' && EntranceTicket.isOpen);
+        if (navRoot) navRoot.classList.toggle('is-hidden-overlay', !!hideBase);
+        if (curlRoot) curlRoot.classList.toggle('is-hidden-overlay', !!(hideBase || onWorldHub));
       }
     };
     window.GlobalChannelDial = GlobalChannelDial;
@@ -20154,10 +20916,10 @@
         { k: '완벽', c: 'pulp-speech-hl-red' },
         { k: '반짝반짝', c: 'pulp-speech-hl-mustard' },
         { k: '두근두근', c: 'pulp-speech-hl-red' },
-        { k: '포토존', c: 'pulp-speech-hl-red' },
+        { k: '시선강탈', c: 'pulp-speech-hl-red' },
         { k: '스타일', c: 'pulp-speech-hl-mustard' },
         { k: '몽몽이', c: 'pulp-speech-hl-red' },
-        { k: '3D', c: 'pulp-speech-hl-mustard' },
+        { k: '입체', c: 'pulp-speech-hl-mustard' },
         { k: '와아!!', c: 'pulp-speech-hl-red' },
         { k: '진심으로', c: 'pulp-speech-hl-mustard' },
         { k: '감동적', c: 'pulp-speech-hl-red' }
@@ -20421,7 +21183,7 @@
     </div>
   </nav>
 
-  <!-- 좌·우 하단 1970년대 황변 종이 페이지 꺾임(Page Curl) 내비게이션 -->
+  <!-- 좌·우 하단 1970년대 황변 종이 페이지 꺾임(Page Curl) 내비게이션 (놀이터 허브에서는 숨김) -->
   <nav id="pageCurlNav" class="page-curl-nav is-hidden-overlay" aria-label="전시 공간 페이지 넘김 내비게이션">
     <button type="button" id="pageCurlPrevBtn" class="page-curl-btn curl-prev" onclick="GlobalChannelDial.flipCorner(-1)" aria-label="이전 장">
       <div class="page-curl-reveal" aria-hidden="true"></div>
