@@ -10,7 +10,6 @@
 
   const WORLD_STORAGE_KEY = 'mongmong_world_state_v4';
   const PALETTE_5 = ['#8F1346', '#E7BEAC', '#1FAB95', '#322942', '#117EAD'];
-  const imageAssetPath = (name) => './public/images/' + name;
 
   // ── 폴백 상대/소개팅 몽몽이 (7규칙 원본 생성기로 생성) ──
   const FALLBACK_CHALLENGERS = [
@@ -383,10 +382,10 @@
   }
 
   const CROWD_PHOTO_SOURCES = [
-    { id: 'crowd1', src: imageAssetPath('crowd1.png'), label: '옆모습 갤러리 관람객', polyClass: 'crowd-poly-1' },
-    { id: 'crowd2', src: imageAssetPath('crowd2.png'), label: '카메라/폰 촬영 관람객', polyClass: 'crowd-poly-2' },
-    { id: 'crowd3', src: imageAssetPath('crowd3.png'), label: '팔짱 낀 미대 관람객', polyClass: 'crowd-poly-3' },
-    { id: 'crowd4', src: imageAssetPath('crowd4.png'), label: '리플렛 든 환호 관람객', polyClass: 'crowd-poly-4' }
+    { id: 'crowd1', src: './public/images/crowd1.png', label: '3026 외계 관람객 (사이드 프로필)', polyClass: 'crowd-poly-1' },
+    { id: 'crowd2', src: './public/images/crowd2.png', label: '3026 홀로그램 드론 파파라치', polyClass: 'crowd-poly-2' },
+    { id: 'crowd3', src: './public/images/crowd3.png', label: '3026 은하계 고고학자 관람객', polyClass: 'crowd-poly-3' },
+    { id: 'crowd4', src: './public/images/crowd4.png', label: '3026 외계 팬 관람객', polyClass: 'crowd-poly-4' }
   ];
 
   const PHOTOZONE_RIVAL_LINES = [
@@ -750,8 +749,8 @@
           balanced: true,
           novel: isNovel,
           hint: isNovel
-            ? `'${look.title}' 옷을 걸치니 때깔이 아주 곱구먼유!`
-            : `'${look.title}' 맵시가 몸에 딱 들어맞는구먼유!`
+            ? '이 멋쟁이 옷을 걸치니 때깔이 아주 곱구먼유!'
+            : '새로 걸쳐 본 맵시가 몸에 딱 들어맞는구먼유!'
         };
       }
 
@@ -825,7 +824,7 @@
       persistState();
       this.refreshDebugPanel();
 
-      if (delta >= 11) return '진심 어린 한마디에 1970년 구들장처럼 마음이 뜨끈해졌구먼유!';
+      if (delta >= 11) return '진심 어린 한마디에 옛날 구들장처럼 마음이 뜨끈해졌구먼유!';
       if (delta >= 6) return '정겨운 얘기 덕분에 주인님이랑 한결 가까워졌구먼유!';
       if (delta <= 0) return '조금 쑥스럽지만 주인님 속마음은 잘 알겠구먼유.';
       return '오손도손 말벗이 되어 주시니 참 좋구먼유.';
@@ -893,11 +892,11 @@
           : (collapsedTo2D
             ? `시선강탈 무대에서 조명 각도가 흔들리자 겹침 레이어가 평면 도형으로 납작하게 눌러앉아 조형 밀도가 크게 떨어졌습니다. ${sculptProf.overlapPct}% 겹침 구조 자체의 잠재력은 나쁘지 않으니 기본 비례를 한 번 더 다듬어 보세요. 다음에는 135° 황금 조명 타이밍을 지켜 그림자 깊이를 끝까지 방어해 보길 바랍니다.`
             : (cLv === 'mid'
-              ? `기본적인 ${sculptProf.shapeLabel} 반복과 ${sculptProf.overlapPct}% 겹침 골격은 안정적으로 잡혀 있습니다. 다만 시선강탈 무대에서 135° 황금 조명 각도를 맞춰 3D 그림자 깊이를 끝까지 유지하는 조형 지구력이 조금 아쉽네요. 레이어 편차와 포토존 실전 감각을 보완하면 훨씬 입체적인 작품으로 도약할 것입니다.`
+              ? `기본적인 ${sculptProf.shapeLabel} 반복과 ${sculptProf.overlapPct}% 겹침 골격은 안정적으로 잡혀 있습니다. 다만 시선강탈 무대에서 135° 황금 조명 각도를 맞춰 3D 그림자 깊이를 끝까지 유지하는 조형 지구력이 조금 아쉽네요. 레이어 편차와 시선강탈 실전 감각을 보완하면 훨씬 입체적인 작품으로 도약할 것입니다.`
               : `모듈 골격의 출발은 좋지만, 시선강탈 무대 경험이 적어 조명 변화에 대응하는 3D 깊이감이 아직 충분히 드러나지 않았습니다. 평면 도형들이 서로 기대어 입체로 솟아오르려면 135° 셔터 타이밍 훈련이 더 필요합니다. 놀이터에서 입체 착시 감각을 단련한 뒤 다시 무대에 세워 보세요.`)),
         prof_park: fLv === 'high'
           ? (highSpot
-            ? `135° 스포트라이트 점유율과 ${lookTag}의 조화가 시너지를 내며 런웨이 화보 한 장면을 그대로 옮겨놓은 듯 빛났습니다. 종이 콜라주 의상의 실루엣과 기하 모듈의 색감 대비가 정교하게 맞물려 미술관 걸작 같은 균형감을 보여주었군요. 레트로 펄프 감성을 가장 세련되게 소화한 스타일링입니다.`
+            ? `135° 스포트라이트 점유율과 ${lookTag}의 조화가 시너지를 내며 런웨이 화보 한 장면을 그대로 옮겨놓은 듯 빛났습니다. 종이 콜라주 의상의 실루엣과 기하 모듈의 색감 대비가 정교하게 맞물려 전시장 걸작 같은 균형감을 보여주었군요. 레트로 펄프 감성을 가장 세련되게 소화한 스타일링입니다.`
             : `${lookTag}의 에디토리얼 레이어드 균형이 전시 화보처럼 매우 정교하게 떨어졌습니다. 종이 질감의 액세서리와 기하 조형 컬러가 서로 부딪치지 않고 세련된 레트로 룩을 완성했네요. 조형에 패션 서사를 입히는 감각이 심사위원단의 시선을 단번에 사로잡았습니다.`)
           : (fLv === 'mid'
             ? `개성 있는 ${lookTag} 포인트 연출로 전체 분위기는 제법 살려냈습니다. 하지만 매거진 스타일링의 다양한 코디 조각을 조금 더 과감하게 겹쳐 입고 스포트라이트까지 끌어오면 화보 완성도가 훨씬 높아질 겁니다. 의상과 소품의 색 대비를 조금 더 선명하게 정리해 보세요.`
@@ -922,8 +921,8 @@
           sfx: 'ceremonyWin',
           mood: 'maxjoy',
           isEyeSmile: true,
-          summary: `세 교수님 만장일치! 포토존 무대 장악력·패션 스타일·깊은 유대감이 완벽한 삼위일체를 이룬 최고 완성작입니다.`,
-          charQuote: `아이고메 주인님!! 1970년 종이 쪼가리가 3026년에서 1등 대상을 다 타 먹었구먼유! 세상에서 제일 고마운 우리 주인님 덕분이지유!`
+          summary: `세 교수님 만장일치! 시선강탈 무대 장악력·패션 스타일·깊은 유대감이 완벽한 삼위일체를 이룬 최고 완성작입니다.`,
+          charQuote: `아이고메 주인님! 오래 묵은 종이 쪼가리가 3026년에서 일등 대상을 다 타 먹었구먼유! 세상에서 제일 고마운 우리 주인님 덕분이지유!`
         },
         second: {
           rank: 'second',
@@ -962,7 +961,7 @@
           mood: 'gloomy',
           isEyeSmile: false,
           summary: `아직 본격적인 육성 없이 무대에 올라와 잠재력이 잠들어 있어요! 놀이터의 시선강탈·스타일링·대화하기를 두루 경험하고 다시 도전해 주세요.`,
-          charQuote: `아이고메, 주인님... 아직 몸도 덜 풀고 무대에 섰더니 꼴찌를 해버렸구먼유. 광장에 나가서 나 좀 더 근사하게 키워 주슈!`
+          charQuote: `아이고메, 주인님... 아직 몸도 덜 풀고 무대에 섰더니 꼴찌를 해버렸구먼유. 놀이터에 나가서 나 좀 더 근사하게 키워 주슈!`
         }
       };
 
@@ -997,7 +996,7 @@
         badgeLabel = 'MY MONGMONG · 눈부신 상승세';
         auraTier = 2;
         hubGreet = s.min < 35
-          ? `어이구 많이 자랐구먼유! 허나 ${s.combat === s.min ? '포토존 시선강탈' : (s.fashion === s.min ? '거울 앞 멋 부리기' : '마주 앉은 두런두런 수다')}이(가) 쪼금 더 아쉽잖유.`
+          ? `어이구 많이 자랐구먼유! 허나 ${s.combat === s.min ? '시선강탈' : (s.fashion === s.min ? '거울 앞 멋 부리기' : '마주 앉은 두런두런 수다')}이(가) 쪼금 더 아쉽잖유.`
           : '어이구, 우리 주인님 솜씨가 갈수록 물이 오르구먼유! 화보도 찍고 노닥거리면서 나 좀 더 근사하게 키워 주슈.';
         exhibitionSub = '꽤 멋지게 자랐어요! 부족한 부분을 더 채우거나 전시회 심사를 받아볼까요?';
       } else if (s.total >= 42) {
@@ -3469,6 +3468,25 @@
     return { art, name: art.title || '몽몽이', level, attr, attrColor, maxHp: hp, atk, def, spd, skills };
   }
 
+  function describeHexColorKo(hex) {
+    const map = {
+      '#8F1346': '자주빛',
+      '#E7BEAC': '살구빛',
+      '#1FAB95': '청록빛',
+      '#322942': '먹보라빛',
+      '#117EAD': '쪽빛',
+      '#FAF7F2': '미색',
+      '#FFCA3A': '개나리빛',
+      '#FF6B9D': '진달래빛',
+      '#F4F1DE': '한지빛',
+      '#FF99C8': '연분홍빛',
+      '#A9DEF9': '하늘빛',
+      '#FF9F1C': '감빛'
+    };
+    const key = String(hex || '').toUpperCase();
+    return map[key] || '고운 빛깔';
+  }
+
   function deriveDateProfile(art) {
     const cd = art.characterData || art;
     const seed = Math.abs(cd.seed || 20261125);
@@ -3477,7 +3495,7 @@
       art,
       name: art.title || '몽몽이',
       personality: DATE_TRAIT_POOL.personality[seed % DATE_TRAIT_POOL.personality.length],
-      favColor: cols[0] || '#8F1346',
+      favColor: describeHexColorKo(cols[0] || '#8F1346'),
       weekend: DATE_TRAIT_POOL.weekend[(seed >> 2) % DATE_TRAIT_POOL.weekend.length],
       food: DATE_TRAIT_POOL.food[(seed >> 3) % DATE_TRAIT_POOL.food.length],
       idealFriend: DATE_TRAIT_POOL.idealFriend[(seed >> 4) % DATE_TRAIT_POOL.idealFriend.length],
@@ -3490,8 +3508,8 @@
   // ═══════════════════════════════════════════════════════════════════════════
   const HUB_GREETINGS = [
     '어이구, 우리 주인님 솜씨가 갈수록 물이 오르구먼유! 화보도 찍고 노닥거리면서 나 좀 더 근사하게 키워 주슈.',
-    '1970년 종이 뭉치 속에서 천 년을 기다렸잖유! 어서 화보도 찍고 시선강탈 한 판 혀 봅시다유.',
-    '세상에나 마상에나, 3026년 광장은 별천지구먼유! 주인님이 때깔 곱게 꾸며 주실 거쥬?'
+    '누런 종이 뭉치 속에서 오랜 세월을 기다렸잖유! 어서 화보도 찍고 시선강탈 한 판 혀 봅시다유.',
+    '세상에나 마상에나, 이 넓은 놀이터는 별천지구먼유! 주인님이 때깔 곱게 꾸며 주실 거쥬?'
   ];
 
   const MongmongWorld = {
@@ -3624,9 +3642,9 @@
         if (!worldEl.classList.contains('active')) return;
         const target = e.target;
         if (!target || !target.closest) return;
-        if (target.closest('#btnAudioWorld')) return;
+        if (target.closest('#btnAudioWorld, #btnAudioNavbar, .btn-audio-toggle')) return;
         const interactive = target.closest(
-          'button, [role="button"], canvas, .world-room-bubble, .vn-dialogue-shell, .world-dialogue-box, input[type="range"], input[type="text"], .world-mode-card, .world-char-chip'
+          'button, [role="button"], canvas, .world-room-bubble, .vn-dialogue-shell, .world-dialogue-box, input[type="range"], input[type="text"], .world-mode-card'
         );
         if (!interactive) return;
         this.triggerCrowdCheer(e.clientX, e.clientY);
@@ -3910,6 +3928,11 @@
       if (target) target.classList.add('active');
 
       const art = getSelectedArtwork();
+      const backBtn = document.getElementById('btnWorldContextBack');
+      if (backBtn) {
+        backBtn.textContent = modeName === 'hub' ? '← 제작소' : '← 놀이터로';
+        backBtn.setAttribute('aria-label', modeName === 'hub' ? '제작소로 돌아가기' : '놀이터로 돌아가기');
+      }
       const titleEl = document.getElementById('worldActiveTitle');
       if (titleEl) {
         const modeMap = {
@@ -3929,10 +3952,16 @@
       else if (modeName === 'exhibition') this.Exhibition.mount();
       this.syncGrowthAtmosphere(art.id);
       GrowthEngine.refreshDebugPanel();
-      if (global.GlobalChannelDial) global.GlobalChannelDial.syncFromCurrentState();
+      if (global.GlobalChannelDial) {
+        global.GlobalChannelDial.syncFromCurrentState();
+        global.GlobalChannelDial.syncVisibility();
+      }
     },
 
     selectCharacter: function (artId) {
+      // 놀이터 입장 후에는 처음 선택한 내 몽몽이 한 마리로 고정 (외부 진입 시에만 허용)
+      const worldEl = document.getElementById('viewMongmongWorld');
+      if (worldEl && worldEl.classList.contains('active')) return;
       STATE_STORE.selectedArtId = artId;
       this.setMode(STATE_STORE.mode);
       if (STATE_STORE.mode === 'hub') {
@@ -3949,7 +3978,6 @@
         .replace(/"/g, '&quot;');
       const highlights = [
         { term: '우리 주인님 솜씨', cls: 'mag-bubble-hl-r' },
-        { term: '포토존 시선강탈', cls: 'mag-bubble-hl-r' },
         { term: '거울 앞 멋 부리기', cls: 'mag-bubble-hl-y' },
         { term: '두런두런 수다', cls: 'mag-bubble-hl-y' },
         { term: '시선강탈', cls: 'mag-bubble-hl-r' },
@@ -4010,8 +4038,10 @@
       if (pill) {
         pill.innerHTML = `<span class="tag-dot" style="background:${gp.isReady ? '#A8382B' : '#2E2924'};"></span>${gp.badgeLabel}`;
       }
+      const curIdx = Math.max(0, Math.min(this.HUB_PAGES.length - 1, this.activeHubPageIdx || 0));
+      const curPage = this.HUB_PAGES[curIdx];
       const b = document.getElementById('worldHubBubble');
-      if (b) b.innerHTML = this.formatMagazineBubbleHTML(gp.hubGreet);
+      if (b) b.innerHTML = this.formatMagazineBubbleHTML((curPage && curPage.hubSpeech) || gp.hubGreet);
 
       this.renderHubBook(gp);
 
@@ -4030,8 +4060,11 @@
         sub: 'NO. 01 · MAGAZINE STYLING',
         ktitle: '01 · 매거진 스타일링',
         catchphrase: '세로 매거진 표지를 찢어 모델 몽몽이에게 직접 붙여 입혀라!',
+        hubSpeech: '어이구, 낡은 잡지책 뜯어서 나한테 새 옷 좀 싹 붙여 봐유! 때깔 곱게 꾸며 봅시다유!',
         issueTag: 'VOL. 78 · 25¢',
-        accent: '#A8382B'
+        accent: '#A8382B',
+        arcRot: '-6.5deg',
+        arcY: '-10px'
       },
       {
         idx: 1,
@@ -4042,8 +4075,11 @@
         sub: 'NO. 02 · HEART TO HEART',
         ktitle: '02 · 대화하기',
         catchphrase: '내 몽몽이와 마주 앉아 5단계 밀착 토크로 교감을 쌓는 시간!',
+        hubSpeech: '주인님! 오늘은 맘속 깊은 얘기 도란도란 나누면서 우리 정 좀 듬뿍 쌓아 보자구유!',
         issueTag: 'VOL. 79 · 25¢',
-        accent: '#2D4F73'
+        accent: '#2D4F73',
+        arcRot: '-2deg',
+        arcY: '2px'
       },
       {
         idx: 2,
@@ -4054,8 +4090,11 @@
         sub: 'NO. 03 · SCENE STEALER',
         ktitle: '03 · 시선강탈',
         catchphrase: '135° 황금 조명 각도로 파파라치 스포트라이트를 독점하라!',
+        hubSpeech: '후레쉬 불빛 아래 135도 황금 각도 딱 잡으면, 온 동네 구경꾼들이 나만 쳐다본다구유!',
         issueTag: 'VOL. 80 · 30¢',
-        accent: '#A8382B'
+        accent: '#A8382B',
+        arcRot: '2deg',
+        arcY: '2px'
       },
       {
         idx: 3,
@@ -4066,8 +4105,11 @@
         sub: 'NO. 04 · FINAL CRITIQUE',
         ktitle: '04 · 전시회 심사',
         catchphrase: '교수진 3인의 스톱모션 크리틱 & 전시회 대상 시상식!',
+        hubSpeech: '이제 교수님들 앞에 당당히 서서 1970년 원조 몽몽이 실력 보여 주고 상장 타 봅시다유!',
         issueTag: 'FINAL · PASS',
-        accent: '#2D4F73'
+        accent: '#2D4F73',
+        arcRot: '6.5deg',
+        arcY: '-10px'
       }
     ],
     activeHubPageIdx: 0,
@@ -4075,79 +4117,70 @@
 
     buildHubPageInnerHTML: function (page) {
       return `
-        <div class="hub-pulp-head">
-          <span class="hub-pulp-issue">${page.issueTag}</span>
-          <span class="hub-pulp-price">PAGE ${page.no} / 04</span>
-        </div>
-        <div class="hub-pulp-body">
-          <span class="hub-pulp-sub" style="background:${page.accent};">${page.sub}</span>
-          <div class="hub-pulp-title">${page.masthead}</div>
-          <div class="hub-pulp-ktitle">${page.ktitle}</div>
-          <p class="hub-pulp-catch">${page.catchphrase}</p>
-        </div>
-        <div class="hub-pulp-footer">
+        <div class="hub-stage-banner-card">
+          <div class="hub-banner-copy">
+            <div class="hub-banner-head">
+              <span class="hub-banner-no" style="background:${page.accent || '#A8382B'};">${page.sub || ('NO. ' + page.no)}</span>
+              <div class="hub-banner-title">${page.ktitle}</div>
+            </div>
+            <p class="hub-banner-desc">${page.catchphrase}</p>
+          </div>
           <button type="button" class="hub-pulp-enter-btn" onclick="MongmongWorld.setMode('${page.mode}')">입장하기 ↗</button>
-          <button type="button" class="hub-pulp-flip-btn" onclick="MongmongWorld.turnHubPage(${(page.idx + 1) % 4})">다음 페이지 넘기기 ↗</button>
         </div>
       `;
     },
 
-    renderHubBook: function (gp, flipPrevIdx) {
-      const mount = document.getElementById('worldHubBookMount');
-      if (!mount) return;
+    renderHubBook: function (gp) {
+      const bannerMount = document.getElementById('worldHubBannerMount');
+      const arcTabsMount = document.getElementById('worldHubArcTabs');
       const pages = this.HUB_PAGES;
       const curIdx = Math.max(0, Math.min(pages.length - 1, this.activeHubPageIdx || 0));
       const curPage = pages[curIdx];
-      const flipLeafHtml = (typeof flipPrevIdx === 'number' && pages[flipPrevIdx])
-        ? `<div class="world-pulp-flip-leaf">${this.buildHubPageInnerHTML(pages[flipPrevIdx])}</div>`
-        : '';
 
-      mount.innerHTML = `
-        <div class="world-pulp-book-stage">
-          <article class="world-pulp-page-card">
-            ${this.buildHubPageInnerHTML(curPage)}
-          </article>
-          ${flipLeafHtml}
-        </div>
-        <nav class="hub-bookmark-rail" aria-label="잡지 책갈피 메뉴">
-          ${pages.map((p, idx) => `
-            <button type="button"
-              class="hub-bookmark-tab ${idx === curIdx ? 'active' : ''}"
-              onclick="MongmongWorld.turnHubPage(${idx})">
-              <span class="bm-no">${p.no}</span>
-              <span>${p.bmLabel}</span>
-            </button>
-          `).join('')}
-        </nav>
-      `;
+      if (bannerMount) {
+        bannerMount.innerHTML = this.buildHubPageInnerHTML(curPage);
+      }
+      if (arcTabsMount) {
+        arcTabsMount.innerHTML = pages.map((p, idx) => `
+          <button type="button"
+            class="hub-arc-tab ${idx === curIdx ? 'active' : ''}"
+            style="--arc-rot:${p.arcRot || '0deg'};--arc-y:${p.arcY || '0px'};"
+            aria-pressed="${idx === curIdx ? 'true' : 'false'}"
+            onclick="MongmongWorld.turnHubPage(${idx})">
+            <span class="arc-no">${p.no}</span>
+            <span class="arc-label">${p.bmLabel}</span>
+          </button>
+        `).join('');
+      }
     },
 
     turnHubPage: function (targetIdx) {
       const len = this.HUB_PAGES.length;
       const nextIdx = ((targetIdx % len) + len) % len;
-      if (nextIdx === this.activeHubPageIdx || this._isHubFlipping) return;
+      if (nextIdx === this.activeHubPageIdx) return;
 
-      const prevIdx = this.activeHubPageIdx;
       this.activeHubPageIdx = nextIdx;
-      this._isHubFlipping = true;
+      const curPage = this.HUB_PAGES[nextIdx];
+      const art = getSelectedArtwork();
+      const gp = GrowthEngine.getGrowthProfile(art.id);
 
       if (global.MongmongAudio) {
         global.MongmongAudio.unlock();
         global.MongmongAudio.playSfx('pageFlip');
       }
 
-      const gp = GrowthEngine.getGrowthProfile(getSelectedArtwork().id);
-      this.renderHubBook(gp, prevIdx);
+      const b = document.getElementById('worldHubBubble');
+      if (b && curPage && curPage.hubSpeech) {
+        b.innerHTML = this.formatMagazineBubbleHTML(curPage.hubSpeech);
+        this.hubTalkUntil = performance.now() + 1400;
+      }
 
-      setTimeout(() => {
-        const leaf = document.querySelector('#worldHubBookMount .world-pulp-flip-leaf');
-        if (leaf) leaf.remove();
-        this._isHubFlipping = false;
-      }, 540);
+      this.renderHubBook(gp);
     },
 
     startLoop: function () {
       if (this.rafId) return;
+      let lastCanvasRenderAt = 0;
       const tick = () => {
         const worldEl = document.getElementById('viewMongmongWorld');
         if (!worldEl || !worldEl.classList.contains('active')) {
@@ -4156,6 +4189,15 @@
         }
         const now = performance.now();
         const t = now * 0.001;
+        if (STATE_STORE.mode === 'battle') {
+          this.Battle.tickLoop(now);
+        }
+        const minFrameInterval = STATE_STORE.mode === 'battle' ? 22 : 33;
+        if (now - lastCanvasRenderAt < minFrameInterval) {
+          this.rafId = requestAnimationFrame(tick);
+          return;
+        }
+        lastCanvasRenderAt = now;
         if (STATE_STORE.mode === 'hub') {
           const c = document.getElementById('worldHubCanvas');
           const art = getSelectedArtwork();
@@ -4164,7 +4206,6 @@
           const mouthOpen = isTalking ? ((Math.sin(t * 18) + 1) * 0.48) : 0;
           if (c) renderMongmongOnCanvas(c, art, { zoom: 1.04, animTime: t, growthAuraTier: gp.auraTier, isEyeSmile: isTalking || gp.isReady, mouthOpenRatio: mouthOpen });
         } else if (STATE_STORE.mode === 'battle') {
-          this.Battle.tickLoop(now);
           const st = this.Battle.state;
           if (st) {
             const pc = document.getElementById('photoPlayerCanvas');
@@ -4270,6 +4311,8 @@
         if (this.state && this.state.running) {
           this.state.running = false;
         }
+        const modal = document.getElementById('photoNewsModal');
+        if (modal) modal.classList.remove('visible');
       },
 
       bindKeys: function () {
@@ -4711,10 +4754,9 @@
               <p style="font-size:13.5px;font-weight:700;line-height:1.5;color:#3A332C;">${leadText}</p>
             </div>
           </div>
-          <div style="display:flex;gap:10px;flex-wrap:wrap;justify-content:center;padding-top:4px;">
-            <button type="button" class="world-btn primary" onclick="MongmongWorld.setMode('exhibition')">교수님 시상식 가기</button>
-            <button type="button" class="world-btn mint" onclick="MongmongWorld.Battle.initMatch(MongmongWorld.Battle.state.playerArt, MongmongWorld.Battle.state.rivalArt)">다시 시선강탈</button>
-            <button type="button" class="world-btn" onclick="MongmongWorld.setMode('hub')">광장으로</button>
+          <div style="display:flex;gap:12px;flex-wrap:wrap;justify-content:center;padding-top:6px;">
+            <button type="button" class="world-btn primary" onclick="MongmongWorld.Battle.initMatch(MongmongWorld.Battle.state.playerArt, MongmongWorld.Battle.state.rivalArt)">다시 시선강탈</button>
+            <button type="button" class="world-btn blue" onclick="document.getElementById('photoNewsModal').classList.remove('visible'); MongmongWorld.setMode('exhibition');">시상식 가기</button>
           </div>
         `;
         modal.classList.add('visible');
@@ -4739,66 +4781,19 @@
         const st = this.state;
         if (!root || !st) return;
 
-        const rivals = getPartnerCandidates(st.playerArt.id);
-        const paparazziSrc = (CROWD_PHOTO_SOURCES[1] && CROWD_PHOTO_SOURCES[1].src) || imageAssetPath('crowd2.png');
+        const paparazziSrc = (CROWD_PHOTO_SOURCES[1] && CROWD_PHOTO_SOURCES[1].src) || './public/images/crowd2.png';
         const sp = st.sculptProfile || getSculptSystemProfile(st.playerArt);
         const sweetWidthPct = Math.round(18 + sp.stability * 22);
 
         root.innerHTML = `
           <div class="photozone-top-bar">
             <div class="photozone-opponent-scroll">
-              <span class="sculpt-tag-pill" style="flex-shrink:0;"><span class="tag-dot" style="background:#A8382B;"></span>NO. 03 · SCENE STEALER · 시선강탈 라이벌</span>
-              ${rivals.map(r => `
-                <button type="button" class="world-char-chip ${r.id === st.rivalArt.id ? 'active' : ''}" onclick="MongmongWorld.Battle.pickOpponent('${r.id}')">${r.title || '몽몽'}</button>
-              `).join('')}
+              <span class="sculpt-tag-pill" style="flex-shrink:0;"><span class="tag-dot" style="background:#A8382B;"></span>NO. 03 · SCENE STEALER · 135° 스포트라이트 대결</span>
             </div>
-            <button type="button" class="world-btn" style="flex-shrink:0;" onclick="MongmongWorld.setMode('hub')">← 광장</button>
           </div>
 
           <div class="photozone-arena-3col">
-            <!-- 좌측 Wing: 심사 · 카메라 플래시 미터기 & 조형 안정도 -->
-            <aside class="photozone-side-wing left" aria-label="플래시 미터기 및 조형 스펙">
-              <div class="photozone-wing-header">FLASH &amp; JURY METER</div>
-
-              <div class="photozone-wing-block">
-                <span class="photozone-wing-label">GOLDEN SHUTTER ZONE</span>
-                <div class="photozone-stat-row" style="border-top:none;padding-top:0;">
-                  <span>TARGET ANGLE</span>
-                  <span style="color:#A8382B;">135° CENTER</span>
-                </div>
-                <div class="photozone-stat-row">
-                  <span>SAFE WINDOW</span>
-                  <span>${sweetWidthPct}% WIDTH</span>
-                </div>
-              </div>
-
-              <div class="photozone-wing-block">
-                <span class="photozone-wing-label">FLASH EXPOSURE BALANCE</span>
-                <div class="photozone-flash-meter-track">
-                  <div class="photozone-flash-meter-fill" id="photoFlashMeterFill" style="width:${st.dominance}%;"></div>
-                </div>
-                <div class="photozone-stat-row">
-                  <span>SHUTTER SHOTS</span>
-                  <span id="photoShotCount">${st.flashesCount || 0}</span>
-                </div>
-              </div>
-
-              <div class="photozone-wing-block">
-                <span class="photozone-wing-label">SCULPT STABILITY</span>
-                <div class="photozone-sculpt-specs">
-                  <span class="photozone-spec-chip">${sp.shapeLabel}</span>
-                  <span class="photozone-spec-chip is-gold">${sp.stabilityTierLabel}</span>
-                  ${st.activeLook ? `<span class="photozone-spec-chip is-gold">${st.activeLook.index} 시너지</span>` : ''}
-                </div>
-              </div>
-
-              <div class="photozone-wing-block">
-                <span class="photozone-wing-label">PLAYER 3D FORM</span>
-                <span class="photozone-state-tag" id="photoPlayerStateTag">3D BALANCED</span>
-              </div>
-            </aside>
-
-            <!-- 중앙 Wide Stage: 전시장 스포트라이트 대결 무대 -->
+            <!-- 중앙 Stage: 전시장 스포트라이트 타이밍 링 + 대형 포즈 CTA 집중 -->
             <div class="photozone-stage-shell">
               <div class="photozone-ceiling-lamp" aria-hidden="true"></div>
               <div class="photozone-timer-pill ${st.remainingSec <= 4 && st.remainingSec > 0 ? 'is-urgent' : ''}" id="photoTimerPill" aria-live="polite">
@@ -4838,12 +4833,27 @@
                   <div class="photozone-podium player"></div>
                 </div>
 
-                <div class="photozone-shutter-center" style="min-width:140px;padding:0 4px;">
+                <div class="photozone-shutter-center" style="min-width:248px;padding:0 8px;">
                   <div class="photozone-ring-box" aria-hidden="true">
                     <div class="photozone-ring-sweet"></div>
                     <div class="photozone-ring-moving" id="photoMovingRing"></div>
                   </div>
-                  <button type="button" class="photozone-pose-btn" id="btnStrikePose" onclick="MongmongWorld.Battle.strikePose()">STRIKE A POSE! [SPACE]</button>
+                  <div class="photozone-golden-gauge" aria-label="135도 황금 조명 각도 게이지">
+                    <div class="photozone-gauge-head">
+                      <span>135° GOLDEN LIGHT</span>
+                      <span class="photozone-gauge-lamp" id="photoGaugeLamp">SWEEPING…</span>
+                    </div>
+                    <div class="photozone-gauge-track">
+                      <div class="photozone-gauge-sweet" style="--golden-width:${sweetWidthPct}%;"></div>
+                      <div class="photozone-gauge-needle" id="photoGaugeNeedle" style="--needle-pct:50%;"></div>
+                    </div>
+                    <div class="photozone-gauge-ticks">
+                      <span>45°</span>
+                      <span style="color:#A8382B;">135°</span>
+                      <span>225°</span>
+                    </div>
+                  </div>
+                  <button type="button" class="photozone-pose-btn" id="btnStrikePose" style="width:100%;" onclick="MongmongWorld.Battle.strikePose()">STRIKE A POSE! [SPACE]</button>
                 </div>
 
                 <div class="photozone-contestant">
@@ -4853,7 +4863,7 @@
                 </div>
               </div>
 
-              <div style="position:relative;z-index:8;margin:2px auto 6px;max-width:640px;background:#F6EFE0;border:2px solid #2E2924;padding:5px 14px;text-align:center;font-family:var(--font-editorial);font-size:13px;font-weight:900;color:#2E2924;box-shadow:2px 2px 0 #2E2924;">"자, 동네 사람들 다 구경 오슈! 1970년산 원조 종이 몽몽이 맵시 좀 보구 가슈!"</div>
+              <div style="position:relative;z-index:8;margin:2px auto 6px;max-width:640px;background:#F6EFE0;border:2px solid #2E2924;padding:5px 14px;text-align:center;font-family:var(--font-editorial);font-size:13px;font-weight:900;color:#2E2924;box-shadow:2px 2px 0 #2E2924;">"자, 동네 사람들 다 구경 오슈! 오래 묵은 원조 종이 몽몽이 맵시 좀 보구 가슈!"</div>
 
               <!-- 하단 스포트라이트 우세 게이지 (점수 숫자 미표시, 색의 대비로만 연출) -->
               <div class="photozone-dominance-footer">
@@ -4867,42 +4877,10 @@
                 </div>
               </div>
             </div>
-
-            <!-- 우측 Wing: 135° 황금 각도 셔터 타이밍 & 포즈 스킬 버튼 -->
-            <aside class="photozone-side-wing right" aria-label="135도 셔터 및 대결 액션">
-              <div class="photozone-wing-header">SHUTTER &amp; ROUND DECK</div>
-
-              <div class="photozone-golden-gauge" style="max-width:100%;" aria-label="135도 황금 조명 각도 게이지">
-                <div class="photozone-gauge-head">
-                  <span>135° GOLDEN LIGHT</span>
-                  <span class="photozone-gauge-lamp" id="photoGaugeLamp">SWEEPING…</span>
-                </div>
-                <div class="photozone-gauge-track">
-                  <div class="photozone-gauge-sweet" style="--golden-width:${sweetWidthPct}%;"></div>
-                  <div class="photozone-gauge-needle" id="photoGaugeNeedle" style="--needle-pct:50%;"></div>
-                </div>
-                <div class="photozone-gauge-ticks">
-                  <span>45°</span>
-                  <span style="color:#A8382B;">135°</span>
-                  <span>225°</span>
-                </div>
-              </div>
-
-
-
-              <div class="photozone-wing-block">
-                <span class="photozone-wing-label">AUDIENCE &amp; RIVAL</span>
-                <div class="photozone-stat-row" style="border-top:none;padding-top:0;">
-                  <span>CROWD CHEER</span>
-                  <span id="photoCheerCount">${st.crowdCheerPulses || 0}</span>
-                </div>
-                <span class="photozone-state-tag" id="photoRivalStateTag">3D BALANCED</span>
-              </div>
-            </aside>
           </div>
 
           <!-- MONGMONG ART DAILY 레트로 신문 호외 모달 -->
-          <div class="photo-news-modal" id="photoNewsModal" role="dialog" aria-modal="true" aria-label="포토존 대결 신문 호외 결과">
+          <div class="photo-news-modal" id="photoNewsModal" role="dialog" aria-modal="true" aria-label="시선강탈 신문 호외 결과">
             <div class="photo-news-paper" id="photoNewsPaper"></div>
           </div>
         `;
@@ -4954,8 +4932,7 @@
           this._ghostInterruptTarget = null;
           this._ghostInterruptHandler = null;
         }
-        const dropZone = document.getElementById('magStudioDropzone');
-        if (dropZone) dropZone.classList.remove('is-drop-ready');
+        this.cleanupDrag();
         const layer = document.getElementById('magGhostTutorialLayer');
         if (layer) layer.remove();
       },
@@ -5139,7 +5116,7 @@
         custom.magazineLookId = look.id;
         custom.fashionPose = look.poseId || 'runway_hip';
         this.flashSmileUntil = performance.now() + 1400;
-        this.stageQuote = '어이구, 때깔 좀 보소! 이게 바로 1970년대 최고 멋쟁이들이 입던 신식 옷이구먼유!';
+        this.stageQuote = '어이구, 때깔 좀 보소! 이게 바로 옛날 최고 멋쟁이들이 입던 신식 옷이구먼유!';
         persistState();
         const gRes = GrowthEngine.recordFashionActivity({ artId: art.id, kind: 'magazine', lookId: look.id, trigger: 'equip' });
         if (global.MongmongAudio) {
@@ -5149,7 +5126,7 @@
         }
         this.renderUI();
         this.triggerFlash();
-        showToast(`${this.stageQuote} (${look.index} · ${look.title})`);
+        showToast(this.stageQuote);
       },
 
       clearLook: function () {
@@ -5187,83 +5164,165 @@
         }
       },
 
+      cleanupDrag: function () {
+        const st = this.dragState;
+        if (st) {
+          if (st.moveHandler) window.removeEventListener('pointermove', st.moveHandler);
+          if (st.upHandler) {
+            window.removeEventListener('pointerup', st.upHandler);
+            window.removeEventListener('pointercancel', st.upHandler);
+          }
+          if (st.slotEl) st.slotEl.classList.remove('is-tearing');
+          if (st.scrapEl && st.scrapEl.parentNode) st.scrapEl.parentNode.removeChild(st.scrapEl);
+        }
+        this.dragState = null;
+        const dropZone = document.getElementById('magStudioDropzone');
+        if (dropZone) dropZone.classList.remove('is-drop-ready');
+      },
+
+      isPointOverDropzone: function (clientX, clientY) {
+        const dropZone = document.getElementById('magStudioDropzone');
+        if (!dropZone) return false;
+        const rect = dropZone.getBoundingClientRect();
+        if (!rect.width || !rect.height) return false;
+        return clientX >= (rect.left - 12) && clientX <= (rect.right + 12) &&
+               clientY >= (rect.top - 12) && clientY <= (rect.bottom + 12);
+      },
+
       startScrapPointer: function (ev, lookId) {
         if (ev.button !== undefined && ev.button !== 0 && ev.pointerType === 'mouse') return;
         const look = getMagazineLook(lookId);
-        const slotEl = document.getElementById(`magScrapSlot-${lookId}`);
-        if (!look || !slotEl) return;
-
+        if (!look) return;
         ev.preventDefault();
-        if (global.MongmongAudio) global.MongmongAudio.unlock();
+        this.cleanupDrag();
 
-        const startX = ev.clientX;
-        const startY = ev.clientY;
-        let hasTorn = false;
-        let floater = null;
+        if (global.MongmongAudio) {
+          global.MongmongAudio.unlock();
+        }
 
-        const spawnFloater = () => {
-          hasTorn = true;
-          slotEl.classList.add('is-tearing');
-          if (global.MongmongAudio) global.MongmongAudio.playSfx('paperScrapRip');
-          floater = document.createElement('div');
-          floater.className = 'mag-floating-tear-scrap';
-          floater.innerHTML = `
-            <div class="mag-floating-tear-inner" style="background:${look.coverBg || '#E88AB0'};width:100%;height:100%;justify-content:space-between;">
-              <div style="font-family:var(--font-display);font-size:13px;color:#A8382B;paint-order:stroke fill;-webkit-text-stroke:1.2px #2E2924;text-shadow:2px 2px 0 #2E2924;letter-spacing:0.04em;word-spacing:0.12em;line-height:1.28;transform:none;">${look.masthead || look.index}</div>
-              ${look.scrapSvg}
-              <strong style="font-family:var(--font-display);font-size:12px;color:#2E2924;background:#F6EFE0;padding:2px 6px;border:1.5px solid #2E2924;line-height:1.15;">${look.title}</strong>
-              <span style="font-family:var(--font-mono);font-size:8.5px;color:#2E2924;background:#D6AC4E;padding:1px 5px;border:1.5px solid #2E2924;font-weight:700;">DROP ON MODEL!</span>
+        const slotEl = document.getElementById(`magScrapSlot-${lookId}`);
+        const cardEl = slotEl ? slotEl.querySelector('.mag-cover-card') : null;
+        const defaultHint = this.stageQuote || (getCustomization(getSelectedArtwork().id).magazineLookId
+          ? '"어이구, 때깔 좀 보소! 이게 바로 옛날 최고 멋쟁이들이 입던 신식 옷이구먼유!"'
+          : '오른쪽 잡지 표지를 뜯어서 몽몽이에게 끌어다 놓아 보슈!');
+
+        const dragInfo = {
+          lookId,
+          startX: ev.clientX,
+          startY: ev.clientY,
+          lastX: ev.clientX,
+          isDragging: false,
+          scrapEl: null,
+          slotEl,
+          moveHandler: null,
+          upHandler: null
+        };
+        this.dragState = dragInfo;
+
+        const spawnScrap = (x, y) => {
+          const scrap = document.createElement('div');
+          scrap.id = 'magFloatingScrap';
+          scrap.className = 'mag-floating-tear-scrap';
+          scrap.style.left = x + 'px';
+          scrap.style.top = y + 'px';
+          scrap.innerHTML = `
+            <div class="mag-floating-tear-inner" style="background:${look.coverBg || '#F4EAD3'};height:100%;justify-content:space-between;">
+              <div style="width:100%;display:flex;justify-content:space-between;align-items:center;border-bottom:1.5px solid #2E2924;padding-bottom:2px;font-family:var(--font-mono);font-size:9px;font-weight:700;color:#2E2924;">
+                <span>${look.issueNo || 'ISSUE'}</span>
+                <span>${look.cents || '25¢'}</span>
+              </div>
+              <div style="font-family:var(--font-display);font-size:13px;font-weight:900;color:#F6EFE0;-webkit-text-stroke:1.8px #2E2924;paint-order:stroke fill;line-height:1.15;">
+                ${look.masthead || 'POP FASHION'}
+              </div>
+              <div style="flex:1;min-height:0;width:100%;display:flex;align-items:center;justify-content:center;overflow:hidden;">
+                <img id="magFloatingScrapImg" alt="" style="max-width:100%;max-height:100%;object-fit:contain;pointer-events:none;filter:drop-shadow(0 2px 4px rgba(46,41,36,0.28));" />
+              </div>
+              <div style="width:100%;background:#F6EFE0;border:1.5px solid #2E2924;padding:3px 4px;font-size:10px;font-weight:900;color:#2E2924;line-height:1.2;">
+                ${look.title}
+              </div>
             </div>
           `;
-          document.body.appendChild(floater);
-        };
-
-        const isPointOverStage = (cx, cy) => {
-          const stage = document.getElementById('magStudioDropzone');
-          if (!stage) return false;
-          const r = stage.getBoundingClientRect();
-          return cx >= r.left - 18 && cx <= r.right + 18 && cy >= r.top - 18 && cy <= r.bottom + 18;
-        };
-
-        const onMove = (me) => {
-          const dx = me.clientX - startX;
-          const dy = me.clientY - startY;
-          if (!hasTorn && Math.hypot(dx, dy) >= 8) {
-            spawnFloater();
+          document.body.appendChild(scrap);
+          const srcCanvas = document.getElementById(`magCoverCanvas-${look.id}`);
+          const imgEl = scrap.querySelector('#magFloatingScrapImg');
+          if (srcCanvas && imgEl) {
+            try { imgEl.src = srcCanvas.toDataURL('image/png'); } catch (e) {}
           }
-          if (hasTorn && floater) {
-            const tilt = Math.max(-12, Math.min(12, -5 + dx * 0.04));
-            floater.style.left = me.clientX + 'px';
-            floater.style.top = me.clientY + 'px';
-            floater.style.transform = `translate(-50%, -50%) rotate(${tilt.toFixed(1)}deg) scale(1.06)`;
-            const stage = document.getElementById('magStudioDropzone');
-            if (stage) stage.classList.toggle('is-drop-ready', isPointOverStage(me.clientX, me.clientY));
+          return scrap;
+        };
+
+        const moveHandler = (moveEv) => {
+          if (this.dragState !== dragInfo) return;
+          const dxTotal = moveEv.clientX - dragInfo.startX;
+          const dyTotal = moveEv.clientY - dragInfo.startY;
+          if (!dragInfo.isDragging && Math.hypot(dxTotal, dyTotal) < 8) return;
+
+          if (!dragInfo.isDragging) {
+            dragInfo.isDragging = true;
+            if (dragInfo.slotEl) dragInfo.slotEl.classList.add('is-tearing');
+            if (global.MongmongAudio) global.MongmongAudio.playSfx('paperScrapRip');
+            dragInfo.scrapEl = spawnScrap(moveEv.clientX, moveEv.clientY);
+          }
+
+          const vx = moveEv.clientX - dragInfo.lastX;
+          dragInfo.lastX = moveEv.clientX;
+          const overDrop = this.isPointOverDropzone(moveEv.clientX, moveEv.clientY);
+
+          if (dragInfo.scrapEl) {
+            const tilt = Math.max(-14, Math.min(12, -5 + vx * 0.45));
+            const scale = overDrop ? 1.12 : 1.04;
+            dragInfo.scrapEl.style.left = moveEv.clientX + 'px';
+            dragInfo.scrapEl.style.top = moveEv.clientY + 'px';
+            dragInfo.scrapEl.style.transform = `translate(-50%, -50%) rotate(${tilt.toFixed(1)}deg) scale(${scale})`;
+          }
+
+          const dropZone = document.getElementById('magStudioDropzone');
+          if (dropZone) dropZone.classList.toggle('is-drop-ready', overDrop);
+          const hintEl = document.querySelector('#worldScreen-styling .mag-drop-target-hint');
+          if (hintEl) {
+            hintEl.textContent = overDrop
+              ? '손을 놓으면 몽몽이에게 종이 옷이 찰칵 붙어유!'
+              : '뜯어낸 표지를 왼쪽 몽몽이 무대로 가져다 놓으슈!';
           }
         };
 
-        const cleanup = () => {
-          window.removeEventListener('pointermove', onMove);
-          window.removeEventListener('pointerup', onUp);
-          window.removeEventListener('pointercancel', onUp);
-          slotEl.classList.remove('is-tearing');
-          const stage = document.getElementById('magStudioDropzone');
-          if (stage) stage.classList.remove('is-drop-ready');
-          if (floater) floater.remove();
-        };
+        const upHandler = (upEv) => {
+          if (this.dragState !== dragInfo) return;
+          const didDrag = dragInfo.isDragging;
+          const overDrop = upEv.type === 'pointerup' && this.isPointOverDropzone(upEv.clientX, upEv.clientY);
+          this.cleanupDrag();
 
-        const onUp = (ue) => {
-          const droppedOnStage = isPointOverStage(ue.clientX, ue.clientY);
-          const wasClick = !hasTorn;
-          cleanup();
-          if (droppedOnStage || wasClick) {
-            if (wasClick && global.MongmongAudio) global.MongmongAudio.playSfx('paperScrapRip');
+          if (didDrag && overDrop) {
             this.equipLook(lookId);
+          } else {
+            const hintEl = document.querySelector('#worldScreen-styling .mag-drop-target-hint');
+            if (hintEl) {
+              hintEl.textContent = didDrag
+                ? '몽몽이 무대 위에 가져다 놓아야 옷이 바뀌어유!'
+                : '표지를 클릭만 하지 말고 찢어서 왼쪽 몽몽이에게 끌어다 놓으슈!';
+            }
+            if (cardEl && !didDrag) {
+              cardEl.classList.remove('is-drag-nudge');
+              void cardEl.offsetWidth;
+              cardEl.classList.add('is-drag-nudge');
+              setTimeout(() => { if (cardEl) cardEl.classList.remove('is-drag-nudge'); }, 340);
+            }
+            if (global.MongmongAudio) global.MongmongAudio.playSfx('click');
+            showToast(didDrag ? '왼쪽 몽몽이 무대 위에 표지를 올려놓아 주슈!' : '표지를 잡은 채 왼쪽 몽몽이한테 찢어 가져다 놓아유!');
+            setTimeout(() => {
+              const curHint = document.querySelector('#worldScreen-styling .mag-drop-target-hint');
+              if (curHint && !this.dragState && STATE_STORE.mode === 'styling') {
+                curHint.textContent = defaultHint;
+              }
+            }, 2200);
           }
         };
 
-        window.addEventListener('pointermove', onMove, { passive: true });
-        window.addEventListener('pointerup', onUp);
-        window.addEventListener('pointercancel', onUp);
+        dragInfo.moveHandler = moveHandler;
+        dragInfo.upHandler = upHandler;
+        window.addEventListener('pointermove', moveHandler);
+        window.addEventListener('pointerup', upHandler);
+        window.addEventListener('pointercancel', upHandler);
       },
 
       renderUI: function () {
@@ -5285,12 +5344,9 @@
 
             <div>
               <div class="mag-studio-topbar">
-                <button type="button" class="mag-stage-ticket-btn" onclick="MongmongWorld.setMode('hub')">← 광장</button>
                 <div style="display:flex;gap:6px;flex-wrap:wrap;">
                   <button type="button" class="mag-stage-ticket-btn" onclick="MongmongWorld.MagazineStyling.cyclePose()">포즈 체인지</button>
                   <button type="button" class="mag-stage-ticket-btn" onclick="MongmongWorld.MagazineStyling.clearLook()">✕ 벗기기</button>
-                  <button type="button" class="mag-stage-ticket-btn blue" onclick="MongmongWorld.MagazineStyling.openPhotozone()">화보 스냅</button>
-                  <button type="button" class="mag-stage-ticket-btn primary" onclick="MongmongWorld.setMode('battle')">시선강탈↗</button>
                 </div>
               </div>
               <div class="mag-editorial-frame-head">
@@ -5301,7 +5357,7 @@
 
             <div class="mag-model-viewport">
               <canvas id="worldStylingCanvas" class="mag-model-canvas" width="780" height="780"></canvas>
-              <div class="mag-drop-target-hint">${this.stageQuote || (activeLook ? '"어이구, 때깔 좀 보소! 이게 바로 1970년대 최고 멋쟁이들이 입던 신식 옷이구먼유!"' : '오른쪽 세로 매거진 표지를 뜯어 모델 위에 붙이세요!')}</div>
+              <div class="mag-drop-target-hint">${this.stageQuote || (activeLook ? '"어이구, 때깔 좀 보소! 이게 바로 옛날 최고 멋쟁이들이 입던 신식 옷이구먼유!"' : '오른쪽 잡지 표지를 뜯어서 몽몽이에게 끌어다 놓아 보슈!')}</div>
             </div>
 
             <div class="mag-studio-caption-bar">
@@ -5324,7 +5380,6 @@
                 <div class="mag-spread-sub">60s~70s PULP ISSUE ARCHIVE // TEAR &amp; PASTE</div>
                 <h2 class="mag-spread-title">POP FASHION · 3:4 COVER RACK</h2>
               </div>
-              <span class="mag-spread-badge">TEAR COVER</span>
             </header>
 
             <div class="mag-spread-grid">
@@ -5336,11 +5391,12 @@
                       <span class="torn-stamp">${isEq ? 'COVER TORN · 착용 중' : 'TEARING COVER...'}</span>
                       <span>${look.masthead || look.index}</span>
                     </div>
-                    <article class="mag-cover-card" role="button" tabindex="0"
+                    <article class="mag-cover-card" role="button" tabindex="0" draggable="false"
                       style="background-color:${look.coverBg || '#E88AB0'};"
                       onpointerdown="MongmongWorld.MagazineStyling.startScrapPointer(event, '${look.id}')"
+                      ondragstart="return false;"
                       onkeydown="if(event.key==='Enter'||event.key===' '){event.preventDefault();MongmongWorld.MagazineStyling.equipLook('${look.id}');}"
-                      aria-label="${look.masthead} ${look.title} 표지 뜯어서 입히기">
+                      aria-label="${look.masthead} ${look.title} 표지 뜯어서 몽몽이에게 입히기">
                       <div class="mag-cover-top">
                         <div class="mag-cover-masthead">${look.masthead}</div>
                         <span class="mag-cover-price">${look.cents}</span>
@@ -5361,7 +5417,7 @@
 
             <footer class="mag-spread-footer">
               <span>60s HALFTONE EDITION · PORTRAIT 3:4</span>
-              <span>${custom.magazineLookId ? '✓ 시선강탈 · 최종 심사 반영 활성' : '세로 표지를 뜯어 왼쪽 모델에 붙이세요'}</span>
+              <span>${custom.magazineLookId ? '✓ 시선강탈 · 최종 심사 반영 활성' : '표지를 뜯어 왼쪽 몽몽이에게 드래그하세요'}</span>
             </footer>
           </div>
         `;
@@ -5372,17 +5428,62 @@
           fashionPose: custom.fashionPose || 'runway_hip'
         });
 
-        // 각 3:4 매거진 표지 중앙에 해당 의상을 입은 모델 몽몽이 전신 화보 렌더링
+        // 각 3:4 매거진 표지 중앙 모델 화보는 캐릭터/파츠 변경 시에만 1회 렌더링하고 캐시 재사용 (불필요한 WebGL 재렌더 방지)
+        this.renderStaticCovers(art);
+      },
+
+      _coverCacheKey: null,
+      _coverBitmapCache: {},
+
+      getStaticCoverCacheKey: function (art) {
+        const cd = (art && art.characterData) || {};
+        return [
+          art && art.id,
+          cd.seed,
+          cd.shapeType,
+          cd.baseSizeMultiplier,
+          cd.sizeVariance,
+          cd.densityMultiplier,
+          cd.distribution,
+          JSON.stringify(cd.customColors || []),
+          JSON.stringify(cd.unitColorOverrides || {}),
+          cd.mood,
+          JSON.stringify(cd.face || {})
+        ].join('|');
+      },
+
+      renderStaticCovers: function (art) {
+        const cacheKey = this.getStaticCoverCacheKey(art);
+        if (this._coverCacheKey !== cacheKey) {
+          this._coverCacheKey = cacheKey;
+          this._coverBitmapCache = {};
+        }
         MAGAZINE_LOOKS.forEach(look => {
           const cv = document.getElementById(`magCoverCanvas-${look.id}`);
-          if (cv) {
-            renderMongmongOnCanvas(cv, art, {
-              zoom: 0.98,
-              showGroundShadow: true,
-              magazineLookId: look.id,
-              fashionPose: look.poseId || 'runway_hip',
-              isEyeSmile: true
-            });
+          if (!cv) return;
+          const cached = this._coverBitmapCache[look.id];
+          if (cached) {
+            const ctx = cv.getContext('2d');
+            if (ctx) {
+              ctx.clearRect(0, 0, cv.width, cv.height);
+              ctx.drawImage(cached, 0, 0, cv.width, cv.height);
+              return;
+            }
+          }
+          renderMongmongOnCanvas(cv, art, {
+            zoom: 0.98,
+            showGroundShadow: true,
+            magazineLookId: look.id,
+            fashionPose: look.poseId || 'runway_hip',
+            isEyeSmile: true
+          });
+          const off = document.createElement('canvas');
+          off.width = cv.width;
+          off.height = cv.height;
+          const offCtx = off.getContext('2d');
+          if (offCtx) {
+            offCtx.drawImage(cv, 0, 0);
+            this._coverBitmapCache[look.id] = off;
           }
         });
       }
@@ -5519,11 +5620,11 @@
       buildScenario: function (ch) {
         return [
           {
-            topic: '1970년의 첫 인사',
+            topic: '오랜 세월을 건넌 첫 인사',
             mood: 'shy',
-            question: `아이고 주인님! 1970년 우편 봉투 찢고 나와서 3026년 주인님이랑 이렇게 마주 앉으니 세상 다 얻은 것 같구먼유! 오늘은 나랑 무슨 재밌는 얘기를 나눌랑가유?`,
+            question: `아이고 주인님! 낡은 우편 봉투 찢고 나와서 주인님이랑 이렇게 마주 앉으니 세상 다 얻은 것 같구먼유! 오늘은 나랑 무슨 재밌는 얘기를 나눌랑가유?`,
             choices: [
-              { label: `"천 년을 건너왔는데도 여전히 밝고 다정하네. 오늘 나랑 재밌게 수다 떨어 보자."`, delta: 12, mood: 'excited', fx: 'BEST', reply: `어허, 주인님 말씀은 언제 들어도 1970년 구들장처럼 마음이 뜨끈뜨끈해지구먼유.` },
+              { label: `"천 년을 건너왔는데도 여전히 밝고 다정하네. 오늘 나랑 재밌게 수다 떨어 보자."`, delta: 12, mood: 'excited', fx: 'BEST', reply: `어허, 주인님 말씀은 언제 들어도 옛날 구들장처럼 마음이 뜨끈뜨끈해지구먼유.` },
               { label: `"오늘은 그냥 여유롭게 라디오 음악 들으면서 편하게 이야기 나누자."`, delta: 8, mood: 'happy', fx: '1970', reply: `아이고메, 지직거리는 라디오 가락에 맞춰 도란도란 앉아 있으면 그것만큼 호강이 없지유!` },
               { label: `"맞아, 3026년에는 공중을 날아다니는 차도 있고 신기한 게 많지. 하나씩 알려 줄게."`, delta: 10, mood: 'surprised', fx: 'WOW', reply: `나도 우편 봉투 뚫고 나와서 하늘에 둥둥 떠다니는 물건 보고 깜짝 놀랐잖유! 세상 참 요지경이구먼유.` }
             ]
@@ -5533,9 +5634,9 @@
             mood: 'happy',
             question: `주인님이 골라 주신 '${ch.favColor}' 빛깔은 천 년을 묵어도 때깔이 참 곱구먼유! 주인님 눈에는 내 모양새가 어때 보이슈?`,
             choices: [
-              { label: `"지금 네 '${ch.favColor}' 색감이 정말 매력적이야. 3026년 전시장에서도 제일 돋보일 걸."`, delta: 12, mood: 'shy', fx: 'GOOD', reply: `어허, 주인님 말씀은 언제 들어도 1970년 구들장처럼 마음이 뜨끈뜨끈해지구먼유.` },
+              { label: `"지금 네 '${ch.favColor}' 색감이 정말 매력적이야. 3026년 전시장에서도 제일 돋보일 걸."`, delta: 12, mood: 'shy', fx: 'GOOD', reply: `어허, 주인님 말씀은 언제 들어도 옛날 구들장처럼 마음이 뜨끈뜨끈해지구먼유.` },
               { label: `"잡지 화보처럼 가끔 새로운 옷을 입혀 주면 색다른 분위기도 잘 어울릴 것 같아."`, delta: 8, mood: 'happy', fx: 'STYLE', reply: `오냐, 주인님이 손수 찢어 붙여 주시는 옷이라면 무슨 색이든 찰떡같이 어울릴 거구먼유!` },
-              { label: `"오래된 종이 색처럼 살짝 바랜 느낌이 있어서 오히려 더 정감 가고 멋지네."`, delta: 2, mood: 'flustered', fx: 'HMM', reply: `아이고, 좀 누렇게 바래긴 했어도 1970년산 진국 종이 냄새가 나는 법이지유…` }
+              { label: `"오래된 종이 색처럼 살짝 바랜 느낌이 있어서 오히려 더 정감 가고 멋지네."`, delta: 2, mood: 'flustered', fx: 'HMM', reply: `아이고, 좀 누렇게 바래긴 했어도 오래 묵은 진국 종이 냄새가 나는 법이지유…` }
             ]
           },
           {
@@ -5561,7 +5662,7 @@
           {
             topic: '천 년을 건넌 진심',
             mood: 'shy',
-            question: `주인님, 1970년 종이 뭉치 속에서 나를 꺼내 이렇게 정겹게 말벗 되어 주셔서 참 고맙구먼유! 앞으로도 나랑 오래오래 함께하실 거지유?`,
+            question: `주인님, 오래된 종이 뭉치 속에서 나를 꺼내 이렇게 정겹게 말벗 되어 주셔서 참 고맙구먼유! 앞으로도 나랑 오래오래 함께하실 거지유?`,
             choices: [
               { label: `"당연하지. 넌 내가 직접 빚어 만든 세상에 하나뿐인 몽몽이인걸."`, delta: 15, mood: 'excited', fx: 'MAX', reply: `종이 쪼가리 겹쳐 만든 몸뚱이지만, 주인님이랑 마주 보고 있으니 진짜 심장이 쿵쾅거리는 것 같구먼유!` },
               { label: `"물론이야! 시상식 무대까지 같이 올라가서 멋지게 상도 받아 보자."`, delta: 9, mood: 'happy', fx: 'GOOD', reply: `아이고 신나구먼유! 주인님 믿고 교수님들 앞에서도 기죽지 않을라유!` },
@@ -5611,21 +5712,12 @@
       },
 
       switchUserCharacter: function () {
-        const list = getAllAvailableMongmongs();
-        if (list.length <= 1) {
-          this.startNewDate(getSelectedArtwork());
-          showToast('제작소에서 새 몽몽이를 만들어 오면 다른 친구와도 대화할 수 있어요.');
-          return;
-        }
-        const curId = this.state ? this.state.char.art.id : STATE_STORE.selectedArtId;
-        const idx = list.findIndex(item => item.id === curId);
-        const nextArt = list[(idx + 1) % list.length];
-        STATE_STORE.selectedArtId = nextArt.id;
-        this.startNewDate(nextArt);
+        // 놀이터 입장 후에는 처음 선택한 내 몽몽이 한 마리로 고정 유지
+        this.startNewDate(getSelectedArtwork());
       },
 
       randomPartner: function () {
-        this.switchUserCharacter();
+        this.startNewDate(getSelectedArtwork());
       },
 
       startTyping: function () {
@@ -5754,8 +5846,8 @@
           st.mood = hitMax ? 'maxjoy' : opt.mood;
           st.speaker = st.char.name;
           st.fullLine = (hitMax && st.step < st.scenario.length)
-            ? `${opt.reply} 아이고메, 정이 100% 꽉꽉 찼구먼유! 주인님이 제일이라유!`
-            : (hitMax ? `아이고메, 주인님이 세상에서 제일이라유! 마음이 100% 꽉 차서 덩실덩실 춤이라도 추고 싶구먼유!` : opt.reply);
+            ? `${opt.reply} 아이고메, 정이 백 점 만점으로 꽉꽉 찼구먼유! 주인님이 제일이라유!`
+            : (hitMax ? `아이고메, 주인님이 세상에서 제일이라유! 마음이 백 점 만점으로 꽉 차서 덩실덩실 춤이라도 추고 싶구먼유!` : opt.reply);
           st.subPhase = 'reaction';
           st.isChoosing = false;
           st.typedCount = 0;
@@ -5853,10 +5945,7 @@
           <div class="vn-date-stage">
             <!-- 상단 라디오 살롱 바 -->
             <div class="salon-topbar">
-              <div class="vn-topbar-group">
-                <button type="button" class="world-btn" onclick="MongmongWorld.setMode('hub')">← 메인 광장</button>
-                <button type="button" class="world-btn mint" onclick="MongmongWorld.Date.switchUserCharacter()">내 몽몽 변경</button>
-              </div>
+              <div class="vn-topbar-group"></div>
               <span class="salon-radio-badge">LATE NIGHT SALON · CH. 1970</span>
             </div>
 
@@ -5907,7 +5996,7 @@
                   </div>
                 </div>
 
-                <div class="salon-choices-dock" id="vnChoicesLayer" data-shape="${shapeType}">
+                <div class="salon-choices-dock ${st.subPhase === 'choices' ? '' : 'is-passive'}" id="vnChoicesLayer" data-shape="${shapeType}">
                   ${st.subPhase === 'choices' ? sc.choices.map((ch, idx) => `
                     <div class="vn-float-choice-wrap" style="position:relative;" id="vnChoiceWrap-${idx}" data-choice-idx="${idx}">
                       <button type="button" class="salon-cue-choice vn-float-choice" onclick="MongmongWorld.Date.chooseOption(${idx}, this)" aria-label="${idx + 1}번 선택지: ${ch.label.replace(/"/g, '&quot;')}">
@@ -5916,9 +6005,8 @@
                       </button>
                     </div>
                   `).join('') : `
-                    <div style="display:flex;align-items:center;justify-content:space-between;gap:10px;font-family:var(--font-mono);font-size:11.5px;font-weight:700;color:#2E2924;">
-                      <span>SALON CUE // ${st.subPhase === 'reaction' ? '반응 듣기 완료' : '대사를 끝까지 읽은 뒤 눌러 주세요'}</span>
-                      <button type="button" class="world-btn primary" style="padding:6px 14px;font-size:12.5px;" onclick="MongmongWorld.Date.onDialogueClick()">${arrowLabel || '계속하기 ▶'}</button>
+                    <div style="font-family:var(--font-mono);font-size:11.5px;font-weight:700;color:#2E2924;text-align:center;">
+                      <span>SALON CUE // 위 원고지 대사창을 클릭해 대화를 진행하세요</span>
                     </div>
                   `}
                 </div>
@@ -5941,9 +6029,6 @@
                   <p style="font-size:15px;font-weight:700;color:#5E5448;line-height:1.5;max-width:390px;">${verdict.desc}</p>
                   <div style="display:flex;gap:10px;flex-wrap:wrap;justify-content:center;margin-top:6px;">
                     <button type="button" class="world-btn primary" onclick="MongmongWorld.Date.startNewDate(MongmongWorld.Date.state.char.art)">다시 대화하기</button>
-                    <button type="button" class="world-btn blue" onclick="MongmongWorld.setMode('exhibition')">전시회 심사받기</button>
-                    <button type="button" class="world-btn mint" onclick="MongmongWorld.Date.switchUserCharacter()">다른 내 몽몽 불러오기</button>
-                    <button type="button" class="world-btn" onclick="MongmongWorld.setMode('hub')">메인 광장으로 돌아가기</button>
                   </div>
                 </div>
               </div>
@@ -5973,9 +6058,9 @@
       judgeTimers: [],
       // 추후 원하는 실사 인물 사진(/public/images/prof1.png 등)으로 바로 교체할 수 있는 경로 설정
       PHOTO_SOURCES: {
-        prof_kim: imageAssetPath('prof1.png'),
-        prof_park: imageAssetPath('prof2.png'),
-        prof_lee: imageAssetPath('prof3.png')
+        prof_kim: './public/images/prof1.png',
+        prof_park: './public/images/prof2.png',
+        prof_lee: './public/images/prof3.png'
       },
 
       clearJudgingTimers: function () {
@@ -5995,13 +6080,13 @@
       },
 
       buildProfessorCutoutHTML: function (profId, idx, profName) {
-        const src = (this.PHOTO_SOURCES && this.PHOTO_SOURCES[profId]) || imageAssetPath('prof1.png');
+        const src = (this.PHOTO_SOURCES && this.PHOTO_SOURCES[profId]) || './public/images/prof1.png';
         const shapeIdx = Number(idx) % 3;
         return `
           <div class="exh-cutout-shadow cutout-shape-${shapeIdx}" style="display:none;">
             <div class="exh-cutout-paper">
               <div class="exh-cutout-photo-clip">
-                <img class="exh-cutout-img" src="${src}" alt="${profName || '심사위원 교수'} 실사 종이 콜라주" draggable="false" onload="var c=this.closest('.exh-cutout-shadow');if(c)c.style.display='';" onerror="var c=this.closest('.exh-cutout-shadow');if(c)c.style.display='none';"/>
+                <img class="exh-cutout-img" src="${src}" alt="${profName || '3026 외계 심사위원 교수'} 종이 콜라주" draggable="false" onload="var c=this.closest('.exh-cutout-shadow');if(c)c.style.display='';" onerror="var c=this.closest('.exh-cutout-shadow');if(c)c.style.display='none';"/>
                 <div class="exh-cutout-print-fx" aria-hidden="true"></div>
               </div>
             </div>
@@ -6099,39 +6184,39 @@
         this.renderUI();
         if (global.MongmongAudio) global.MongmongAudio.playSfx('popout');
 
-        // Beat 0 stamp slam
-        this.scheduleBeat(580, () => {
+        // Beat 0: 김조형 교수 스포트라이트 (3.6초 유지)
+        this.scheduleBeat(1200, () => {
           this.state.revealedCount = 1;
           if (global.MongmongAudio) global.MongmongAudio.playSfx('select');
           this.renderUI();
         });
 
-        // Beat 1: 박스타일 교수 스포트라이트
-        this.scheduleBeat(1180, () => {
+        // Beat 1: 박스타일 교수 스포트라이트 (3.6초 유지)
+        this.scheduleBeat(3600, () => {
           this.state.judgingStep = 1;
           if (global.MongmongAudio) global.MongmongAudio.playSfx('popout');
           this.renderUI();
         });
-        this.scheduleBeat(1760, () => {
+        this.scheduleBeat(4800, () => {
           this.state.revealedCount = 2;
           if (global.MongmongAudio) global.MongmongAudio.playSfx('select');
           this.renderUI();
         });
 
-        // Beat 2: 이교감 교수 스포트라이트
-        this.scheduleBeat(2360, () => {
+        // Beat 2: 이교감 교수 스포트라이트 (3.6초 유지)
+        this.scheduleBeat(7200, () => {
           this.state.judgingStep = 2;
           if (global.MongmongAudio) global.MongmongAudio.playSfx('popout');
           this.renderUI();
         });
-        this.scheduleBeat(2940, () => {
+        this.scheduleBeat(8400, () => {
           this.state.revealedCount = 3;
           if (global.MongmongAudio) global.MongmongAudio.playSfx('select');
           this.renderUI();
         });
 
-        // Beat 3: 상 수여 연출 (트로피 비행 + 교수진 환호 + 꽃가루)
-        this.scheduleBeat(3520, () => {
+        // Beat 3: 상 수여 연출 (트로피 비행 + 교수진 축하 말풍선 3.4초 유지 + 꽃가루)
+        this.scheduleBeat(10800, () => {
           this.finalizeAwardRecord(art, res);
           this.state.result = res;
           this.state.judgingStep = 3;
@@ -6146,7 +6231,7 @@
         });
 
         // Beat 4: 수상 정착 및 몽몽이 수상 소감
-        this.scheduleBeat(4620, () => {
+        this.scheduleBeat(14200, () => {
           this.state.stage = 'ceremony';
           this.renderUI();
           if (global.MongmongAudio) {
@@ -6214,7 +6299,8 @@
         if (isJudging && activeProf) {
           charStageQuote = `세상에나, ${activeProf.name} 양반이 나를 뚫어져라 살펴보고 계시구먼유… 가슴이 콩닥콩닥 뛰는구먼유!`;
         } else if (isAwarding && res) {
-          charStageQuote = `어이구야, '${res.awardTitle}' 상장을 두 손으로 받게 생겼구먼유!`;
+          const spokenAwardTitle = String(res.awardTitle || '').replace(/^\[[^\]]+\]\s*/, '').replace(/MONGMONG-ISM/gi, '몽몽이즘');
+          charStageQuote = `어이구야, '${spokenAwardTitle}' 상장을 두 손으로 받게 생겼구먼유!`;
         } else if (isCeremony && res) {
           charStageQuote = res.charQuote;
         }
@@ -6223,29 +6309,20 @@
           <div class="exh-hall-shell">
             <div class="exh-confetti-layer" id="exhConfettiLayer"></div>
 
-            <div class="exh-topbar">
-              <div style="display:flex;align-items:center;gap:10px;flex-wrap:wrap;">
-                <span class="sculpt-tag-pill"><span class="tag-dot" style="background:#A8382B;"></span>MONGMONG EXHIBITION</span>
-                <span style="font-size:14px;font-weight:800;color:#5E5448;">${art.title || '몽몽이'} · 작가 ${art.artist || 'MY STUDIO'}</span>
-              </div>
-              <button type="button" class="world-btn" onclick="MongmongWorld.setMode('hub')">← 놀이터에서 더 키우기</button>
-            </div>
-
             <div class="exh-stage-grid">
-              <!-- 좌측: 미대 크리틱룸 · 팝아트 심사 무대 + 실사 종이 콜라주 교수진 + 원목 데스크 -->
+              <!-- 좌측: 3026년 외계 고고학 위원회 관측 무대 (홀로그램 유리 콘솔 + 반중력 포디움 + 말풍선 + 단일 CTA) -->
               <div class="exh-spotlight-card">
-                <div class="exh-stage-curtain left" aria-hidden="true"></div>
-                <div class="exh-stage-curtain right" aria-hidden="true"></div>
+                <div class="exh-nebula-orbit" aria-hidden="true"></div>
                 <div class="exh-stage-beam ${beamClass}"></div>
 
-                <div style="position:relative;z-index:6;width:100%;display:flex;align-items:center;justify-content:center;gap:8px;min-height:28px;">
+                <div style="position:relative;z-index:12;width:100%;display:flex;align-items:center;justify-content:center;gap:8px;min-height:26px;">
                   <div class="exh-wall-banner">FINAL CRITIQUE · JURY PANEL</div>
                   ${(isJudging || isAwarding) ? `
-                    <button type="button" class="world-btn" style="position:absolute;right:0;top:0;padding:5px 11px;font-size:12px;" onclick="MongmongWorld.Exhibition.skipJudgingAnimation()">건너뛰기</button>
+                    <button type="button" class="world-btn" style="position:absolute;right:0;top:0;padding:4px 10px;font-size:11.5px;" onclick="MongmongWorld.Exhibition.skipJudgingAnimation()">건너뛰기</button>
                   ` : ''}
                 </div>
 
-                <!-- 3인 교수님 실사 인물 종이 콜라주(Paper Cutout) + 심사위원 데스크 & 탁상 소품 -->
+                <!-- 3인 외계 심사위원 종이 콜라주 + 3026 반투명 홀로그램 유리 콘솔 -->
                 <div class="exh-jury-stage">
                   <div class="exh-jury-stage-row">
                     ${PROFESSORS_PANEL.map((p, idx) => {
@@ -6276,24 +6353,7 @@
                     }).join('')}
                   </div>
 
-                  <!-- 입체 원목/포마이카 심사위원 테이블 + 구즈넥 마이크 + 채점표 + 이름 명패 -->
                   <div class="exh-jury-desk-assembly">
-                    <div class="exh-desk-props-row" aria-hidden="true">
-                      ${PROFESSORS_PANEL.map((p, idx) => {
-                        const isLiveMic = (isJudging && stepIdx === idx) || isPostAward;
-                        return `
-                          <div class="exh-desk-seat-props">
-                            <div class="exh-prop-mic ${isLiveMic ? 'is-live' : ''}">
-                              <div class="exh-prop-mic-stem"></div>
-                              <div class="exh-prop-mic-head"></div>
-                              <div class="exh-prop-mic-base"></div>
-                            </div>
-                            <div class="exh-prop-clipboard"></div>
-                            <div class="exh-prop-pencil"></div>
-                          </div>
-                        `;
-                      }).join('')}
-                    </div>
                     <div class="exh-desk-top-ledge"></div>
                     <div class="exh-desk-front-panel">
                       ${PROFESSORS_PANEL.map((p, idx) => {
@@ -6304,23 +6364,34 @@
                   </div>
                 </div>
 
-                <!-- 하단 원근감 전시장 바닥 그리드 + 마스킹 테이프 + 몽몽이 출품 포디움 -->
+                <!-- 공중 반중력 원형 홀로그램 포디움 위 몽몽이 -->
                 <div class="exh-podium-stage">
-                  <div class="exh-critique-floor" aria-hidden="true">
-                    <div class="exh-floor-grid-plane"></div>
-                    <div class="exh-floor-hazard-tape"></div>
-                  </div>
                   <canvas id="exhibitionCharCanvas" class="exh-char-canvas" width="760" height="760"></canvas>
+                  <div class="exh-antigrav-podium" aria-hidden="true">
+                    <div class="exh-antigrav-ring"></div>
+                    <div class="exh-antigrav-disc"></div>
+                    <div class="exh-antigrav-glow"></div>
+                  </div>
                 </div>
 
-                <!-- 하단 대사창: 직각의 코믹스/인쇄 캡션 박스 -->
+                <!-- 몽몽이 포디움 바로 아래 중앙 말풍선 (상단 몽몽이를 가리키는 ▲ 꼬리) -->
                 <div class="exh-char-quote">
-                  <span class="exh-char-quote-kicker">CAPTION // ${art.title || 'MONGMONG'}</span>
+                  <span class="exh-char-quote-kicker">몽몽이</span>
                   <div>${global.formatPulpSpeechHTML ? global.formatPulpSpeechHTML(charStageQuote) : charStageQuote}</div>
                 </div>
+
+                <!-- 왼쪽 무대 내부 하단 중앙 핵심 CTA 1개 -->
+                ${(!isJudging && !isAwarding) ? `
+                  <div class="exh-stage-cta-bar">
+                    <button type="button" class="exh-primary-cta-btn" onclick="MongmongWorld.Exhibition.startJudging()">
+                      ${isCeremony ? '다시 심사받기' : '심사 시작 & 수여'}
+                    </button>
+                  </div>
+                ` : ''}
+
               </div>
 
-              <!-- 우측 35%: 미술관 공식 심사 채점표 (Jury Critique Sheet · 웜톤 아트지 통합 서식) -->
+              <!-- 우측 38%: 미술관 공식 심사 채점표 (중복 이동 버튼 없음) -->
               <div class="exh-critique-sheet">
                 <div class="exh-sheet-clip" aria-hidden="true"></div>
                 <div class="exh-sheet-punches" aria-hidden="true">
@@ -6400,22 +6471,6 @@
                     `;
                   }).join('')}
                 </div>
-
-                <!-- 우측 최하단 직각 티켓/스탬프 액션 버튼 3개 -->
-                ${isCeremony ? `
-                  <div class="exh-sheet-actions">
-                    <button type="button" class="exh-ticket-btn primary" onclick="MongmongWorld.Exhibition.startJudging()">다시 심사받기</button>
-                    <button type="button" class="exh-ticket-btn mint" onclick="MongmongWorld.setMode('hub')">놀이터에서 더 키우기</button>
-                    <button type="button" class="exh-ticket-btn blue" onclick="MongmongWorld.returnToMuseum()">3D 미술관</button>
-                  </div>
-                ` : `
-                  <div class="exh-sheet-actions two-cols">
-                    <button type="button" class="exh-ticket-btn primary" ${(isJudging || isAwarding) ? 'disabled' : ''} onclick="MongmongWorld.Exhibition.startJudging()">
-                      ${isAwarding ? '상 수여 중...' : (isJudging ? '심사 진행 중...' : '심사 시작 & 수여')}
-                    </button>
-                    <button type="button" class="exh-ticket-btn" ${(isJudging || isAwarding) ? 'disabled' : ''} onclick="MongmongWorld.setMode('hub')">← 놀이터로</button>
-                  </div>
-                `}
               </div>
             </div>
           </div>
@@ -6457,7 +6512,7 @@
       document.body.appendChild(a);
       a.click();
       a.remove();
-      showToast('화보 스냅 이미지를 저장했구먼유!');
+      showToast('스타일링 이미지를 저장했구먼유!');
     }
   };
 
